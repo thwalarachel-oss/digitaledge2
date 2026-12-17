@@ -6,12 +6,15 @@
   <title>DigitalEdge Web Solutions | Build. Grow. Succeed.</title>
   <meta name="description" content="DigitalEdge Web Solutions builds professional websites, e-commerce stores, custom web applications, and digital solutions for South African businesses." />
   <meta name="keywords" content="South African web design, website development South Africa, e-commerce, DigitalEdge Web Solutions, .co.za websites, WhatsApp websites" />
+  <meta name="theme-color" content="#2e1065" />
+  <link rel="canonical" href="https://digitaledge2-deqe.vercel.app/" />
 
   <!-- Favicon using your existing logo.jpg -->
   <link rel="icon" type="image/jpeg" href="/logo.jpg" />
   <link rel="apple-touch-icon" href="/logo.jpg" />
 
   <!-- Open Graph / Social Sharing -->
+  <meta property="og:site_name" content="DigitalEdge Web Solutions" />
   <meta property="og:title" content="DigitalEdge Web Solutions | Build. Grow. Succeed." />
   <meta property="og:description" content="We help South African businesses build a powerful online presence through professional websites, online stores and smart digital solutions." />
   <meta property="og:type" content="website" />
@@ -19,9 +22,38 @@
   <meta property="og:image" content="https://digitaledge2-deqe.vercel.app/logo.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
 
+  <!-- Structured Data (SEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "DigitalEdge Web Solutions",
+    "url": "https://digitaledge2-deqe.vercel.app/",
+    "logo": "https://digitaledge2-deqe.vercel.app/logo.jpg",
+    "slogan": "Build. Grow. Succeed.",
+    "description": "Web design, e-commerce stores, custom web applications, and digital solutions for South African businesses.",
+    "telephone": "+27605559754",
+    "areaServed": {
+      "@type": "Country",
+      "name": "South Africa"
+    },
+    "priceRange": "R2,800 - R8,900+"
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Three.js Module Map for Browser ESM -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://esm.sh/three@0.169.0",
+      "three/examples/jsm/": "https://esm.sh/three@0.169.0/examples/jsm/"
+    }
+  }
+  </script>
 
   <style>
     :root {
@@ -44,72 +76,112 @@
       --white: #ffffff;
       --border: #e2e8f0;
       --whatsapp: #22c55e;
-      --whatsapp-dark: #16a34a;
+      --whatsapp-dark: #15803d;
+      --error: #dc2626;
       --shadow-sm: 0 4px 14px rgba(24, 24, 27, 0.06);
       --shadow-md: 0 14px 34px rgba(46, 16, 101, 0.11);
       --shadow-lg: 0 28px 65px rgba(30, 10, 60, 0.22);
       --radius: 20px;
+      --nav-height: 78px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-height) + 16px);
+    }
+
     body {
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       color: var(--charcoal);
       background: var(--white);
       line-height: 1.65;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
+
     h1, h2, h3, h4, .brand-font { font-family: 'Outfit', sans-serif; line-height: 1.15; }
     img { max-width: 100%; display: block; }
     a { color: inherit; text-decoration: none; }
+
+    /* Accessibility: Skip Link & Focus States */
+    .skip-link {
+      position: fixed; top: -100px; left: 16px; z-index: 2000;
+      background: var(--purple-900); color: var(--white);
+      padding: 0.75rem 1.25rem; border-radius: 10px; font-weight: 700;
+      transition: top 0.2s ease;
+    }
+    .skip-link:focus { top: 16px; }
+
+    :focus-visible {
+      outline: 3px solid var(--gold-400);
+      outline-offset: 3px;
+    }
 
     .container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 5%; }
     section { padding: 5.5rem 0; position: relative; }
 
     /* Buttons */
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
       padding: 0.85rem 1.6rem; border-radius: 999px; font-weight: 600; font-size: 0.94rem;
-      cursor: pointer; border: none; transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+      font-family: inherit; cursor: pointer; border: none; text-align: center;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease;
     }
+    .btn svg { width: 18px; height: 18px; flex-shrink: 0; }
     .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0); }
+
     .btn-purple {
       background: linear-gradient(135deg, var(--purple-700), var(--purple-900));
       color: var(--white); box-shadow: 0 10px 24px rgba(109, 40, 217, 0.28);
     }
     .btn-purple:hover { box-shadow: 0 14px 30px rgba(109, 40, 217, 0.38); }
+
+    /* WCAG AA high-contrast gold button */
     .btn-gold {
-      background: linear-gradient(135deg, var(--gold-400), var(--gold-600));
-      color: var(--white); box-shadow: 0 10px 24px rgba(217, 119, 6, 0.3);
+      background: linear-gradient(135deg, var(--gold-300), var(--gold-400));
+      color: var(--charcoal); font-weight: 700;
+      box-shadow: 0 10px 24px rgba(245, 158, 11, 0.28);
     }
+    .btn-gold:hover { box-shadow: 0 14px 30px rgba(245, 158, 11, 0.42); }
+
     .btn-outline {
-      background: var(--white); color: var(--purple-900); border: 1.5px solid var(--purple-700);
+      background: rgba(255, 255, 255, 0.92); color: var(--purple-900); border: 1.5px solid var(--purple-700);
     }
     .btn-outline:hover { background: var(--purple-50); }
+
     .btn-whatsapp {
-      background: linear-gradient(135deg, var(--whatsapp), var(--whatsapp-dark));
-      color: var(--white); box-shadow: 0 10px 24px rgba(34, 197, 94, 0.28);
+      background: linear-gradient(135deg, #22c55e, var(--whatsapp-dark));
+      color: var(--white); box-shadow: 0 10px 24px rgba(21, 128, 61, 0.28);
     }
-    .btn-whatsapp:hover { box-shadow: 0 14px 28px rgba(34, 197, 94, 0.4); }
+    .btn-whatsapp:hover { box-shadow: 0 14px 28px rgba(21, 128, 61, 0.42); }
 
     /* Sticky Navbar */
     .navbar {
       position: sticky; top: 0; z-index: 1000;
       background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
       transition: box-shadow 0.3s ease;
     }
     .navbar.scrolled { box-shadow: var(--shadow-sm); }
     .nav-inner {
       display: flex; align-items: center; justify-content: space-between;
-      height: 78px; gap: 1rem;
+      height: var(--nav-height); gap: 1rem;
     }
     .brand { display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0; }
     .brand img {
       height: 48px; width: auto; max-width: 170px;
       object-fit: contain; border-radius: 6px;
+    }
+    .brand-fallback {
+      display: none; width: 42px; height: 42px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--purple-700), var(--purple-900));
+      color: var(--gold-300); font-family: 'Outfit', sans-serif; font-weight: 800;
+      place-items: center; font-size: 1.05rem;
     }
     .brand-text strong {
       display: block; font-family: 'Outfit', sans-serif;
@@ -119,26 +191,30 @@
       display: block; font-size: 0.68rem; letter-spacing: 0.14em;
       text-transform: uppercase; color: var(--gold-600); font-weight: 700;
     }
-    .nav-links { display: flex; align-items: center; gap: 1.5rem; list-style: none; }
+
+    .nav-links { display: flex; align-items: center; gap: 1.45rem; list-style: none; }
     .nav-links a {
       font-size: 0.91rem; font-weight: 600; color: var(--charcoal);
-      position: relative; padding: 0.25rem 0; transition: color 0.2s;
+      position: relative; padding: 0.3rem 0; transition: color 0.2s;
     }
     .nav-links a::after {
       content: ""; position: absolute; left: 0; bottom: 0; width: 0; height: 2px;
       background: linear-gradient(90deg, var(--purple-700), var(--gold-500));
       transition: width 0.25s ease;
     }
-    .nav-links a:hover { color: var(--purple-700); }
-    .nav-links a:hover::after { width: 100%; }
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--purple-700); }
+    .nav-links a:hover::after,
+    .nav-links a.active::after { width: 100%; }
+
     .nav-actions { display: flex; align-items: center; gap: 0.75rem; }
     .menu-toggle {
       display: none; background: var(--purple-50); border: 1px solid var(--purple-100);
-      color: var(--purple-900); width: 42px; height: 42px; border-radius: 10px;
+      color: var(--purple-900); width: 44px; height: 44px; border-radius: 10px;
       font-size: 1.35rem; cursor: pointer; align-items: center; justify-content: center;
     }
 
-    /* 3D Interactive Hero Section */
+    /* 3D Interactive Hero Section + ParticlesSwarm Layer */
     .hero {
       background:
         radial-gradient(circle at 82% 24%, rgba(124, 58, 237, 0.14), transparent 44%),
@@ -147,8 +223,17 @@
       padding: 4.5rem 0 5.5rem;
       overflow: hidden;
     }
+    .swarm-canvas-layer {
+      position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      opacity: 0.28;
+      mask-image: radial-gradient(ellipse 80% 75% at 68% 50%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 75% at 68% 50%, #000 35%, transparent 100%);
+    }
+    .swarm-canvas-layer canvas {
+      width: 100% !important; height: 100% !important; display: block;
+    }
     .glow-orb {
-      position: absolute; border-radius: 50%; filter: blur(65px); opacity: 0.35; pointer-events: none;
+      position: absolute; border-radius: 50%; filter: blur(65px); opacity: 0.35; pointer-events: none; z-index: 0;
     }
     .orb-purple { width: 360px; height: 360px; background: var(--purple-600); top: -90px; right: -80px; }
     .orb-gold { width: 280px; height: 280px; background: var(--gold-400); bottom: -80px; left: -70px; }
@@ -158,29 +243,33 @@
       position: relative; z-index: 2;
     }
     .badge {
-      display: inline-flex; align-items: center; gap: 0.45rem;
+      display: inline-flex; align-items: center; gap: 0.5rem;
       padding: 0.42rem 0.95rem; border-radius: 999px;
       background: var(--purple-100); color: var(--purple-900);
       font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
       margin-bottom: 1.25rem; border: 1px solid rgba(109, 40, 217, 0.15);
+    }
+    .badge-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--purple-700);
+      box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.2);
     }
     .hero h1 {
       font-size: clamp(2.4rem, 4.5vw, 3.85rem); font-weight: 800; color: var(--charcoal);
       letter-spacing: -0.025em; margin-bottom: 1.15rem;
     }
     .gradient-text {
-      background: linear-gradient(120deg, var(--purple-800), var(--purple-600), var(--gold-500));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background: linear-gradient(120deg, var(--purple-800), var(--purple-600), var(--gold-600));
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
     }
     .hero p { font-size: 1.08rem; color: var(--slate); max-width: 540px; margin-bottom: 2rem; }
     .hero-cta { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-bottom: 2.2rem; }
 
     .hero-trust {
-      display: flex; flex-wrap: wrap; gap: 1.5rem; padding-top: 1.4rem;
+      display: flex; flex-wrap: wrap; gap: 1.35rem; padding-top: 1.4rem;
       border-top: 1px solid var(--border); font-size: 0.86rem; font-weight: 600; color: var(--slate);
     }
     .hero-trust span { display: inline-flex; align-items: center; gap: 0.45rem; }
-    .trust-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold-500); }
+    .trust-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold-500); flex-shrink: 0; }
 
     /* Realistic 3D Device Stage */
     .stage-3d {
@@ -190,7 +279,8 @@
     .device-rig {
       position: relative; transform-style: preserve-3d;
       transform: rotateY(-10deg) rotateX(5deg);
-      transition: transform 0.25s ease-out;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
     }
     .laptop-frame {
       background: linear-gradient(145deg, #27272a, #18181b);
@@ -198,9 +288,16 @@
       border: 1.5px solid #52525b;
       box-shadow: var(--shadow-lg), 0 0 40px rgba(109, 40, 217, 0.16);
     }
-    .laptop-camera {
-      width: 6px; height: 6px; border-radius: 50%; background: #3f3f46;
-      margin: 0 auto 7px;
+    .laptop-topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 4px 7px;
+    }
+    .laptop-dots { display: flex; gap: 4px; }
+    .laptop-dots span { width: 6px; height: 6px; border-radius: 50%; background: #52525b; }
+    .laptop-camera { width: 6px; height: 6px; border-radius: 50%; background: #3f3f46; }
+    .laptop-url {
+      font-size: 0.62rem; color: #a1a1aa; background: rgba(255,255,255,0.06);
+      padding: 2px 10px; border-radius: 999px; letter-spacing: 0.03em;
     }
     .laptop-screen {
       position: relative; border-radius: 8px; overflow: hidden;
@@ -209,7 +306,7 @@
     .laptop-screen img { width: 100%; height: 100%; object-fit: cover; }
     .screen-glass {
       position: absolute; inset: 0;
-      background: linear-gradient(125deg, rgba(46, 16, 101, 0.78) 0%, rgba(24, 24, 27, 0.28) 55%, rgba(245, 158, 11, 0.18) 100%);
+      background: linear-gradient(125deg, rgba(46, 16, 101, 0.82) 0%, rgba(24, 24, 27, 0.28) 55%, rgba(245, 158, 11, 0.18) 100%);
       display: flex; flex-direction: column; justify-content: flex-end; padding: 1.35rem; color: #fff;
     }
     .screen-glass small {
@@ -238,7 +335,7 @@
     .phone-screen img { width: 100%; height: 100%; object-fit: cover; }
     .phone-chip {
       position: absolute; bottom: 10px; left: 8px; right: 8px;
-      background: rgba(255, 255, 255, 0.94); color: var(--purple-900);
+      background: rgba(255, 255, 255, 0.96); color: var(--purple-900);
       font-size: 0.63rem; font-weight: 800; text-align: center;
       padding: 0.38rem 0.3rem; border-radius: 10px;
       box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
@@ -246,7 +343,7 @@
 
     /* Floating Glass UI Elements */
     .float-card {
-      position: absolute; background: rgba(255, 255, 255, 0.92);
+      position: absolute; background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(12px); border: 1px solid rgba(109, 40, 217, 0.16);
       border-radius: 14px; padding: 0.65rem 0.95rem;
       box-shadow: var(--shadow-md); font-size: 0.78rem; font-weight: 700;
@@ -267,7 +364,10 @@
       display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em;
       text-transform: uppercase; color: var(--gold-600); margin-bottom: 0.5rem;
     }
-    .section-head h2 { font-size: clamp(1.9rem, 3.4vw, 2.75rem); color: var(--charcoal); margin-bottom: 0.85rem; }
+    .section-head h2 {
+      font-size: clamp(1.9rem, 3.4vw, 2.75rem); color: var(--charcoal); margin-bottom: 0.85rem;
+      letter-spacing: -0.02em;
+    }
     .section-head p { color: var(--slate); font-size: 1rem; }
 
     /* South African Business Experience */
@@ -290,26 +390,42 @@
       transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
     }
     .sa-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); border-color: var(--purple-600); }
-    .sa-img { position: relative; height: 195px; overflow: hidden; background: var(--charcoal); }
+    .sa-img { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--charcoal); }
     .sa-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s ease; }
     .sa-card:hover .sa-img img { transform: scale(1.06); }
     .sa-domain {
       position: absolute; bottom: 10px; left: 10px;
-      background: rgba(24, 24, 27, 0.86); color: var(--gold-300);
-      font-size: 0.7rem; font-weight: 700; padding: 0.25rem 0.65rem; border-radius: 999px;
+      background: rgba(24, 24, 27, 0.88); color: var(--gold-300);
+      font-size: 0.72rem; font-weight: 700; padding: 0.25rem 0.65rem; border-radius: 999px;
     }
     .sa-body { padding: 1.25rem 1.35rem; }
     .sa-body h3 { font-size: 1.12rem; color: var(--purple-900); margin-bottom: 0.35rem; }
-    .sa-body p { font-size: 0.86rem; color: var(--slate); margin-bottom: 0.85rem; }
+    .sa-body p { font-size: 0.88rem; color: var(--slate); margin-bottom: 0.85rem; }
     .sa-meta {
       display: flex; justify-content: space-between; align-items: center;
-      font-size: 0.78rem; font-weight: 700; color: var(--gold-600);
+      font-size: 0.8rem; font-weight: 700; color: var(--gold-600);
       padding-top: 0.75rem; border-top: 1px solid var(--border);
     }
 
-    /* Services Grid with 3D Hover */
+    /* Services Filters & Grid */
+    .filter-bar {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 0.65rem;
+      margin-bottom: 2.25rem;
+    }
+    .filter-btn {
+      background: var(--light-bg); color: var(--slate); border: 1px solid var(--border);
+      padding: 0.55rem 1.15rem; border-radius: 999px; font-family: inherit;
+      font-size: 0.86rem; font-weight: 600; cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .filter-btn:hover { border-color: var(--purple-600); color: var(--purple-900); }
+    .filter-btn.active {
+      background: var(--purple-900); color: var(--white); border-color: var(--purple-900);
+      box-shadow: 0 6px 16px rgba(46, 16, 101, 0.22);
+    }
+
     .services-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.6rem;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem;
     }
     .service-card {
       background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
@@ -317,36 +433,72 @@
       box-shadow: var(--shadow-sm);
       transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
     }
+    .service-card.is-hidden { display: none; }
     .service-card:hover {
-      transform: translateY(-7px) perspective(900px) rotateX(2deg);
+      transform: translateY(-7px);
       box-shadow: var(--shadow-md); border-color: var(--purple-600);
     }
-    .service-img { height: 175px; overflow: hidden; background: var(--purple-900); }
+    .service-img { aspect-ratio: 16 / 9; overflow: hidden; background: var(--purple-900); }
     .service-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s ease; }
     .service-card:hover .service-img img { transform: scale(1.06); }
     .service-body { padding: 1.35rem 1.4rem 1.5rem; display: flex; flex-direction: column; flex: 1; }
     .service-body h3 { font-size: 1.15rem; color: var(--purple-900); margin-bottom: 0.45rem; }
-    .service-body p { font-size: 0.88rem; color: var(--slate); margin-bottom: 1.1rem; flex: 1; }
+    .service-body p { font-size: 0.89rem; color: var(--slate); margin-bottom: 1.1rem; flex: 1; }
     .service-link {
       font-size: 0.88rem; font-weight: 700; color: var(--purple-700);
-      display: inline-flex; align-items: center; gap: 0.35rem;
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      transition: color 0.2s, gap 0.2s;
     }
-    .service-link:hover { color: var(--gold-600); }
+    .service-link:hover { color: var(--gold-600); gap: 0.6rem; }
+
+    /* Balanced CTA Card inside Services Grid */
+    .service-cta-card {
+      grid-column: span 2;
+      background: linear-gradient(135deg, var(--purple-900), var(--charcoal));
+      color: var(--white); border-radius: var(--radius); padding: 2.25rem;
+      display: flex; flex-direction: column; justify-content: center; gap: 1rem;
+      box-shadow: var(--shadow-md); border: 1px solid rgba(252, 211, 77, 0.25);
+    }
+    .service-cta-card.is-hidden { display: none; }
+    .service-cta-card .eyebrow { color: var(--gold-300); margin-bottom: 0; }
+    .service-cta-card h3 { font-size: 1.65rem; color: var(--white); }
+    .service-cta-card p { color: #d4d4d8; max-width: 540px; font-size: 0.95rem; }
+    .service-cta-actions { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 0.35rem; }
+
+    /* 4-Step Process Section */
+    .process-section { background: var(--white); padding-top: 2rem; }
+    .process-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+    }
+    .process-step {
+      background: var(--light-bg); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1.75rem 1.5rem; position: relative;
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .process-step:hover { border-color: var(--purple-600); transform: translateY(-4px); box-shadow: var(--shadow-sm); }
+    .step-num {
+      display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--purple-800), var(--purple-950)); color: var(--gold-300);
+      font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 1rem;
+      margin-bottom: 1rem; box-shadow: 0 6px 14px rgba(46, 16, 101, 0.2);
+    }
+    .process-step h3 { font-size: 1.1rem; color: var(--purple-900); margin-bottom: 0.45rem; }
+    .process-step p { font-size: 0.88rem; color: var(--slate); }
 
     /* Portfolio Section */
     .portfolio-section { background: var(--light-bg); }
     .portfolio-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.85rem;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.85rem;
     }
     .portfolio-card {
       background: var(--white); border: 1px solid var(--border); border-radius: 22px;
       overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
     }
-    .portfolio-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+    .portfolio-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); border-color: var(--purple-600); }
     .portfolio-preview {
       position: relative; background: linear-gradient(135deg, var(--purple-50), #fef3c7);
-      padding: 1.85rem 1.5rem 0; overflow: hidden;
+      padding: 2.35rem 1.5rem 0; overflow: hidden;
     }
     .mini-laptop {
       background: var(--charcoal); border-radius: 10px 10px 0 0; padding: 6px 6px 0;
@@ -361,7 +513,7 @@
     .mini-phone img { width: 100%; height: 100px; object-fit: cover; border-radius: 8px 8px 0 0; }
     .portfolio-tag {
       position: absolute; top: 12px; left: 12px;
-      background: rgba(24, 24, 27, 0.88); color: var(--gold-300);
+      background: rgba(24, 24, 27, 0.9); color: var(--gold-300);
       font-size: 0.7rem; font-weight: 700; padding: 0.28rem 0.7rem; border-radius: 999px;
       text-transform: uppercase; letter-spacing: 0.06em;
     }
@@ -379,7 +531,7 @@
     .packages-section .section-head p { color: #d4d4d8; }
     .packages-section .eyebrow { color: var(--gold-300); }
     .packages-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
       gap: 1.75rem; align-items: stretch;
     }
     .pkg-card {
@@ -397,10 +549,10 @@
     .pkg-card.popular:hover { transform: scale(1.03) translateY(-6px); }
     .popular-pill {
       position: absolute; top: -14px; right: 22px;
-      background: linear-gradient(135deg, var(--gold-400), var(--gold-600));
-      color: var(--white); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em;
+      background: linear-gradient(135deg, var(--gold-300), var(--gold-400));
+      color: var(--charcoal); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em;
       text-transform: uppercase; padding: 0.35rem 0.9rem; border-radius: 999px;
-      box-shadow: 0 6px 16px rgba(217, 119, 6, 0.4);
+      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.4);
     }
     .pkg-tier {
       font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em;
@@ -411,13 +563,38 @@
     .pkg-desc { font-size: 0.9rem; color: #d4d4d8; margin-bottom: 1.25rem; }
     .pkg-card.popular .pkg-desc { color: var(--slate); }
     .pkg-price { font-family: 'Outfit', sans-serif; font-size: 2.4rem; font-weight: 800; margin-bottom: 0.2rem; }
-    .pkg-price span { font-size: 0.88rem; font-weight: 500; opacity: 0.75; }
+    .pkg-price span { font-size: 0.88rem; font-weight: 500; opacity: 0.8; }
     .pkg-divider { height: 1px; background: rgba(255, 255, 255, 0.14); margin: 1.25rem 0; }
     .pkg-card.popular .pkg-divider { background: var(--border); }
     .pkg-list { list-style: none; margin-bottom: 1.85rem; flex: 1; }
-    .pkg-list li { display: flex; gap: 0.6rem; font-size: 0.9rem; margin-bottom: 0.72rem; }
-    .pkg-list li::before { content: "✓"; color: var(--gold-400); font-weight: 800; }
-    .pkg-card.popular .pkg-list li::before { color: var(--purple-700); }
+    .pkg-list li { display: flex; align-items: flex-start; gap: 0.65rem; font-size: 0.9rem; margin-bottom: 0.75rem; }
+    .pkg-check { width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px; color: var(--gold-300); }
+    .pkg-card.popular .pkg-check { color: var(--purple-700); }
+
+    /* FAQ Accordion */
+    .faq-section { background: var(--light-bg); }
+    .faq-list { max-width: 820px; margin: 0 auto; display: grid; gap: 0.9rem; }
+    .faq-item {
+      background: var(--white); border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .faq-item.open { border-color: var(--purple-600); box-shadow: var(--shadow-sm); }
+    .faq-q {
+      width: 100%; background: none; border: none; padding: 1.25rem 1.4rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      text-align: left; font-family: 'Outfit', sans-serif; font-size: 1.06rem;
+      font-weight: 700; color: var(--purple-900); cursor: pointer;
+    }
+    .faq-icon {
+      width: 28px; height: 28px; border-radius: 50%; background: var(--purple-50);
+      color: var(--purple-700); display: grid; place-items: center; flex-shrink: 0;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); background: var(--purple-900); color: var(--white); }
+    .faq-a {
+      max-height: 0; overflow: hidden; transition: max-height 0.3s ease;
+    }
+    .faq-a-inner { padding: 0 1.4rem 1.3rem; font-size: 0.92rem; color: var(--slate); }
 
     /* Contact Section */
     .contact-grid {
@@ -431,9 +608,10 @@
     .contact-info-card p { color: #e4e4e7; font-size: 0.94rem; margin-bottom: 1.75rem; }
     .contact-detail { display: flex; gap: 0.85rem; margin-bottom: 1.15rem; align-items: center; }
     .contact-icon {
-      width: 40px; height: 40px; border-radius: 10px; background: rgba(255,255,255,0.12);
-      color: var(--gold-300); display: grid; place-items: center; font-weight: 800; flex-shrink: 0;
+      width: 42px; height: 42px; border-radius: 12px; background: rgba(255,255,255,0.12);
+      color: var(--gold-300); display: grid; place-items: center; flex-shrink: 0;
     }
+    .contact-icon svg { width: 20px; height: 20px; }
     .contact-detail small { display: block; color: #d4d4d8; font-size: 0.76rem; }
     .contact-detail strong { font-size: 0.96rem; }
 
@@ -447,12 +625,23 @@
     .form-group input, .form-group select, .form-group textarea {
       width: 100%; padding: 0.82rem 1rem; border-radius: 10px;
       border: 1.5px solid var(--border); background: var(--light-bg);
-      font-family: inherit; font-size: 0.92rem; color: var(--charcoal); outline: none;
+      font-family: inherit; font-size: 0.92rem; color: var(--charcoal);
+      transition: border-color 0.2s, background 0.2s;
     }
     .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
-      border-color: var(--purple-700); background: var(--white);
+      outline: none; border-color: var(--purple-700); background: var(--white);
+      box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.12);
     }
-    .form-error { color: #dc2626; font-size: 0.82rem; margin-top: 0.35rem; display: none; }
+    .form-group [aria-invalid="true"] { border-color: var(--error); background: #fef2f2; }
+    .form-error { color: var(--error); font-size: 0.81rem; font-weight: 500; margin-top: 0.35rem; display: none; }
+
+    .form-success {
+      display: none; background: #f0fdf4; border: 1.5px solid #86efac;
+      border-radius: 16px; padding: 1.5rem; text-align: center;
+    }
+    .form-success h3 { color: #166534; font-size: 1.25rem; margin-bottom: 0.4rem; }
+    .form-success p { color: #15803d; font-size: 0.9rem; margin-bottom: 1.1rem; }
+    .form-success-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
 
     /* Footer */
     footer { background: var(--charcoal); color: #e4e4e7; padding: 3.75rem 0 2rem; }
@@ -464,9 +653,9 @@
     footer h4 { color: var(--gold-300); font-size: 0.98rem; margin-bottom: 1rem; }
     footer ul { list-style: none; }
     footer ul li { margin-bottom: 0.55rem; font-size: 0.88rem; }
-    footer ul a:hover { color: var(--gold-300); }
+    footer ul a:hover { color: var(--gold-300); text-decoration: underline; }
     .footer-bottom {
-      border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.12); padding-top: 1.5rem;
       display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem;
       font-size: 0.84rem; color: #a1a1aa;
     }
@@ -475,26 +664,37 @@
     .floating-wa {
       position: fixed; bottom: 22px; right: 22px; z-index: 999;
       width: 58px; height: 58px; border-radius: 50%;
-      background: linear-gradient(135deg, var(--whatsapp), var(--whatsapp-dark));
-      color: #fff; display: grid; place-items: center; font-size: 1.55rem;
-      box-shadow: 0 10px 26px rgba(34, 197, 94, 0.45);
-      transition: transform 0.25s ease;
+      background: linear-gradient(135deg, #22c55e, var(--whatsapp-dark));
+      color: #fff; display: grid; place-items: center;
+      box-shadow: 0 10px 26px rgba(21, 128, 61, 0.45);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
-    .floating-wa:hover { transform: scale(1.08); }
+    .floating-wa svg { width: 28px; height: 28px; }
+    .floating-wa:hover { transform: scale(1.08); box-shadow: 0 14px 32px rgba(21, 128, 61, 0.55); }
+
     .back-to-top {
-      position: fixed; bottom: 90px; right: 26px; z-index: 998;
-      width: 46px; height: 46px; border-radius: 50%; border: none; cursor: pointer;
-      background: var(--purple-900); color: var(--gold-300); font-size: 1.2rem;
-      box-shadow: var(--shadow-md); opacity: 0; pointer-events: none;
-      transition: opacity 0.3s ease, transform 0.25s ease;
+      position: fixed; bottom: 92px; right: 28px; z-index: 998;
+      width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(252, 211, 77, 0.3);
+      cursor: pointer; background: var(--purple-900); color: var(--gold-300);
+      display: grid; place-items: center;
+      box-shadow: var(--shadow-md); opacity: 0; visibility: hidden; pointer-events: none;
+      transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.25s ease;
     }
-    .back-to-top.show { opacity: 1; pointer-events: auto; }
+    .back-to-top svg { width: 20px; height: 20px; }
+    .back-to-top.show { opacity: 1; visibility: visible; pointer-events: auto; }
+    .back-to-top:hover { transform: translateY(-3px); }
 
     /* Scroll Reveal */
     .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.6s ease, transform 0.6s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
-    /* Mobile-First Refinements */
+    /* Responsive Breakpoints */
+    @media (max-width: 1080px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .service-cta-card { grid-column: span 2; }
+      .process-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
     @media (max-width: 980px) {
       .hero-grid, .contact-grid, .footer-grid { grid-template-columns: 1fr; }
       .device-rig { transform: none; max-width: 560px; margin: 0 auto; }
@@ -503,30 +703,49 @@
       .pkg-card.popular { transform: none; }
       .pkg-card.popular:hover { transform: translateY(-6px); }
       .nav-links {
-        position: fixed; top: 78px; left: 0; right: 0; background: var(--white);
+        position: fixed; top: var(--nav-height); left: 0; right: 0; background: var(--white);
         flex-direction: column; padding: 1.5rem 5% 2rem; gap: 1.15rem;
         border-bottom: 1px solid var(--border); box-shadow: var(--shadow-md);
-        transform: translateY(-140%); opacity: 0; pointer-events: none;
-        transition: transform 0.3s ease, opacity 0.3s ease;
+        transform: translateY(-12px); opacity: 0; visibility: hidden; pointer-events: none;
+        transition: transform 0.25s ease, opacity 0.25s ease, visibility 0.25s ease;
       }
-      .nav-links.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+      .nav-links.open { transform: translateY(0); opacity: 1; visibility: visible; pointer-events: auto; }
       .menu-toggle { display: flex; }
       .nav-actions .btn-whatsapp { display: none; }
     }
-    @media (max-width: 580px) {
-      .form-row { grid-template-columns: 1fr; }
+
+    @media (max-width: 640px) {
+      .services-grid, .process-grid, .form-row { grid-template-columns: 1fr; }
+      .service-cta-card { grid-column: span 1; padding: 1.75rem; }
       .brand img { height: 40px; }
       section { padding: 4.25rem 0; }
+      .contact-form-card, .contact-info-card { padding: 1.75rem 1.4rem; }
+    }
+
+    /* Respect Reduced Motion Preferences */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+      .device-rig { transform: none !important; }
+      .swarm-canvas-layer { display: none; }
     }
   </style>
 </head>
 <body>
 
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
   <!-- Sticky Navigation -->
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
       <a href="#home" class="brand" aria-label="DigitalEdge Web Solutions Home">
-        <img src="/logo.jpg" alt="DigitalEdge Web Solutions Logo" />
+        <img src="/logo.jpg" alt="DigitalEdge Web Solutions Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+        <div class="brand-fallback" aria-hidden="true">DE</div>
         <div class="brand-text">
           <strong>DigitalEdge</strong>
           <span>Build. Grow. Succeed.</span>
@@ -535,72 +754,79 @@
 
       <nav aria-label="Main Navigation">
         <ul class="nav-links" id="navLinks">
-          <li><a href="#home">Home</a></li>
+          <li><a href="#home" class="active">Home</a></li>
           <li><a href="#sa-business">Industries</a></li>
           <li><a href="#services">Services</a></li>
           <li><a href="#portfolio">Portfolio</a></li>
           <li><a href="#packages">Packages</a></li>
+          <li><a href="#faq">FAQ</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
 
       <div class="nav-actions">
         <a href="https://wa.me/27605559754?text=Hi%20DigitalEdge%20Web%20Solutions%2C%20I%27d%20like%20a%20free%20consultation." target="_blank" rel="noopener" class="btn btn-whatsapp">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 14.07c-.24.68-1.42 1.3-1.97 1.38-.51.07-1.15.1-1.86-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.3-5.07-4.5-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.35.07.13.07.75-.17 1.43z"/></svg>
           WhatsApp Consultation
         </a>
-        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">&#9776;</button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false" aria-controls="navLinks">&#9776;</button>
       </div>
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <!-- 3D Interactive Hero Section -->
     <section class="hero" id="home">
-      <div class="glow-orb orb-purple"></div>
-      <div class="glow-orb orb-gold"></div>
+      <div class="swarm-canvas-layer" id="particlesSwarmLayer" aria-hidden="true"></div>
+      <div class="glow-orb orb-purple" aria-hidden="true"></div>
+      <div class="glow-orb orb-gold" aria-hidden="true"></div>
 
       <div class="container hero-grid">
         <div>
-          <span class="badge">South African 3D Digital Experience</span>
+          <span class="badge"><span class="badge-dot" aria-hidden="true"></span> South African Digital Agency</span>
           <h1>Your Business Deserves More Than Just a <span class="gradient-text">Website.</span></h1>
-          <p>We help South African businesses build a powerful online presence through professional websites, online stores and smart digital solutions.</p>
+          <p>We help South African businesses build a powerful online presence through high-converting websites, online stores, and smart digital solutions.</p>
           <div class="hero-cta">
             <a href="#services" class="btn btn-purple">Explore Our Services</a>
             <a href="#contact" class="btn btn-outline">Get a Free Consultation</a>
           </div>
           <div class="hero-trust">
-            <span><i class="trust-dot"></i> .co.za Domains</span>
-            <span><i class="trust-dot"></i> PayFast, Yoco &amp; Ozow</span>
-            <span><i class="trust-dot"></i> Mobile-First &amp; WhatsApp Ready</span>
+            <span><i class="trust-dot" aria-hidden="true"></i> .co.za Domains</span>
+            <span><i class="trust-dot" aria-hidden="true"></i> PayFast, Yoco &amp; Ozow</span>
+            <span><i class="trust-dot" aria-hidden="true"></i> Mobile-First &amp; WhatsApp Ready</span>
           </div>
         </div>
 
         <div class="stage-3d" id="heroStage" aria-label="Interactive 3D laptop and mobile website preview">
-          <div class="float-card fc-top">
+          <div class="float-card fc-top" aria-hidden="true">
             WhatsApp Enquiry
             <small>Direct to 060 555 9754</small>
           </div>
-          <div class="float-card fc-bottom">
+          <div class="float-card fc-bottom" aria-hidden="true">
             SA Online Store Ready
             <small>From R2,800 Once-Off</small>
           </div>
 
           <div class="device-rig" id="deviceRig">
             <div class="laptop-frame">
-              <div class="laptop-camera"></div>
+              <div class="laptop-topbar" aria-hidden="true">
+                <div class="laptop-dots"><span></span><span></span><span></span></div>
+                <div class="laptop-url">yourbusiness.co.za</div>
+                <div class="laptop-camera"></div>
+              </div>
               <div class="laptop-screen">
-                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1000&q=80" alt="South African entrepreneur working on a laptop" loading="eager" />
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1000&q=80" alt="South African entrepreneur working on a laptop" loading="eager" fetchpriority="high" decoding="async" />
                 <div class="screen-glass">
                   <small>Build. Grow. Succeed.</small>
                   <strong>Websites Engineered for South African Growth</strong>
                 </div>
               </div>
             </div>
-            <div class="laptop-base"></div>
+            <div class="laptop-base" aria-hidden="true"></div>
 
             <div class="phone-frame">
               <div class="phone-screen">
-                <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=500&q=80" alt="Mobile e-commerce storefront preview" loading="eager" />
+                <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=500&q=80" alt="Mobile e-commerce storefront preview" loading="eager" decoding="async" />
                 <div class="phone-chip">Mobile-First View</div>
               </div>
             </div>
@@ -629,7 +855,7 @@
         <div class="sa-grid reveal">
           <article class="sa-card">
             <div class="sa-img">
-              <img src="https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?auto=format&fit=crop&w=700&q=80" alt="Local fashion boutique owner managing an online store" loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?auto=format&fit=crop&w=700&q=80" alt="Local fashion boutique owner managing an online store" loading="lazy" decoding="async" />
               <span class="sa-domain">yourboutique.co.za</span>
             </div>
             <div class="sa-body">
@@ -641,7 +867,7 @@
 
           <article class="sa-card">
             <div class="sa-img">
-              <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=700&q=80" alt="Mechanic running an automotive workshop" loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=700&q=80" alt="Mechanic running an automotive workshop" loading="lazy" decoding="async" />
               <span class="sa-domain">yourworkshop.co.za</span>
             </div>
             <div class="sa-body">
@@ -653,7 +879,7 @@
 
           <article class="sa-card">
             <div class="sa-img">
-              <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=700&q=80" alt="Beauty salon owner managing appointments" loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=700&q=80" alt="Beauty salon owner managing appointments" loading="lazy" decoding="async" />
               <span class="sa-domain">yoursalon.co.za</span>
             </div>
             <div class="sa-body">
@@ -665,7 +891,7 @@
 
           <article class="sa-card">
             <div class="sa-img">
-              <img src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=700&q=80" alt="Catering business displaying products online" loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=700&q=80" alt="Catering business displaying products online" loading="lazy" decoding="async" />
               <span class="sa-domain">yourcatering.co.za</span>
             </div>
             <div class="sa-body">
@@ -677,7 +903,7 @@
 
           <article class="sa-card">
             <div class="sa-img">
-              <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=700&q=80" alt="Schools and educational services" loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=700&q=80" alt="Schools and educational services" loading="lazy" decoding="async" />
               <span class="sa-domain">youracademy.co.za</span>
             </div>
             <div class="sa-body">
@@ -689,7 +915,7 @@
 
           <article class="sa-card">
             <div class="sa-img">
-              <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=700&q=80" alt="Small business owner packaging customer orders" loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=700&q=80" alt="Small business owner packaging customer orders" loading="lazy" decoding="async" />
               <span class="sa-domain">yourshop.co.za</span>
             </div>
             <div class="sa-body">
@@ -702,18 +928,25 @@
       </div>
     </section>
 
-    <!-- Core Services (10 Services) -->
+    <!-- Core Services (10 Services + Filter Tabs + Balanced CTA Card) -->
     <section id="services">
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">What We Build</span>
-          <h2>Services With Realistic Visuals</h2>
+          <h2>End-to-End Digital Services</h2>
           <p>Modern websites, e-commerce stores, operational portals, and brand systems tailored to your business goals.</p>
         </div>
 
-        <div class="services-grid reveal">
-          <article class="service-card">
-            <div class="service-img"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=700&q=80" alt="Business Website Development" loading="lazy" /></div>
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter services by category">
+          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All Services (10)</button>
+          <button class="filter-btn" data-filter="web" role="tab" aria-selected="false">Websites &amp; Stores</button>
+          <button class="filter-btn" data-filter="systems" role="tab" aria-selected="false">Apps &amp; Systems</button>
+          <button class="filter-btn" data-filter="growth" role="tab" aria-selected="false">Brand, Email &amp; SEO</button>
+        </div>
+
+        <div class="services-grid reveal" id="servicesGrid">
+          <article class="service-card" data-category="web">
+            <div class="service-img"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=700&q=80" alt="Business Website Development" loading="lazy" decoding="async" /></div>
             <div class="service-body">
               <h3>Business Website Development</h3>
               <p>Fast, responsive, conversion-focused websites built to showcase your brand and generate enquiries.</p>
@@ -721,8 +954,8 @@
             </div>
           </article>
 
-          <article class="service-card">
-            <div class="service-img"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=700&q=80" alt="E-commerce Website Development" loading="lazy" /></div>
+          <article class="service-card" data-category="web">
+            <div class="service-img"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=700&q=80" alt="E-commerce Website Development" loading="lazy" decoding="async" /></div>
             <div class="service-body">
               <h3>E-commerce Website Development</h3>
               <p>Online stores with Rand pricing, stock control, and PayFast, Yoco, Ozow &amp; card checkout.</p>
@@ -730,8 +963,8 @@
             </div>
           </article>
 
-          <article class="service-card">
-            <div class="service-img"><img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=700&q=80" alt="Website Redesign" loading="lazy" /></div>
+          <article class="service-card" data-category="web">
+            <div class="service-img"><img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=700&q=80" alt="Website Redesign" loading="lazy" decoding="async" /></div>
             <div class="service-body">
               <h3>Website Redesign</h3>
               <p>Upgrade outdated websites into sharp, mobile-first digital platforms that load fast and build trust.</p>
@@ -739,8 +972,8 @@
             </div>
           </article>
 
-          <article class="service-card">
-            <div class="service-img"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=80" alt="Website Maintenance" loading="lazy" /></div>
+          <article class="service-card" data-category="web">
+            <div class="service-img"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=80" alt="Website Maintenance" loading="lazy" decoding="async" /></div>
             <div class="service-body">
               <h3>Website Maintenance</h3>
               <p>Ongoing updates, security checks, backups, and performance monitoring to keep your site online 24/7.</p>
@@ -748,8 +981,8 @@
             </div>
           </article>
 
-          <article class="service-card">
-            <div class="service-img"><img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=700&q=80" alt="Custom Web Applications" loading="lazy" /></div>
+          <article class="service-card" data-category="systems">
+            <div class="service-img"><img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=700&q=80" alt="Custom Web Applications" loading="lazy" decoding="async" /></div>
             <div class="service-body">
               <h3>Custom Web Applications</h3>
               <p>Tailored web applications designed around your business workflows, forms, and customer journeys.</p>
@@ -757,8 +990,8 @@
             </div>
           </article>
 
-          <article class="service-card">
-            <div class="service-img"><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=700&q=80" alt="Employee Portals and Management Systems" loading="lazy" /></div>
+          <article class="service-card" data-category="systems">
+            <div class="service-img"><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=700&q=80" alt="Employee Portals and Management Systems" loading="lazy" decoding="async" /></div>
             <div class="service-body">
               <h3>Employee Portals &amp; Management Systems</h3>
               <p>Role-based portals for staff management, fleet compliance, subscriptions, and operational reporting.</p>
@@ -766,8 +999,8 @@
             </div>
           </article>
 
-          <article class="service-card">
-            <div class="service-img"><img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=700&q=80" alt="Business Branding and Logo Design" loading="lazy" /></div>
+          <article class="service-card" data-category="growth">
+            <div class="service-img"><img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=700&q=80" alt="Business Branding and Logo Design" loading="lazy" decoding="async" /></div>
             <div class="service-body">
               <h3>Business Branding &amp; Logo Design</h3>
               <p>Distinctive logos, brand guidelines, posters, and cohesive visual identities for print and digital.</p>
@@ -775,8 +1008,8 @@
             </div>
           </article>
 
-          <article class="service-card">
-            <div class="service-img"><img src="https://images.unsplash.com/photo-1557200134-90327ee9fafa?auto=format&fit=crop&w=700&q=80" alt="Professional Business Emails" loading="lazy" /></div>
+          <article class="service-card" data-category="growth">
+            <div class="service-img"><img src="https://images.unsplash.com/photo-1557200134-90327ee9fafa?auto=format&fit=crop&w=700&q=80" alt="Professional Business Emails" loading="lazy" decoding="async" /></div>
             <div class="service-body">
               <h3>Professional Business Emails</h3>
               <p>.co.za domain registration, DNS setup, SSL security, and branded @yourbusiness.co.za email accounts.</p>
@@ -784,8 +1017,8 @@
             </div>
           </article>
 
-          <article class="service-card">
-            <div class="service-img"><img src="https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?auto=format&fit=crop&w=700&q=80" alt="Search Engine Optimisation" loading="lazy" /></div>
+          <article class="service-card" data-category="growth">
+            <div class="service-img"><img src="https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?auto=format&fit=crop&w=700&q=80" alt="Search Engine Optimisation" loading="lazy" decoding="async" /></div>
             <div class="service-body">
               <h3>Search Engine Optimisation (SEO)</h3>
               <p>On-page SEO, speed optimisation, and Google Business Profile setup so local clients find you first.</p>
@@ -793,14 +1026,57 @@
             </div>
           </article>
 
-          <article class="service-card">
-            <div class="service-img"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=80" alt="Digital Solutions and Automation" loading="lazy" /></div>
+          <article class="service-card" data-category="systems">
+            <div class="service-img"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=80" alt="Digital Solutions and Automation" loading="lazy" decoding="async" /></div>
             <div class="service-body">
               <h3>Digital Solutions &amp; Automation</h3>
               <p>Smart enquiry forms, WhatsApp routing, and workflow automation that reduce manual admin.</p>
               <a href="#contact" class="service-link" data-service="Digital Solutions and Automation">Request Service &rarr;</a>
             </div>
           </article>
+
+          <div class="service-cta-card" id="serviceCtaCard">
+            <span class="eyebrow">Custom Scope</span>
+            <h3>Need a Tailored Digital Solution?</h3>
+            <p>Not sure which service or package fits your business best? Tell us what you want to achieve and we’ll recommend a clear, cost-effective roadmap.</p>
+            <div class="service-cta-actions">
+              <a href="#contact" class="btn btn-gold">Get a Free Proposal</a>
+              <a href="https://wa.me/27605559754?text=Hi%20DigitalEdge%20Web%20Solutions%2C%20I%20need%20advice%20on%20the%20right%20digital%20solution%20for%20my%20business." target="_blank" rel="noopener" class="btn btn-whatsapp">Chat on WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Step Process -->
+    <section class="process-section" aria-label="Our Development Process">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Simple &amp; Transparent</span>
+          <h2>How We Take You Live</h2>
+          <p>A structured, stress-free workflow from your first WhatsApp message to launch day.</p>
+        </div>
+        <div class="process-grid reveal">
+          <div class="process-step">
+            <span class="step-num">01</span>
+            <h3>Discovery &amp; Quote</h3>
+            <p>We discuss your business goals, target clients, and required features, then send a clear Rand quote.</p>
+          </div>
+          <div class="process-step">
+            <span class="step-num">02</span>
+            <h3>Design &amp; Content</h3>
+            <p>We craft a mobile-first layout tailored to your brand colours, typography, and service messaging.</p>
+          </div>
+          <div class="process-step">
+            <span class="step-num">03</span>
+            <h3>Build &amp; Integrate</h3>
+            <p>We code fast, SEO-ready pages and connect WhatsApp enquiries, business emails, and SA payments.</p>
+          </div>
+          <div class="process-step">
+            <span class="step-num">04</span>
+            <h3>Launch &amp; Support</h3>
+            <p>We deploy with SSL security, connect your .co.za domain, and provide dedicated post-launch support.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -835,11 +1111,11 @@
             <div class="pkg-price">R2,800 <span>/ once-off</span></div>
             <div class="pkg-divider"></div>
             <ul class="pkg-list">
-              <li>Up to 4 Custom Responsive Pages</li>
-              <li>Mobile-First Modern UI Design</li>
-              <li>Direct WhatsApp &amp; Contact Form Integration</li>
-              <li>Basic On-Page SEO &amp; Google Maps Setup</li>
-              <li>Free SSL Certificate &amp; Cloud Hosting Setup</li>
+              <li><svg class="pkg-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Up to 4 Custom Responsive Pages</li>
+              <li><svg class="pkg-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Mobile-First Modern UI Design</li>
+              <li><svg class="pkg-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Direct WhatsApp &amp; Contact Form Integration</li>
+              <li><svg class="pkg-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Basic On-Page SEO &amp; Google Maps Setup</li>
+              <li><svg class="pkg-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Free SSL Certificate &amp; Cloud Hosting Setup</li>
             </ul>
             <a href="https://wa.me/27605559754?text=Hi%20DigitalEdge%20Web%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20the%20Business%20Launchpad%20package%20(R2%2C800)." target="_blank" rel="noopener" class="btn btn-gold">Enquire on WhatsApp</a>
           </div>
@@ -852,12 +1128,12 @@
             <div class="pkg-price">R5,500 <span>/ once-off</span></div>
             <div class="pkg-divider"></div>
             <ul class="pkg-list">
-              <li>Up to 8 Custom Pages + Interactive 3D Hero</li>
-              <li>Custom Domain &amp; Up to 5 Business Emails</li>
-              <li>Booking / Quote Request System</li>
-              <li>Speed Optimisation &amp; Technical SEO</li>
-              <li>Google Business Profile &amp; Analytics Setup</li>
-              <li>30 Days Post-Launch Priority Support</li>
+              <li><svg class="pkg-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Up to 8 Custom Pages + Interactive 3D Hero</li>
+              <li><svg class="pkg-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Custom Domain &amp; Up to 5 Business Emails</li>
+              <li><svg class="pkg-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Booking / Quote Request System</li>
+              <li><svg class="pkg-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Speed Optimisation &amp; Technical SEO</li>
+              <li><svg class="pkg-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Google Business Profile &amp; Analytics Setup</li>
+              <li><svg class="pkg-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> 30 Days Post-Launch Priority Support</li>
             </ul>
             <a href="https://wa.me/27605559754?text=Hi%20DigitalEdge%20Web%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20the%20Pro%20Brand%20%26%203D%20Interactive%20package%20(R5%2C500)." target="_blank" rel="noopener" class="btn btn-purple">Enquire on WhatsApp</a>
           </div>
@@ -869,13 +1145,66 @@
             <div class="pkg-price">R8,900 <span>/ once-off</span></div>
             <div class="pkg-divider"></div>
             <ul class="pkg-list">
-              <li>Full E-Commerce Store (Up to 50 Products)</li>
-              <li>PayFast, Yoco, Ozow &amp; Card Checkout</li>
-              <li>Interactive 3D Product Preview Support</li>
-              <li>Automated Order Emails &amp; Stock Dashboard</li>
-              <li>Staff Training &amp; 60 Days Priority Support</li>
+              <li><svg class="pkg-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Full E-Commerce Store (Up to 50 Products)</li>
+              <li><svg class="pkg-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> PayFast, Yoco, Ozow &amp; Card Checkout</li>
+              <li><svg class="pkg-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Interactive 3D Product Preview Support</li>
+              <li><svg class="pkg-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Automated Order Emails &amp; Stock Dashboard</li>
+              <li><svg class="pkg-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Staff Training &amp; 60 Days Priority Support</li>
             </ul>
             <a href="https://wa.me/27605559754?text=Hi%20DigitalEdge%20Web%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20the%20Online%20Store%20%26%20Portal%20package%20(R8%2C900)." target="_blank" rel="noopener" class="btn btn-gold">Enquire on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Frequently Asked Questions -->
+    <section class="faq-section" id="faq">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Common Questions</span>
+          <h2>Frequently Asked Questions</h2>
+          <p>Quick answers about timelines, South African payment integrations, domains, and ongoing support.</p>
+        </div>
+
+        <div class="faq-list reveal" id="faqList">
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              How long does it take to build my website?
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">A Business Launchpad website typically goes live within 5 to 7 working days once your business info and photos are ready. Pro Brand sites take 7 to 14 working days, and full E-Commerce stores or custom portals take 2 to 3 weeks.</div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              Do I own my .co.za domain and website?
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">Yes, 100%. Your .co.za domain, brand assets, and website belong to your business—we never lock clients into proprietary contracts.</div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              Which South African payment gateways do you support?
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">We integrate PayFast, Yoco, Ozow (Instant EFT), Peach Payments, and standard credit/debit card checkouts, all priced natively in South African Rands (ZAR).</div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              Can customers enquire or order directly via WhatsApp?
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">Yes! Every website we build includes mobile-friendly click-to-WhatsApp buttons and smart forms that send pre-formatted customer enquiries straight to your WhatsApp Business number.</div>
+            </div>
           </div>
         </div>
       </div>
@@ -896,14 +1225,18 @@
             <p>Whether you need a new business website, an online store, or a custom operational portal, we respond promptly with a clear roadmap.</p>
 
             <div class="contact-detail">
-              <div class="contact-icon">WA</div>
+              <div class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 14.07c-.24.68-1.42 1.3-1.97 1.38-.51.07-1.15.1-1.86-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.3-5.07-4.5-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.35.07.13.07.75-.17 1.43z"/></svg>
+              </div>
               <div>
                 <small>WhatsApp &amp; Direct Enquiries</small>
                 <strong><a href="https://wa.me/27605559754" target="_blank" rel="noopener">060 555 9754</a></strong>
               </div>
             </div>
             <div class="contact-detail">
-              <div class="contact-icon">DE</div>
+              <div class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+              </div>
               <div>
                 <small>Brand Tagline</small>
                 <strong>Build. Grow. Succeed.</strong>
@@ -915,58 +1248,69 @@
             </a>
           </div>
 
-          <form class="contact-form-card" id="contactForm" novalidate>
-            <div class="form-row">
-              <div class="form-group">
-                <label for="fullName">Full Name *</label>
-                <input type="text" id="fullName" placeholder="Your full name" required />
-                <div class="form-error" id="errName">Please enter your full name.</div>
+          <div class="contact-form-card">
+            <form id="contactForm" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="fullName">Full Name *</label>
+                  <input type="text" id="fullName" autocomplete="name" placeholder="Your full name" aria-describedby="errName" required />
+                  <div class="form-error" id="errName" role="alert">Please enter your full name.</div>
+                </div>
+                <div class="form-group">
+                  <label for="email">Email Address *</label>
+                  <input type="email" id="email" autocomplete="email" placeholder="you@business.co.za" aria-describedby="errEmail" required />
+                  <div class="form-error" id="errEmail" role="alert">Please enter a valid email address.</div>
+                </div>
               </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="businessName">Business Name *</label>
+                  <input type="text" id="businessName" autocomplete="organization" placeholder="Your company or brand" aria-describedby="errBusiness" required />
+                  <div class="form-error" id="errBusiness" role="alert">Please enter your business name.</div>
+                </div>
+                <div class="form-group">
+                  <label for="serviceRequired">Service Required *</label>
+                  <select id="serviceRequired" aria-describedby="errService" required>
+                    <option value="">Select a service or package...</option>
+                    <option value="Business Launchpad (R2,800)">Business Launchpad — R2,800</option>
+                    <option value="Pro Brand & 3D Interactive (R5,500)">Pro Brand &amp; 3D Interactive — R5,500</option>
+                    <option value="Online Store & Portal (R8,900)">Online Store &amp; Portal — R8,900</option>
+                    <option value="Business Website Development">Business Website Development</option>
+                    <option value="E-commerce Website Development">E-commerce Website Development</option>
+                    <option value="Website Redesign">Website Redesign</option>
+                    <option value="Website Maintenance">Website Maintenance</option>
+                    <option value="Custom Web Applications">Custom Web Applications</option>
+                    <option value="Employee Portals and Management Systems">Employee Portals &amp; Management Systems</option>
+                    <option value="Business Branding and Logo Design">Business Branding &amp; Logo Design</option>
+                    <option value="Professional Business Emails">Professional Business Emails</option>
+                    <option value="Search Engine Optimisation">Search Engine Optimisation</option>
+                    <option value="Digital Solutions and Automation">Digital Solutions &amp; Automation</option>
+                  </select>
+                  <div class="form-error" id="errService" role="alert">Please select a service or package.</div>
+                </div>
+              </div>
+
               <div class="form-group">
-                <label for="email">Email Address *</label>
-                <input type="email" id="email" placeholder="you@business.co.za" required />
-                <div class="form-error" id="errEmail">Please enter a valid email address.</div>
+                <label for="projectDesc">Project Description *</label>
+                <textarea id="projectDesc" rows="4" placeholder="Tell us about your business, goals, and timeline..." aria-describedby="errDesc" required></textarea>
+                <div class="form-error" id="errDesc" role="alert">Please share a brief description of your project.</div>
+              </div>
+
+              <button type="submit" class="btn btn-whatsapp" style="width:100%;padding:0.95rem;">
+                Send Project Details via WhatsApp
+              </button>
+            </form>
+
+            <div class="form-success" id="formSuccess" role="status" aria-live="polite">
+              <h3>Your WhatsApp Enquiry Is Ready!</h3>
+              <p>If WhatsApp didn’t open automatically, click the button below to send your formatted project details directly to DigitalEdge.</p>
+              <div class="form-success-actions">
+                <a id="waFallbackLink" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp">Open WhatsApp Now</a>
+                <button type="button" id="resetFormBtn" class="btn btn-outline">Edit Details</button>
               </div>
             </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label for="businessName">Business Name *</label>
-                <input type="text" id="businessName" placeholder="Your company or brand" required />
-                <div class="form-error" id="errBusiness">Please enter your business name.</div>
-              </div>
-              <div class="form-group">
-                <label for="serviceRequired">Service Required *</label>
-                <select id="serviceRequired" required>
-                  <option value="">Select a service or package...</option>
-                  <option value="Business Launchpad (R2,800)">Business Launchpad — R2,800</option>
-                  <option value="Pro Brand & 3D Interactive (R5,500)">Pro Brand &amp; 3D Interactive — R5,500</option>
-                  <option value="Online Store & Portal (R8,900)">Online Store &amp; Portal — R8,900</option>
-                  <option value="Business Website Development">Business Website Development</option>
-                  <option value="E-commerce Website Development">E-commerce Website Development</option>
-                  <option value="Website Redesign">Website Redesign</option>
-                  <option value="Website Maintenance">Website Maintenance</option>
-                  <option value="Custom Web Applications">Custom Web Applications</option>
-                  <option value="Employee Portals and Management Systems">Employee Portals &amp; Management Systems</option>
-                  <option value="Business Branding and Logo Design">Business Branding &amp; Logo Design</option>
-                  <option value="Professional Business Emails">Professional Business Emails</option>
-                  <option value="Search Engine Optimisation">Search Engine Optimisation</option>
-                  <option value="Digital Solutions and Automation">Digital Solutions &amp; Automation</option>
-                </select>
-                <div class="form-error" id="errService">Please select a service or package.</div>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="projectDesc">Project Description *</label>
-              <textarea id="projectDesc" rows="4" placeholder="Tell us about your business, goals, and timeline..." required></textarea>
-              <div class="form-error" id="errDesc">Please share a brief description of your project.</div>
-            </div>
-
-            <button type="submit" class="btn btn-whatsapp" style="width:100%;padding:0.95rem;">
-              Send Project Details via WhatsApp
-            </button>
-          </form>
+          </div>
         </div>
       </div>
     </section>
@@ -978,7 +1322,7 @@
       <div class="footer-grid">
         <div>
           <div class="footer-logo">
-            <img src="/logo.jpg" alt="DigitalEdge Web Solutions Logo" />
+            <img src="/logo.jpg" alt="DigitalEdge Web Solutions Logo" onerror="this.style.display='none';" />
           </div>
           <p style="font-size:0.9rem;color:#d4d4d8;max-width:340px;">
             DigitalEdge Web Solutions builds professional websites, e-commerce stores, custom portals, and digital solutions for South African businesses. Build. Grow. Succeed.
@@ -993,6 +1337,7 @@
             <li><a href="#services">Our Services</a></li>
             <li><a href="#portfolio">3D Portfolio</a></li>
             <li><a href="#packages">Packages</a></li>
+            <li><a href="#faq">FAQ</a></li>
             <li><a href="#contact">Contact Us</a></li>
           </ul>
         </div>
@@ -1007,7 +1352,7 @@
       </div>
 
       <div class="footer-bottom">
-        <span>&copy; 2026 DigitalEdge Web Solutions. All rights reserved.</span>
+        <span>&copy; <span id="currentYear">2026</span> DigitalEdge Web Solutions. All rights reserved.</span>
         <span>Mobile-first, fast-loading &amp; optimised for Vercel deployment.</span>
       </div>
     </div>
@@ -1015,153 +1360,868 @@
 
   <!-- Floating WhatsApp & Back-to-Top -->
   <a href="https://wa.me/27605559754?text=Hi%20DigitalEdge%20Web%20Solutions%2C%20I%27d%20like%20to%20enquire%20about%20a%20website." target="_blank" rel="noopener" class="floating-wa" aria-label="Chat on WhatsApp">
-    &#9993;
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 14.07c-.24.68-1.42 1.3-1.97 1.38-.51.07-1.15.1-1.86-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.3-5.07-4.5-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.35.07.13.07.75-.17 1.43z"/></svg>
   </a>
-  <button class="back-to-top" id="backToTop" aria-label="Back to top">&uarr;</button>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+  </button>
 
   <script>
-    const WHATSAPP_NUMBER = '27605559754';
+    (() => {
+      const WHATSAPP_NUMBER = '27605559754';
 
-    // EASY PORTFOLIO MANAGEMENT: Add projects or replace images here
-    const portfolioProjects = [
-      {
-        title: 'Xilauli Professional Services',
-        category: 'Corporate Services',
-        badge: 'Live Project',
-        description: 'Responsive corporate website featuring company services, brand identity, and direct enquiry integration.',
-        desktopImg: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=700&q=80',
-        mobileImg: 'https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=400&q=80',
-        url: 'https://xilauli-professionals.co.za',
-        buttonLabel: 'View Website'
-      },
-      {
-        title: 'SA Fashion Boutique Store',
-        category: 'E-Commerce',
-        badge: 'Demonstration Project',
-        description: 'Mobile-first online clothing store concept with Rand pricing, quick cart checkout, and WhatsApp order enquiries.',
-        desktopImg: 'https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?auto=format&fit=crop&w=700&q=80',
-        mobileImg: 'https://images.unsplash.com/photo-1512428559087-560fa5ceab42?auto=format&fit=crop&w=400&q=80',
-        url: '#contact',
-        buttonLabel: 'Request Similar Build'
-      },
-      {
-        title: 'Operations & Fleet Portal',
-        category: 'Management System',
-        badge: 'Demonstration Project',
-        description: 'Role-based internal portal concept for tracking branch teams, vehicle compliance, subscriptions, and records.',
-        desktopImg: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=80',
-        mobileImg: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=400&q=80',
-        url: '#contact',
-        buttonLabel: 'Request Similar Build'
-      }
-    ];
+      // Dynamic Copyright Year
+      const yearEl = document.getElementById('currentYear');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-    document.getElementById('portfolioGrid').innerHTML = portfolioProjects.map(p => `
-      <article class="portfolio-card">
-        <div class="portfolio-preview">
-          <span class="portfolio-tag">${p.badge}</span>
-          <div class="mini-laptop">
-            <img src="${p.desktopImg}" alt="${p.title} desktop preview" loading="lazy" />
+      // Portfolio Data (Easy to extend)
+      const portfolioProjects = [
+        {
+          title: 'Xilauli Professional Services',
+          category: 'Corporate Services',
+          badge: 'Live Project',
+          description: 'Responsive corporate website featuring company services, brand identity, and direct enquiry integration.',
+          desktopImg: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=700&q=80',
+          mobileImg: 'https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=400&q=80',
+          url: 'https://xilauli-professionals.co.za',
+          buttonLabel: 'View Website',
+          relatedService: ''
+        },
+        {
+          title: 'SA Fashion Boutique Store',
+          category: 'E-Commerce',
+          badge: 'Demonstration Project',
+          description: 'Mobile-first online clothing store concept with Rand pricing, quick cart checkout, and WhatsApp order enquiries.',
+          desktopImg: 'https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?auto=format&fit=crop&w=700&q=80',
+          mobileImg: 'https://images.unsplash.com/photo-1512428559087-560fa5ceab42?auto=format&fit=crop&w=400&q=80',
+          url: '#contact',
+          buttonLabel: 'Request Similar Build',
+          relatedService: 'E-commerce Website Development'
+        },
+        {
+          title: 'Operations & Fleet Portal',
+          category: 'Management System',
+          badge: 'Demonstration Project',
+          description: 'Role-based internal portal concept for tracking branch teams, vehicle compliance, subscriptions, and records.',
+          desktopImg: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=80',
+          mobileImg: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=400&q=80',
+          url: '#contact',
+          buttonLabel: 'Request Similar Build',
+          relatedService: 'Employee Portals and Management Systems'
+        }
+      ];
+
+      // Render Portfolio Safely
+      const portfolioGrid = document.getElementById('portfolioGrid');
+      portfolioGrid.innerHTML = portfolioProjects.map(p => `
+        <article class="portfolio-card">
+          <div class="portfolio-preview">
+            <span class="portfolio-tag">${p.badge}</span>
+            <div class="mini-laptop">
+              <img src="${p.desktopImg}" alt="${p.title} desktop preview" loading="lazy" decoding="async" />
+            </div>
+            <div class="mini-phone">
+              <img src="${p.mobileImg}" alt="${p.title} mobile preview" loading="lazy" decoding="async" />
+            </div>
           </div>
-          <div class="mini-phone">
-            <img src="${p.mobileImg}" alt="${p.title} mobile preview" loading="lazy" />
+          <div class="portfolio-body">
+            <span class="portfolio-cat">${p.category}</span>
+            <h3>${p.title}</h3>
+            <p>${p.description}</p>
+            <a href="${p.url}" ${p.url.startsWith('http') ? 'target="_blank" rel="noopener"' : ''} ${p.relatedService ? `data-prefill-service="${p.relatedService}"` : ''} class="btn btn-outline">${p.buttonLabel}</a>
           </div>
-        </div>
-        <div class="portfolio-body">
-          <span class="portfolio-cat">${p.category}</span>
-          <h3>${p.title}</h3>
-          <p>${p.description}</p>
-          <a href="${p.url}" ${p.url.startsWith('http') ? 'target="_blank" rel="noopener"' : ''} class="btn btn-outline">${p.buttonLabel}</a>
-        </div>
-      </article>
-    `).join('');
+        </article>
+      `).join('');
 
-    // Subtle 3D Mouse Tilt on Desktop Hero Stage
-    const heroStage = document.getElementById('heroStage');
-    const deviceRig = document.getElementById('deviceRig');
-    if (window.matchMedia('(min-width: 981px)').matches && heroStage && deviceRig) {
-      heroStage.addEventListener('mousemove', (e) => {
-        const rect = heroStage.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width - 0.5;
-        const y = (e.clientY - rect.top) / rect.height - 0.5;
-        deviceRig.style.transform = `rotateY(${-10 + x * 14}deg) rotateX(${5 - y * 10}deg)`;
-      });
-      heroStage.addEventListener('mouseleave', () => {
-        deviceRig.style.transform = 'rotateY(-10deg) rotateX(5deg)';
-      });
-    }
-
-    // Sticky Navbar & Back-to-Top
-    const navbar = document.getElementById('navbar');
-    const backToTop = document.getElementById('backToTop');
-    window.addEventListener('scroll', () => {
-      navbar.classList.toggle('scrolled', window.scrollY > 20);
-      backToTop.classList.toggle('show', window.scrollY > 500);
-    });
-    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-
-    // Mobile Menu
-    const menuToggle = document.getElementById('menuToggle');
-    const navLinks = document.getElementById('navLinks');
-    menuToggle.addEventListener('click', () => {
-      const isOpen = navLinks.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', isOpen);
-      menuToggle.innerHTML = isOpen ? '&times;' : '&#9776;';
-    });
-    navLinks.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-        menuToggle.innerHTML = '&#9776;';
-      });
-    });
-
-    // Pre-select Service from Service Cards
-    document.querySelectorAll('.service-link').forEach(link => {
-      link.addEventListener('click', () => {
-        document.getElementById('serviceRequired').value = link.getAttribute('data-service');
-      });
-    });
-
-    // Scroll Reveal Animations
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
+      // Pre-select Service from Service Cards & Portfolio Cards
+      const serviceSelect = document.getElementById('serviceRequired');
+      document.addEventListener('click', (e) => {
+        const trigger = e.target.closest('[data-service], [data-prefill-service]');
+        if (!trigger) return;
+        const val = trigger.getAttribute('data-service') || trigger.getAttribute('data-prefill-service');
+        if (val && serviceSelect) {
+          serviceSelect.value = val;
+          serviceSelect.dispatchEvent(new Event('change'));
         }
       });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-    // Validated WhatsApp Contact Form
-    document.getElementById('contactForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const fullName = document.getElementById('fullName').value.trim();
-      const email = document.getElementById('email').value.trim();
-      const businessName = document.getElementById('businessName').value.trim();
-      const serviceRequired = document.getElementById('serviceRequired').value;
-      const projectDesc = document.getElementById('projectDesc').value.trim();
+      // Service Category Filters
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const serviceCards = document.querySelectorAll('#servicesGrid .service-card');
+      const serviceCtaCard = document.getElementById('serviceCtaCard');
 
-      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-      document.getElementById('errName').style.display = fullName ? 'none' : 'block';
-      document.getElementById('errEmail').style.display = emailValid ? 'none' : 'block';
-      document.getElementById('errBusiness').style.display = businessName ? 'none' : 'block';
-      document.getElementById('errService').style.display = serviceRequired ? 'none' : 'block';
-      document.getElementById('errDesc').style.display = projectDesc ? 'none' : 'block';
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter');
+          filterBtns.forEach(b => {
+            b.classList.remove('active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
 
-      if (!fullName || !emailValid || !businessName || !serviceRequired || !projectDesc) return;
+          serviceCards.forEach(card => {
+            const match = filter === 'all' || card.getAttribute('data-category') === filter;
+            card.classList.toggle('is-hidden', !match);
+          });
 
-      const message =
-        `Hi DigitalEdge Web Solutions! I'd like to enquire about a project.\n\n` +
-        `*Full Name:* ${fullName}\n` +
-        `*Email:* ${email}\n` +
-        `*Business Name:* ${businessName}\n` +
-        `*Service Required:* ${serviceRequired}\n` +
-        `*Project Description:* ${projectDesc}`;
+          if (serviceCtaCard) {
+            serviceCtaCard.classList.toggle('is-hidden', filter !== 'all');
+          }
+        });
+      });
 
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
-    });
+      // FAQ Accordion
+      document.querySelectorAll('.faq-q').forEach(button => {
+        button.addEventListener('click', () => {
+          const item = button.closest('.faq-item');
+          const answer = item.querySelector('.faq-a');
+          const isOpen = item.classList.contains('open');
+
+          document.querySelectorAll('.faq-item.open').forEach(openItem => {
+            openItem.classList.remove('open');
+            openItem.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+            openItem.querySelector('.faq-a').style.maxHeight = null;
+          });
+
+          if (!isOpen) {
+            item.classList.add('open');
+            button.setAttribute('aria-expanded', 'true');
+            answer.style.maxHeight = answer.scrollHeight + 'px';
+          }
+        });
+      });
+
+      // Smooth rAF-throttled 3D Mouse Tilt on Desktop Hero Stage
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const heroStage = document.getElementById('heroStage');
+      const deviceRig = document.getElementById('deviceRig');
+      if (!prefersReducedMotion && window.matchMedia('(min-width: 981px)').matches && heroStage && deviceRig) {
+        let rafId = null;
+        heroStage.addEventListener('mousemove', (e) => {
+          if (rafId) cancelAnimationFrame(rafId);
+          rafId = requestAnimationFrame(() => {
+            const rect = heroStage.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            deviceRig.style.transform = `rotateY(${(-10 + x * 14).toFixed(2)}deg) rotateX(${(5 - y * 10).toFixed(2)}deg)`;
+          });
+        });
+        heroStage.addEventListener('mouseleave', () => {
+          if (rafId) cancelAnimationFrame(rafId);
+          deviceRig.style.transform = 'rotateY(-10deg) rotateX(5deg)';
+        });
+      }
+
+      // Sticky Navbar & Back-to-Top
+      const navbar = document.getElementById('navbar');
+      const backToTop = document.getElementById('backToTop');
+      window.addEventListener('scroll', () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 20);
+        backToTop.classList.toggle('show', window.scrollY > 500);
+      }, { passive: true });
+      backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+      // Mobile Menu with Escape-Key Support
+      const menuToggle = document.getElementById('menuToggle');
+      const navLinks = document.getElementById('navLinks');
+      const setMenuState = (open) => {
+        navLinks.classList.toggle('open', open);
+        menuToggle.setAttribute('aria-expanded', String(open));
+        menuToggle.innerHTML = open ? '&times;' : '&#9776;';
+      };
+      menuToggle.addEventListener('click', () => setMenuState(!navLinks.classList.contains('open')));
+      navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenuState(false)));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+          setMenuState(false);
+          menuToggle.focus();
+        }
+      });
+
+      // Scroll-Spy for Active Nav Link
+      const navAnchors = Array.from(navLinks.querySelectorAll('a'));
+      const spySections = navAnchors
+        .map(a => document.querySelector(a.getAttribute('href')))
+        .filter(Boolean);
+
+      const spyObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = '#' + entry.target.id;
+            navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === id));
+          }
+        });
+      }, { rootMargin: '-40% 0px -50% 0px' });
+      spySections.forEach(sec => spyObserver.observe(sec));
+
+      // Scroll Reveal Animations
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+      // Accessible Validated WhatsApp Contact Form + Fallback Confirmation
+      const contactForm = document.getElementById('contactForm');
+      const formSuccess = document.getElementById('formSuccess');
+      const waFallbackLink = document.getElementById('waFallbackLink');
+      const resetFormBtn = document.getElementById('resetFormBtn');
+
+      const fields = [
+        { el: document.getElementById('fullName'), err: document.getElementById('errName'), check: v => v.trim().length > 0 },
+        { el: document.getElementById('email'), err: document.getElementById('errEmail'), check: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) },
+        { el: document.getElementById('businessName'), err: document.getElementById('errBusiness'), check: v => v.trim().length > 0 },
+        { el: document.getElementById('serviceRequired'), err: document.getElementById('errService'), check: v => v.trim().length > 0 },
+        { el: document.getElementById('projectDesc'), err: document.getElementById('errDesc'), check: v => v.trim().length > 0 }
+      ];
+
+      const validateField = ({ el, err, check }) => {
+        const valid = check(el.value);
+        el.setAttribute('aria-invalid', String(!valid));
+        err.style.display = valid ? 'none' : 'block';
+        return valid;
+      };
+
+      fields.forEach(f => {
+        const evt = f.el.tagName === 'SELECT' ? 'change' : 'input';
+        f.el.addEventListener(evt, () => {
+          if (f.el.getAttribute('aria-invalid') === 'true') validateField(f);
+        });
+      });
+
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        let firstInvalid = null;
+        let allValid = true;
+
+        fields.forEach(f => {
+          const ok = validateField(f);
+          if (!ok) {
+            allValid = false;
+            if (!firstInvalid) firstInvalid = f.el;
+          }
+        });
+
+        if (!allValid) {
+          firstInvalid.focus();
+          return;
+        }
+
+        const fullName = fields[0].el.value.trim();
+        const email = fields[1].el.value.trim();
+        const businessName = fields[2].el.value.trim();
+        const serviceRequired = fields[3].el.value;
+        const projectDesc = fields[4].el.value.trim();
+
+        const message =
+          `Hi DigitalEdge Web Solutions! I'd like to enquire about a project.\n\n` +
+          `*Full Name:* ${fullName}\n` +
+          `*Email:* ${email}\n` +
+          `*Business Name:* ${businessName}\n` +
+          `*Service Required:* ${serviceRequired}\n` +
+          `*Project Description:* ${projectDesc}`;
+
+        const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+        waFallbackLink.href = waUrl;
+
+        contactForm.style.display = 'none';
+        formSuccess.style.display = 'block';
+        window.open(waUrl, '_blank', 'noopener');
+      });
+
+      resetFormBtn.addEventListener('click', () => {
+        formSuccess.style.display = 'none';
+        contactForm.style.display = 'block';
+      });
+    })();
+  </script>
+
+  <!-- ParticlesSwarm Three.js + GPGPU Animation Integration -->
+  <script type="module">
+    import * as THREE from 'three';
+    import { GPUComputationRenderer } from 'three/examples/jsm/misc/GPUComputationRenderer.js';
+    import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+    import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
+    import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
+    import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const swarmContainer = document.getElementById('particlesSwarmLayer');
+
+    export class ParticlesSwarm {
+      constructor(container, count = 8000) {
+        this.count = count;
+        this.container = container;
+        this.speedMult = 1;
+        this.isDisposed = false;
+
+        const width = Math.max(container.clientWidth || window.innerWidth, 1);
+        const height = Math.max(container.clientHeight || window.innerHeight, 1);
+
+        const PHYSICS_MODE = 'lerp';
+        const STIFFNESS = 2;
+        const DAMPING = 0.08;
+        const NOISE_STRENGTH = 0;
+        const MOUSE_MODE = 'none';
+        const MOUSE_INFLUENCE = 2.5;
+
+        this.physicsOverrides = {
+          gravity: null,
+          shockwaveCenter: null,
+          shockwaveForce: null,
+          shockwaveRadius: null,
+          stiffness: null,
+          damping: null,
+          noiseStrength: null,
+        };
+
+        this.scene = new THREE.Scene();
+        this.camera = new THREE.PerspectiveCamera(60, width / height, 0.1, 2000);
+        this.camera.position.set(0, 0, 100);
+
+        this.renderer = new THREE.WebGLRenderer({
+          antialias: true,
+          alpha: true,
+          powerPreference: 'high-performance'
+        });
+        this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        this.renderer.setSize(width, height);
+        this.container.appendChild(this.renderer.domElement);
+
+        this.composer = new EffectComposer(this.renderer);
+        this.composer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        this.composer.setSize(width, height);
+        this.composer.addPass(new RenderPass(this.scene, this.camera));
+
+        this.bloomPass = new UnrealBloomPass(new THREE.Vector2(width, height), 1.5, 0.4, 0.85);
+        this.bloomPass.strength = 0.45;
+        this.bloomPass.radius = 0.3;
+        this.bloomPass.threshold = 0.25;
+        this.composer.addPass(this.bloomPass);
+
+        const BgCompositeShader = {
+          uniforms: {
+            'tDiffuse': { value: null },
+            'bgColor': { value: new THREE.Color('#faf8ff') }
+          },
+          vertexShader: `
+            varying vec2 vUv;
+            void main() {
+              vUv = uv;
+              gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+            }
+          `,
+          fragmentShader: `
+            uniform sampler2D tDiffuse;
+            uniform vec3 bgColor;
+            varying vec2 vUv;
+            void main() {
+              vec4 texel = texture2D(tDiffuse, vUv);
+              float alpha = clamp(max(texel.r, max(texel.g, texel.b)), 0.0, 1.0);
+              gl_FragColor = vec4(texel.rgb + bgColor * (1.0 - alpha), 1.0);
+            }
+          `
+        };
+        this.bgCompositePass = new ShaderPass(BgCompositeShader);
+        this.composer.addPass(this.bgCompositePass);
+
+        if (this.composer.passes.length > 0) {
+          this.composer.passes[this.composer.passes.length - 1].renderToScreen = true;
+        }
+
+        this.dummy = new THREE.Object3D();
+        this.color = new THREE.Color();
+        this.target = new THREE.Vector3();
+        this.pColor = new THREE.Color();
+
+        this.geometry = new THREE.TetrahedronGeometry(0.24).clone();
+
+        const W = Math.ceil(Math.sqrt(this.count));
+        const H = W;
+        const references = new Float32Array(this.count * 2);
+        for (let i = 0; i < this.count; i++) {
+          references[i * 2] = ((i % W) + 0.5) / W;
+          references[i * 2 + 1] = (Math.floor(i / W) + 0.5) / H;
+        }
+        this.geometry.setAttribute('reference', new THREE.InstancedBufferAttribute(references, 2));
+
+        const scales = new Float32Array(this.count);
+        const opacities = new Float32Array(this.count);
+        for (let i = 0; i < this.count; i++) {
+          scales[i] = 1.0;
+          opacities[i] = 1.0;
+        }
+        this.geometry.setAttribute('instanceScale', new THREE.InstancedBufferAttribute(scales, 1));
+        this.geometry.setAttribute('instanceOpacity', new THREE.InstancedBufferAttribute(opacities, 1));
+        window.particleScales = scales;
+        window.particleOpacities = opacities;
+
+        this.material = new THREE.MeshBasicMaterial({ color: 0xffffff });
+
+        const applyGPGPU = (mat) => {
+          mat.onBeforeCompile = (shader) => {
+            shader.uniforms.texturePosition = { value: null };
+            shader.uniforms.gpgpuEnabled = { value: 1.0 };
+            mat.userData.shader = shader;
+
+            shader.vertexShader = `
+              attribute vec2 reference;
+              attribute float instanceScale;
+              attribute float instanceOpacity;
+              varying float vInstanceOpacity;
+              uniform sampler2D texturePosition;
+              uniform float gpgpuEnabled;
+            ` + shader.vertexShader;
+
+            shader.vertexShader = shader.vertexShader.replace(
+              '#include <project_vertex>',
+              `
+              vec4 mvPosition = vec4(transformed, 1.0);
+              #ifdef USE_BATCHING
+                mvPosition = batchingMatrix * mvPosition;
+              #endif
+              #ifdef USE_INSTANCING
+                mvPosition.xyz *= instanceScale;
+                vInstanceOpacity = instanceOpacity;
+
+                mat4 m = instanceMatrix;
+                if (gpgpuEnabled > 0.5) {
+                  m[3] = vec4(0.0, 0.0, 0.0, 1.0);
+                }
+                mvPosition = m * mvPosition;
+                if (gpgpuEnabled > 0.5) {
+                  mvPosition.xyz += texture2D(texturePosition, reference).xyz;
+                } else {
+                  mvPosition.xyz += vec3(instanceMatrix[3][0], instanceMatrix[3][1], instanceMatrix[3][2]);
+                }
+              #endif
+              mvPosition = modelViewMatrix * mvPosition;
+              gl_Position = projectionMatrix * mvPosition;
+              `
+            );
+
+            shader.fragmentShader = `
+              varying float vInstanceOpacity;
+            ` + shader.fragmentShader;
+
+            shader.fragmentShader = shader.fragmentShader.replace(
+              '#include <color_fragment>',
+              `
+              #include <color_fragment>
+              diffuseColor.a *= vInstanceOpacity;
+              `
+            );
+          };
+          if (mat.uniforms) {
+            mat.uniforms.texturePosition = { value: null };
+            mat.uniforms.gpgpuEnabled = { value: 1.0 };
+          }
+          mat.needsUpdate = true;
+        };
+        applyGPGPU(this.material);
+
+        this.mesh = new THREE.InstancedMesh(this.geometry, this.material, this.count);
+        this.mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+        this.scene.add(this.mesh);
+
+        this.positions = [];
+        this.targets = [];
+        for (let i = 0; i < this.count; i++) {
+          const p = new THREE.Vector3(
+            (Math.random() - 0.5) * 100,
+            (Math.random() - 0.5) * 100,
+            (Math.random() - 0.5) * 100
+          );
+          this.positions.push(p.clone());
+          this.targets.push(p.clone());
+          this.mesh.setColorAt(i, this.color.setHex(0x7c3aed));
+        }
+
+        this.targetTex = new THREE.DataTexture(new Float32Array(W * H * 4), W, H, THREE.RGBAFormat, THREE.FloatType);
+
+        this.gpuCompute = new GPUComputationRenderer(W, H, this.renderer);
+        const dtPosition = this.gpuCompute.createTexture();
+        const dtVelocity = this.gpuCompute.createTexture();
+
+        const posArray = dtPosition.image.data;
+        const velArray = dtVelocity.image.data;
+        for (let i = 0; i < W * H; i++) {
+          const idx = i * 4;
+          posArray[idx] = (Math.random() - 0.5) * 100;
+          posArray[idx + 1] = (Math.random() - 0.5) * 100;
+          posArray[idx + 2] = (Math.random() - 0.5) * 100;
+          posArray[idx + 3] = 1.0;
+
+          velArray[idx] = 0.0;
+          velArray[idx + 1] = 0.0;
+          velArray[idx + 2] = 0.0;
+          velArray[idx + 3] = 0.0;
+        }
+
+        const posShader = `
+          void main() {
+            vec2 uv = gl_FragCoord.xy / resolution.xy;
+            vec3 pos = texture2D(texturePosition, uv).xyz;
+            vec3 vel = texture2D(textureVelocity, uv).xyz;
+            pos += vel * 0.016;
+            gl_FragColor = vec4(pos, 1.0);
+          }
+        `;
+
+        const velShader = `
+          uniform float uTime;
+          uniform float uDeltaTime;
+          uniform float uStiffness;
+          uniform float uDamping;
+          uniform float uNoiseStrength;
+          uniform int uPhysicsMode;
+          uniform int uMouseMode;
+          uniform float uMouseInfluence;
+          uniform vec3 uMouse3D;
+          uniform sampler2D textureTarget;
+          uniform vec3 uGravity;
+          uniform vec3 uShockwaveCenter;
+          uniform float uShockwaveForce;
+          uniform float uShockwaveRadius;
+
+          vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+          vec4 mod289(vec4 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+          vec4 permute(vec4 x) { return mod289(((x * 34.0) + 1.0) * x); }
+          vec4 taylorInvSqrt(vec4 r) { return 1.79284291400159 - 0.85373472095314 * r; }
+          float snoise(vec3 v) {
+            const vec2 C = vec2(1.0 / 6.0, 1.0 / 3.0);
+            const vec4 D = vec4(0.0, 0.5, 1.0, 2.0);
+            vec3 i = floor(v + dot(v, vec3(C.y)));
+            vec3 x0 = v - i + dot(i, vec3(C.x));
+            vec3 g = step(x0.yzx, x0.xyz);
+            vec3 l = 1.0 - g;
+            vec3 i1 = min(g.xyz, l.zxy);
+            vec3 i2 = max(g.xyz, l.zxy);
+            vec3 x1 = x0 - i1 + vec3(C.x);
+            vec3 x2 = x0 - i2 + vec3(C.y);
+            vec3 x3 = x0 - D.yyy;
+            i = mod289(i);
+            vec4 p = permute(permute(permute(
+                       i.z + vec4(0.0, i1.z, i2.z, 1.0))
+                     + i.y + vec4(0.0, i1.y, i2.y, 1.0))
+                     + i.x + vec4(0.0, i1.x, i2.x, 1.0));
+            float n_ = 0.142857142857;
+            vec3 ns = n_ * D.wyz - D.xzx;
+            vec4 j = p - 49.0 * floor(p * ns.z);
+            vec4 x_ = floor(j * ns.z);
+            vec4 y_ = floor(j - 7.0 * x_);
+            vec4 x = x_ * ns.x + ns.yyyy;
+            vec4 y = y_ * ns.x + ns.yyyy;
+            vec4 h = 1.0 - abs(x) - abs(y);
+            vec4 b0 = vec4(x.xy, y.xy);
+            vec4 b1 = vec4(x.zw, y.zw);
+            vec4 s0 = floor(b0) * 2.0 + 1.0;
+            vec4 s1 = floor(b1) * 2.0 + 1.0;
+            vec4 sh = -step(h, vec4(0.0));
+            vec4 a0 = b0.xzyw + s0.xzyw * sh.xxyy;
+            vec4 a1 = b1.xzyw + s1.xzyw * sh.zzww;
+            vec3 p0 = vec3(a0.xy, h.x);
+            vec3 p1 = vec3(a0.zw, h.y);
+            vec3 p2 = vec3(a1.xy, h.z);
+            vec3 p3 = vec3(a1.zw, h.w);
+            vec4 norm = taylorInvSqrt(vec4(dot(p0, p0), dot(p1, p1), dot(p2, p2), dot(p3, p3)));
+            p0 *= norm.x; p1 *= norm.y; p2 *= norm.z; p3 *= norm.w;
+            vec4 m = max(0.6 - vec4(dot(x0, x0), dot(x1, x1), dot(x2, x2), dot(x3, x3)), 0.0);
+            m = m * m;
+            return 42.0 * dot(m * m, vec4(dot(p0, x0), dot(p1, x1), dot(p2, x2), dot(p3, x3)));
+          }
+
+          vec3 curlNoise(vec3 p) {
+            const float e = 0.05;
+            float dx = snoise(vec3(p.x + e, p.y, p.z)) - snoise(vec3(p.x - e, p.y, p.z));
+            float dy = snoise(vec3(p.x, p.y + e, p.z)) - snoise(vec3(p.x, p.y - e, p.z));
+            float dz = snoise(vec3(p.x, p.y, p.z + e)) - snoise(vec3(p.x, p.y, p.z - e));
+            return vec3(dy - dz, dz - dx, dx - dy) / (2.0 * e);
+          }
+
+          void main() {
+            vec2 uv = gl_FragCoord.xy / resolution.xy;
+            vec3 pos = texture2D(texturePosition, uv).xyz;
+            vec3 vel = texture2D(textureVelocity, uv).xyz;
+            vec3 target = texture2D(textureTarget, uv).xyz;
+
+            vec3 force = vec3(0.0);
+
+            if (uPhysicsMode == 0) {
+              vec3 desiredVel = (target - pos) * 10.0;
+              force += (desiredVel - vel) * 20.0;
+            } else {
+              vec3 springForce = -uStiffness * (pos - target);
+              force += springForce;
+            }
+
+            if (uMouseMode > 0) {
+              float d = distance(pos, uMouse3D);
+              float radius = uMouseInfluence * 15.0;
+              if (d < radius && d > 0.1) {
+                float strength = (1.0 - d / radius);
+                vec3 mouseDir = normalize(pos - uMouse3D);
+                if (uMouseMode == 1) {
+                  force -= mouseDir * strength * 150.0;
+                } else if (uMouseMode == 2) {
+                  force += mouseDir * strength * 150.0;
+                } else if (uMouseMode == 3) {
+                  vec3 up = vec3(0.0, 1.0, 0.0);
+                  vec3 tangent = normalize(cross(mouseDir, up));
+                  force += tangent * strength * 150.0;
+                }
+              }
+            }
+
+            if (uNoiseStrength > 0.0 || uPhysicsMode == 3) {
+              float scale = 0.05;
+              vec3 noiseOffset = curlNoise(pos * scale + vec3(0.0, 0.0, uTime * 0.2));
+              float currentNoiseStrength = uNoiseStrength * (uPhysicsMode == 3 ? 15.0 : 5.0);
+              force += noiseOffset * currentNoiseStrength;
+            }
+
+            if (uPhysicsMode == 2) {
+              float seed = fract(sin(dot(uv, vec2(12.9898, 78.233))) * 43758.5453);
+              for (int k = 1; k <= 4; k++) {
+                vec2 sampleUv = fract(uv + vec2(
+                  sin(float(k) * 1.7 + seed + uTime) * 0.27,
+                  cos(float(k) * 2.3 + seed + uTime) * 0.31
+                ));
+                vec3 otherPos = texture2D(texturePosition, sampleUv).xyz;
+                float d = distance(pos, otherPos);
+                if (d < 4.0 && d > 0.01) {
+                  vec3 repelDir = normalize(pos - otherPos);
+                  force += repelDir * (1.0 - d / 4.0) * 120.0;
+                }
+              }
+            }
+
+            force += uGravity * 100.0;
+
+            if (uShockwaveForce > 0.0) {
+              float d = distance(pos, uShockwaveCenter);
+              if (d < uShockwaveRadius && d > 0.1) {
+                float shockStrength = (1.0 - (d / uShockwaveRadius)) * uShockwaveForce;
+                vec3 shockDir = normalize(pos - uShockwaveCenter);
+                force += shockDir * shockStrength * 500.0;
+              }
+            }
+
+            vel += force * uDeltaTime;
+            vel *= (1.0 - uDamping);
+
+            float maxVel = 50.0;
+            if (length(vel) > maxVel) {
+              vel = normalize(vel) * maxVel;
+            }
+
+            gl_FragColor = vec4(vel, 1.0);
+          }
+        `;
+
+        this.positionVariable = this.gpuCompute.addVariable('texturePosition', posShader, dtPosition);
+        this.velocityVariable = this.gpuCompute.addVariable('textureVelocity', velShader, dtVelocity);
+
+        this.gpuCompute.setVariableDependencies(this.positionVariable, [this.positionVariable, this.velocityVariable]);
+        this.gpuCompute.setVariableDependencies(this.velocityVariable, [this.positionVariable, this.velocityVariable]);
+
+        this.positionUniforms = this.positionVariable.material.uniforms;
+        this.velocityUniforms = this.velocityVariable.material.uniforms;
+
+        this.velocityUniforms.uTime = { value: 0.0 };
+        this.velocityUniforms.uDeltaTime = { value: 0.016 };
+
+        let pModeVal = 1;
+        if (PHYSICS_MODE === 'lerp') pModeVal = 0;
+        else if (PHYSICS_MODE === 'spring') pModeVal = 1;
+        else if (PHYSICS_MODE === 'flocking') pModeVal = 2;
+        else if (PHYSICS_MODE === 'fluid') pModeVal = 3;
+        this.velocityUniforms.uPhysicsMode = { value: pModeVal };
+
+        let mModeVal = 0;
+        if (MOUSE_MODE === 'attract') mModeVal = 1;
+        else if (MOUSE_MODE === 'repel') mModeVal = 2;
+        else if (MOUSE_MODE === 'vortex') mModeVal = 3;
+        this.velocityUniforms.uMouseMode = { value: mModeVal };
+        this.velocityUniforms.uMouseInfluence = { value: MOUSE_INFLUENCE };
+        this.velocityUniforms.uMouse3D = { value: new THREE.Vector3() };
+        this.velocityUniforms.textureTarget = { value: this.targetTex };
+
+        this.velocityUniforms.uStiffness = { value: STIFFNESS };
+        this.velocityUniforms.uDamping = { value: DAMPING };
+        this.velocityUniforms.uNoiseStrength = { value: NOISE_STRENGTH };
+
+        this.velocityUniforms.uGravity = { value: new THREE.Vector3() };
+        this.velocityUniforms.uShockwaveCenter = { value: new THREE.Vector3() };
+        this.velocityUniforms.uShockwaveForce = { value: 0.0 };
+        this.velocityUniforms.uShockwaveRadius = { value: 0.0 };
+
+        this.gpuCompute.init();
+
+        this.clock = new THREE.Clock();
+        this.raycaster = new THREE.Raycaster();
+        this.mouse = new THREE.Vector2();
+        this.dummyPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
+        this.intersectPoint = new THREE.Vector3();
+
+        this._onPointerMove = (e) => {
+          const rect = this.container.getBoundingClientRect();
+          if (rect.width > 0 && rect.height > 0) {
+            this.mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+            this.mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+          }
+        };
+        window.addEventListener('pointermove', this._onPointerMove, { passive: true });
+
+        this._onResize = () => this.resize();
+        window.addEventListener('resize', this._onResize, { passive: true });
+
+        this.animate = this.animate.bind(this);
+        this.animate();
+      }
+
+      resize() {
+        if (this.isDisposed) return;
+        const width = Math.max(this.container.clientWidth || window.innerWidth, 1);
+        const height = Math.max(this.container.clientHeight || window.innerHeight, 1);
+        this.camera.aspect = width / height;
+        this.camera.updateProjectionMatrix();
+        this.renderer.setSize(width, height);
+        this.composer.setSize(width, height);
+        if (this.bloomPass) {
+          this.bloomPass.resolution.set(width, height);
+        }
+      }
+
+      updateGPGPUTargets() {
+        const data = this.targetTex.image.data;
+        const W = Math.ceil(Math.sqrt(this.count));
+        for (let i = 0; i < W * W; i++) {
+          const idx = i * 4;
+          if (i < this.count && i < this.targets.length) {
+            const p = this.targets[i];
+            data[idx] = p.x;
+            data[idx + 1] = p.y;
+            data[idx + 2] = p.z;
+          } else {
+            data[idx] = 999999.0;
+            data[idx + 1] = 999999.0;
+            data[idx + 2] = 999999.0;
+          }
+          data[idx + 3] = 1.0;
+        }
+        this.targetTex.needsUpdate = true;
+      }
+
+      animate() {
+        if (this.isDisposed) return;
+        this.rafId = requestAnimationFrame(this.animate);
+        const delta = Math.min(this.clock.getDelta(), 0.05);
+        const time = this.clock.getElapsedTime() * this.speedMult;
+
+        if (this.material.uniforms && this.material.uniforms.uTime) {
+          this.material.uniforms.uTime.value = time;
+        }
+
+        if (this.velocityUniforms) {
+          this.raycaster.setFromCamera(this.mouse, this.camera);
+          this.raycaster.ray.intersectPlane(this.dummyPlane, this.intersectPoint);
+          this.velocityUniforms.uMouse3D.value.copy(this.intersectPoint);
+        }
+
+        const count = this.count;
+        const s = Math.ceil(Math.pow(count, 1 / 3));
+        const sep = 2.6;
+        const off = (s * sep) / 2;
+
+        for (let i = 0; i < count; i++) {
+          const z = Math.floor(i / (s * s));
+          const y = Math.floor((i % (s * s)) / s);
+          const x = i % s;
+
+          const wave = Math.sin(time * 0.8 + x * 0.25 + y * 0.25) * 1.4;
+          this.target.set(
+            x * sep - off + 24,
+            y * sep - off + wave,
+            z * sep - off
+          );
+
+          if ((i % 7) === 0) {
+            this.pColor.setHex(0xf59e0b);
+          } else if ((i % 2) === 0) {
+            this.pColor.setHex(0x7c3aed);
+          } else {
+            this.pColor.setHex(0x4c1d95);
+          }
+
+          this.targets[i].copy(this.target);
+          this.positions[i].lerp(this.targets[i], 0.1);
+
+          this.dummy.position.set(0, 0, 0);
+          this.dummy.rotation.set(time * 0.25, time * 0.35, 0);
+          this.dummy.updateMatrix();
+          this.mesh.setMatrixAt(i, this.dummy.matrix);
+          this.mesh.setColorAt(i, this.pColor);
+        }
+
+        this.mesh.instanceMatrix.needsUpdate = true;
+        if (this.mesh.instanceColor) this.mesh.instanceColor.needsUpdate = true;
+        if (this.mesh.geometry.attributes.instanceScale) this.mesh.geometry.attributes.instanceScale.needsUpdate = true;
+        if (this.mesh.geometry.attributes.instanceOpacity) this.mesh.geometry.attributes.instanceOpacity.needsUpdate = true;
+
+        this.updateGPGPUTargets();
+
+        if (this.velocityUniforms) {
+          this.velocityUniforms.uTime.value = time;
+          this.velocityUniforms.uDeltaTime.value = delta;
+          this.velocityUniforms.uStiffness.value = this.physicsOverrides.stiffness ?? 2;
+          this.velocityUniforms.uDamping.value = this.physicsOverrides.damping ?? 0.08;
+          this.velocityUniforms.uNoiseStrength.value = this.physicsOverrides.noiseStrength ?? 0;
+        }
+
+        this.gpuCompute.compute();
+
+        const posTexture = this.gpuCompute.getCurrentRenderTarget(this.positionVariable).texture;
+        if (this.material.userData.shader) {
+          this.material.userData.shader.uniforms.texturePosition.value = posTexture;
+          this.material.userData.shader.uniforms.gpgpuEnabled.value = 1.0;
+        }
+        if (this.material.uniforms && this.material.uniforms.texturePosition) {
+          this.material.uniforms.texturePosition.value = posTexture;
+          this.material.uniforms.gpgpuEnabled.value = 1.0;
+        }
+
+        this.composer.render(delta);
+      }
+
+      dispose() {
+        this.isDisposed = true;
+        if (this.rafId) cancelAnimationFrame(this.rafId);
+        window.removeEventListener('pointermove', this._onPointerMove);
+        window.removeEventListener('resize', this._onResize);
+        this.geometry.dispose();
+        this.material.dispose();
+        this.targetTex.dispose();
+        this.scene.remove(this.mesh);
+        this.composer.dispose();
+        this.renderer.dispose();
+        if (this.renderer.domElement && this.renderer.domElement.parentNode === this.container) {
+          this.container.removeChild(this.renderer.domElement);
+        }
+      }
+    }
+
+    if (!prefersReducedMotion && swarmContainer) {
+      const particleCount = window.innerWidth < 768 ? 3500 : 8000;
+      const swarm = new ParticlesSwarm(swarmContainer, particleCount);
+      window.addEventListener('beforeunload', () => swarm.dispose(), { once: true });
+    }
   </script>
 </body>
 </html>
