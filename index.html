@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DigitalEdge Web Solutions | Build. Grow. Succeed.</title>
-  <meta name="description" content="DigitalEdge Web Solutions builds professional websites, e-commerce stores, custom web applications, branding, and digital solutions in South Africa." />
-  <meta name="keywords" content="web design, website development, e-commerce, DigitalEdge Web Solutions, South Africa, custom web apps, SEO, branding" />
+  <meta name="description" content="DigitalEdge Web Solutions builds professional websites, e-commerce stores, custom web applications, and digital solutions for South African businesses." />
+  <meta name="keywords" content="South African web design, website development South Africa, e-commerce, DigitalEdge Web Solutions, .co.za websites, WhatsApp websites" />
 
   <!-- Favicon using your existing logo.jpg -->
   <link rel="icon" type="image/jpeg" href="/logo.jpg" />
@@ -13,10 +13,10 @@
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:title" content="DigitalEdge Web Solutions | Build. Grow. Succeed." />
-  <meta property="og:description" content="Professional website development, e-commerce stores, custom portals, branding & SEO tailored to grow your business." />
+  <meta property="og:description" content="We help South African businesses build a powerful online presence through professional websites, online stores and smart digital solutions." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://digitaledge2-9skg.vercel.app/" />
-  <meta property="og:image" content="https://digitaledge2-9skg.vercel.app/logo.jpg" />
+  <meta property="og:url" content="https://digitaledge2-deqe.vercel.app/" />
+  <meta property="og:image" content="https://digitaledge2-deqe.vercel.app/logo.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -25,6 +25,7 @@
 
   <style>
     :root {
+      --purple-950: #1e0a3c;
       --purple-900: #2e1065;
       --purple-800: #4c1d95;
       --purple-700: #6d28d9;
@@ -44,10 +45,10 @@
       --border: #e2e8f0;
       --whatsapp: #22c55e;
       --whatsapp-dark: #16a34a;
-      --shadow-sm: 0 4px 12px rgba(24, 24, 27, 0.06);
-      --shadow-md: 0 12px 30px rgba(46, 16, 101, 0.10);
-      --shadow-lg: 0 24px 55px rgba(46, 16, 101, 0.16);
-      --radius: 18px;
+      --shadow-sm: 0 4px 14px rgba(24, 24, 27, 0.06);
+      --shadow-md: 0 14px 34px rgba(46, 16, 101, 0.11);
+      --shadow-lg: 0 28px 65px rgba(30, 10, 60, 0.22);
+      --radius: 20px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -69,34 +70,34 @@
     /* Buttons */
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-      padding: 0.8rem 1.55rem; border-radius: 999px; font-weight: 600; font-size: 0.94rem;
+      padding: 0.85rem 1.6rem; border-radius: 999px; font-weight: 600; font-size: 0.94rem;
       cursor: pointer; border: none; transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
     }
     .btn:hover { transform: translateY(-2px); }
     .btn-purple {
       background: linear-gradient(135deg, var(--purple-700), var(--purple-900));
-      color: var(--white); box-shadow: 0 8px 20px rgba(109, 40, 217, 0.28);
+      color: var(--white); box-shadow: 0 10px 24px rgba(109, 40, 217, 0.28);
     }
-    .btn-purple:hover { box-shadow: 0 12px 28px rgba(109, 40, 217, 0.38); }
+    .btn-purple:hover { box-shadow: 0 14px 30px rgba(109, 40, 217, 0.38); }
     .btn-gold {
       background: linear-gradient(135deg, var(--gold-400), var(--gold-600));
-      color: var(--white); box-shadow: 0 8px 20px rgba(217, 119, 6, 0.3);
+      color: var(--white); box-shadow: 0 10px 24px rgba(217, 119, 6, 0.3);
     }
     .btn-outline {
-      background: transparent; color: var(--purple-800); border: 1.5px solid var(--purple-700);
+      background: var(--white); color: var(--purple-900); border: 1.5px solid var(--purple-700);
     }
     .btn-outline:hover { background: var(--purple-50); }
     .btn-whatsapp {
       background: linear-gradient(135deg, var(--whatsapp), var(--whatsapp-dark));
-      color: var(--white); box-shadow: 0 8px 20px rgba(34, 197, 94, 0.28);
+      color: var(--white); box-shadow: 0 10px 24px rgba(34, 197, 94, 0.28);
     }
-    .btn-whatsapp:hover { box-shadow: 0 12px 26px rgba(34, 197, 94, 0.4); }
+    .btn-whatsapp:hover { box-shadow: 0 14px 28px rgba(34, 197, 94, 0.4); }
 
     /* Sticky Navbar */
     .navbar {
       position: sticky; top: 0; z-index: 1000;
       background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(14px);
+      backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
       transition: box-shadow 0.3s ease;
     }
@@ -107,7 +108,7 @@
     }
     .brand { display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0; }
     .brand img {
-      height: 50px; width: auto; max-width: 170px;
+      height: 48px; width: auto; max-width: 170px;
       object-fit: contain; border-radius: 6px;
     }
     .brand-text strong {
@@ -118,10 +119,9 @@
       display: block; font-size: 0.68rem; letter-spacing: 0.14em;
       text-transform: uppercase; color: var(--gold-600); font-weight: 700;
     }
-
-    .nav-links { display: flex; align-items: center; gap: 1.65rem; list-style: none; }
+    .nav-links { display: flex; align-items: center; gap: 1.5rem; list-style: none; }
     .nav-links a {
-      font-size: 0.92rem; font-weight: 600; color: var(--charcoal);
+      font-size: 0.91rem; font-weight: 600; color: var(--charcoal);
       position: relative; padding: 0.25rem 0; transition: color 0.2s;
     }
     .nav-links a::after {
@@ -131,7 +131,6 @@
     }
     .nav-links a:hover { color: var(--purple-700); }
     .nav-links a:hover::after { width: 100%; }
-
     .nav-actions { display: flex; align-items: center; gap: 0.75rem; }
     .menu-toggle {
       display: none; background: var(--purple-50); border: 1px solid var(--purple-100);
@@ -139,152 +138,194 @@
       font-size: 1.35rem; cursor: pointer; align-items: center; justify-content: center;
     }
 
-    /* Hero Section */
+    /* 3D Interactive Hero Section */
     .hero {
-      background: radial-gradient(circle at 85% 20%, rgba(124, 58, 237, 0.11), transparent 45%),
-                  radial-gradient(circle at 12% 80%, rgba(245, 158, 11, 0.10), transparent 42%),
-                  linear-gradient(180deg, #faf8ff 0%, #ffffff 100%);
-      padding: 4.5rem 0 5.5rem; overflow: hidden;
+      background:
+        radial-gradient(circle at 82% 24%, rgba(124, 58, 237, 0.14), transparent 44%),
+        radial-gradient(circle at 12% 82%, rgba(245, 158, 11, 0.12), transparent 40%),
+        linear-gradient(180deg, #faf8ff 0%, #ffffff 100%);
+      padding: 4.5rem 0 5.5rem;
+      overflow: hidden;
     }
-    .orb {
-      position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0.35; pointer-events: none;
-      animation: floatOrb 12s ease-in-out infinite alternate;
+    .glow-orb {
+      position: absolute; border-radius: 50%; filter: blur(65px); opacity: 0.35; pointer-events: none;
     }
-    .orb-1 { width: 320px; height: 320px; background: var(--purple-600); top: -80px; right: -80px; }
-    .orb-2 { width: 240px; height: 240px; background: var(--gold-400); bottom: -60px; left: -60px; animation-delay: 2s; }
-    @keyframes floatOrb {
-      from { transform: translate(0, 0) scale(1); }
-      to { transform: translate(28px, -22px) scale(1.08); }
-    }
+    .orb-purple { width: 360px; height: 360px; background: var(--purple-600); top: -90px; right: -80px; }
+    .orb-gold { width: 280px; height: 280px; background: var(--gold-400); bottom: -80px; left: -70px; }
 
     .hero-grid {
-      display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 3.5rem; align-items: center;
+      display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 3.5rem; align-items: center;
       position: relative; z-index: 2;
     }
     .badge {
       display: inline-flex; align-items: center; gap: 0.45rem;
-      padding: 0.4rem 0.95rem; border-radius: 999px;
+      padding: 0.42rem 0.95rem; border-radius: 999px;
       background: var(--purple-100); color: var(--purple-900);
       font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
-      margin-bottom: 1.2rem; border: 1px solid rgba(109, 40, 217, 0.15);
+      margin-bottom: 1.25rem; border: 1px solid rgba(109, 40, 217, 0.15);
     }
     .hero h1 {
-      font-size: clamp(2.45rem, 4.6vw, 3.85rem); font-weight: 800; color: var(--charcoal);
-      letter-spacing: -0.025em; margin-bottom: 1rem;
+      font-size: clamp(2.4rem, 4.5vw, 3.85rem); font-weight: 800; color: var(--charcoal);
+      letter-spacing: -0.025em; margin-bottom: 1.15rem;
     }
     .gradient-text {
       background: linear-gradient(120deg, var(--purple-800), var(--purple-600), var(--gold-500));
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .rotating-service {
-      display: inline-block; color: var(--purple-700); font-weight: 700;
-      min-height: 1.4em; border-bottom: 2px solid var(--gold-400);
-      transition: opacity 0.35s ease;
-    }
-    .hero p { font-size: 1.06rem; color: var(--slate); max-width: 540px; margin: 1rem 0 2rem; }
+    .hero p { font-size: 1.08rem; color: var(--slate); max-width: 540px; margin-bottom: 2rem; }
     .hero-cta { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-bottom: 2.2rem; }
 
-    .hero-metrics { display: flex; flex-wrap: wrap; gap: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
-    .metric strong { display: block; font-family: 'Outfit', sans-serif; font-size: 1.45rem; color: var(--purple-900); }
-    .metric span { font-size: 0.84rem; color: var(--muted); font-weight: 500; }
+    .hero-trust {
+      display: flex; flex-wrap: wrap; gap: 1.5rem; padding-top: 1.4rem;
+      border-top: 1px solid var(--border); font-size: 0.86rem; font-weight: 600; color: var(--slate);
+    }
+    .hero-trust span { display: inline-flex; align-items: center; gap: 0.45rem; }
+    .trust-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold-500); }
 
-    /* 3D Laptop + Phone Mockup Stage */
-    .mockup-stage { position: relative; perspective: 1200px; padding: 1rem 0 2.5rem; }
-    .laptop {
-      background: var(--charcoal); border-radius: 16px 16px 6px 6px; padding: 10px 10px 14px;
-      box-shadow: var(--shadow-lg); transform: rotateY(-12deg) rotateX(6deg);
-      transition: transform 0.5s ease;
-      border: 1px solid #3f3f46;
+    /* Realistic 3D Device Stage */
+    .stage-3d {
+      position: relative; perspective: 1400px; padding: 1.5rem 0 3rem;
+      transform-style: preserve-3d;
     }
-    .mockup-stage:hover .laptop { transform: rotateY(-4deg) rotateX(2deg) translateY(-6px); }
+    .device-rig {
+      position: relative; transform-style: preserve-3d;
+      transform: rotateY(-10deg) rotateX(5deg);
+      transition: transform 0.25s ease-out;
+    }
+    .laptop-frame {
+      background: linear-gradient(145deg, #27272a, #18181b);
+      border-radius: 18px 18px 6px 6px; padding: 11px 11px 15px;
+      border: 1.5px solid #52525b;
+      box-shadow: var(--shadow-lg), 0 0 40px rgba(109, 40, 217, 0.16);
+    }
+    .laptop-camera {
+      width: 6px; height: 6px; border-radius: 50%; background: #3f3f46;
+      margin: 0 auto 7px;
+    }
     .laptop-screen {
-      background: #0f0720; border-radius: 8px; overflow: hidden; aspect-ratio: 16 / 10; position: relative;
+      position: relative; border-radius: 8px; overflow: hidden;
+      aspect-ratio: 16 / 10; background: var(--purple-950);
     }
-    .laptop-screen img { width: 100%; height: 100%; object-fit: cover; opacity: 0.92; }
-    .laptop-overlay {
+    .laptop-screen img { width: 100%; height: 100%; object-fit: cover; }
+    .screen-glass {
       position: absolute; inset: 0;
-      background: linear-gradient(135deg, rgba(46, 16, 101, 0.72), rgba(24, 24, 27, 0.35));
-      display: flex; flex-direction: column; justify-content: flex-end; padding: 1.25rem; color: #fff;
+      background: linear-gradient(125deg, rgba(46, 16, 101, 0.78) 0%, rgba(24, 24, 27, 0.28) 55%, rgba(245, 158, 11, 0.18) 100%);
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 1.35rem; color: #fff;
     }
-    .laptop-overlay small { color: var(--gold-300); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.7rem; }
-    .laptop-overlay strong { font-family: 'Outfit', sans-serif; font-size: 1.15rem; }
+    .screen-glass small {
+      color: var(--gold-300); font-weight: 700; font-size: 0.7rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .screen-glass strong { font-family: 'Outfit', sans-serif; font-size: 1.2rem; }
     .laptop-base {
-      height: 12px; width: 108%; margin-left: -4%;
-      background: linear-gradient(180deg, #e4e4e7, #a1a1aa);
-      border-radius: 0 0 12px 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+      height: 13px; width: 109%; margin-left: -4.5%;
+      background: linear-gradient(180deg, #e4e4e7 0%, #a1a1aa 65%, #71717a 100%);
+      border-radius: 0 0 14px 14px;
+      box-shadow: 0 16px 32px rgba(24, 24, 27, 0.26);
     }
-    .phone {
-      position: absolute; bottom: 0; right: -8px; width: 138px;
-      background: var(--charcoal); border-radius: 22px; padding: 7px;
-      border: 2px solid #52525b; box-shadow: 0 18px 36px rgba(24,24,27,0.32);
-      transform: rotateY(-10deg) translateZ(40px);
-      animation: floatPhone 5s ease-in-out infinite alternate;
+
+    .phone-frame {
+      position: absolute; bottom: -10px; right: -12px; width: 146px;
+      background: linear-gradient(145deg, #27272a, #09090b);
+      border-radius: 26px; padding: 7px; border: 2px solid #52525b;
+      box-shadow: 0 22px 44px rgba(24, 24, 27, 0.35);
+      transform: translateZ(55px) rotateY(-8deg);
     }
-    @keyframes floatPhone {
-      from { transform: translateY(0) rotateY(-8deg); }
-      to { transform: translateY(-10px) rotateY(-4deg); }
+    .phone-screen {
+      border-radius: 19px; overflow: hidden; aspect-ratio: 9 / 17.5;
+      background: var(--purple-900); position: relative;
     }
-    .phone-screen { border-radius: 15px; overflow: hidden; aspect-ratio: 9 / 17; background: var(--purple-900); position: relative; }
     .phone-screen img { width: 100%; height: 100%; object-fit: cover; }
-    .phone-badge {
-      position: absolute; bottom: 8px; left: 8px; right: 8px;
-      background: rgba(255,255,255,0.95); color: var(--purple-900);
-      font-size: 0.62rem; font-weight: 800; text-align: center; padding: 0.35rem; border-radius: 8px;
+    .phone-chip {
+      position: absolute; bottom: 10px; left: 8px; right: 8px;
+      background: rgba(255, 255, 255, 0.94); color: var(--purple-900);
+      font-size: 0.63rem; font-weight: 800; text-align: center;
+      padding: 0.38rem 0.3rem; border-radius: 10px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+    }
+
+    /* Floating Glass UI Elements */
+    .float-card {
+      position: absolute; background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px); border: 1px solid rgba(109, 40, 217, 0.16);
+      border-radius: 14px; padding: 0.65rem 0.95rem;
+      box-shadow: var(--shadow-md); font-size: 0.78rem; font-weight: 700;
+      color: var(--purple-900); z-index: 4;
+      animation: gentleFloat 4.5s ease-in-out infinite alternate;
+    }
+    .float-card small { display: block; font-size: 0.68rem; color: var(--gold-600); font-weight: 700; }
+    .fc-top { top: -8px; left: -18px; }
+    .fc-bottom { bottom: 26px; left: -24px; animation-delay: 1.4s; }
+    @keyframes gentleFloat {
+      from { transform: translateY(0px); }
+      to { transform: translateY(-9px); }
     }
 
     /* Section Headers */
-    .section-head { text-align: center; max-width: 680px; margin: 0 auto 3.25rem; }
-    .section-head .eyebrow {
+    .section-head { text-align: center; max-width: 700px; margin: 0 auto 3.25rem; }
+    .eyebrow {
       display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em;
       text-transform: uppercase; color: var(--gold-600); margin-bottom: 0.5rem;
     }
     .section-head h2 { font-size: clamp(1.9rem, 3.4vw, 2.75rem); color: var(--charcoal); margin-bottom: 0.85rem; }
     .section-head p { color: var(--slate); font-size: 1rem; }
 
-    /* About Section */
-    .about-section { background: var(--light-bg); }
-    .about-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 3.5rem; align-items: center; }
-    .about-image-wrap { position: relative; border-radius: 22px; overflow: hidden; box-shadow: var(--shadow-md); }
-    .about-image-wrap img { width: 100%; height: 420px; object-fit: cover; }
-    .about-tag {
-      position: absolute; bottom: 20px; left: 20px; right: 20px;
-      background: rgba(24, 24, 27, 0.88); backdrop-filter: blur(8px);
-      color: var(--white); padding: 1rem 1.25rem; border-radius: 14px;
-      border-left: 4px solid var(--gold-400);
+    /* South African Business Experience */
+    .sa-section { background: var(--light-bg); }
+    .sa-strip {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem;
+      margin-bottom: 2.75rem;
     }
-    .about-tag strong { display: block; color: var(--gold-300); font-size: 0.95rem; }
-    .about-tag span { font-size: 0.84rem; color: #e4e4e7; }
-    .pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.75rem 0 2rem; }
-    .pillar {
-      background: var(--white); border: 1px solid var(--border); border-radius: 14px;
-      padding: 1rem 1.1rem; display: flex; gap: 0.75rem; align-items: flex-start;
-      box-shadow: var(--shadow-sm);
+    .sa-pill {
+      background: var(--white); border: 1px solid var(--border);
+      color: var(--purple-900); font-size: 0.84rem; font-weight: 600;
+      padding: 0.5rem 1.05rem; border-radius: 999px; box-shadow: var(--shadow-sm);
     }
-    .pillar-icon {
-      width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0;
-      background: var(--purple-100); color: var(--purple-800);
-      display: grid; place-items: center; font-weight: 800; font-size: 0.9rem;
+    .sa-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.6rem;
     }
-    .pillar h4 { font-size: 0.95rem; color: var(--charcoal); margin-bottom: 0.15rem; }
-    .pillar p { font-size: 0.82rem; color: var(--muted); }
+    .sa-card {
+      background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; box-shadow: var(--shadow-sm);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .sa-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); border-color: var(--purple-600); }
+    .sa-img { position: relative; height: 195px; overflow: hidden; background: var(--charcoal); }
+    .sa-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s ease; }
+    .sa-card:hover .sa-img img { transform: scale(1.06); }
+    .sa-domain {
+      position: absolute; bottom: 10px; left: 10px;
+      background: rgba(24, 24, 27, 0.86); color: var(--gold-300);
+      font-size: 0.7rem; font-weight: 700; padding: 0.25rem 0.65rem; border-radius: 999px;
+    }
+    .sa-body { padding: 1.25rem 1.35rem; }
+    .sa-body h3 { font-size: 1.12rem; color: var(--purple-900); margin-bottom: 0.35rem; }
+    .sa-body p { font-size: 0.86rem; color: var(--slate); margin-bottom: 0.85rem; }
+    .sa-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.78rem; font-weight: 700; color: var(--gold-600);
+      padding-top: 0.75rem; border-top: 1px solid var(--border);
+    }
 
-    /* Services Grid */
+    /* Services Grid with 3D Hover */
     .services-grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.6rem;
     }
     .service-card {
       background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
       overflow: hidden; display: flex; flex-direction: column;
-      box-shadow: var(--shadow-sm); transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
     }
     .service-card:hover {
-      transform: translateY(-6px); box-shadow: var(--shadow-md); border-color: var(--purple-600);
+      transform: translateY(-7px) perspective(900px) rotateX(2deg);
+      box-shadow: var(--shadow-md); border-color: var(--purple-600);
     }
     .service-img { height: 175px; overflow: hidden; background: var(--purple-900); }
     .service-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s ease; }
     .service-card:hover .service-img img { transform: scale(1.06); }
     .service-body { padding: 1.35rem 1.4rem 1.5rem; display: flex; flex-direction: column; flex: 1; }
-    .service-body h3 { font-size: 1.15rem; color: var(--purple-900); margin-bottom: 0.5rem; }
+    .service-body h3 { font-size: 1.15rem; color: var(--purple-900); margin-bottom: 0.45rem; }
     .service-body p { font-size: 0.88rem; color: var(--slate); margin-bottom: 1.1rem; flex: 1; }
     .service-link {
       font-size: 0.88rem; font-weight: 700; color: var(--purple-700);
@@ -292,22 +333,58 @@
     }
     .service-link:hover { color: var(--gold-600); }
 
-    /* Packages Section (Dark Charcoal Accent Band) */
+    /* Portfolio Section */
+    .portfolio-section { background: var(--light-bg); }
+    .portfolio-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.85rem;
+    }
+    .portfolio-card {
+      background: var(--white); border: 1px solid var(--border); border-radius: 22px;
+      overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .portfolio-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+    .portfolio-preview {
+      position: relative; background: linear-gradient(135deg, var(--purple-50), #fef3c7);
+      padding: 1.85rem 1.5rem 0; overflow: hidden;
+    }
+    .mini-laptop {
+      background: var(--charcoal); border-radius: 10px 10px 0 0; padding: 6px 6px 0;
+      box-shadow: 0 12px 24px rgba(24,24,27,0.2);
+    }
+    .mini-laptop img { width: 100%; height: 180px; object-fit: cover; border-radius: 5px 5px 0 0; }
+    .mini-phone {
+      position: absolute; bottom: 0; right: 20px; width: 68px;
+      background: var(--charcoal); border-radius: 12px 12px 0 0; padding: 4px 4px 0;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.3);
+    }
+    .mini-phone img { width: 100%; height: 100px; object-fit: cover; border-radius: 8px 8px 0 0; }
+    .portfolio-tag {
+      position: absolute; top: 12px; left: 12px;
+      background: rgba(24, 24, 27, 0.88); color: var(--gold-300);
+      font-size: 0.7rem; font-weight: 700; padding: 0.28rem 0.7rem; border-radius: 999px;
+      text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .portfolio-body { padding: 1.4rem 1.5rem 1.65rem; flex: 1; display: flex; flex-direction: column; }
+    .portfolio-cat { font-size: 0.75rem; font-weight: 700; color: var(--gold-600); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.25rem; }
+    .portfolio-body h3 { font-size: 1.2rem; color: var(--purple-900); margin-bottom: 0.45rem; }
+    .portfolio-body p { font-size: 0.88rem; color: var(--slate); margin-bottom: 1.25rem; flex: 1; }
+
+    /* Premium Pricing Section */
     .packages-section {
-      background: linear-gradient(160deg, var(--charcoal) 0%, #241046 58%, var(--charcoal) 100%);
+      background: linear-gradient(155deg, var(--charcoal) 0%, #241046 56%, var(--charcoal) 100%);
       color: var(--white);
     }
     .packages-section .section-head h2 { color: var(--white); }
     .packages-section .section-head p { color: #d4d4d8; }
     .packages-section .eyebrow { color: var(--gold-300); }
-
     .packages-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 1.75rem; align-items: stretch;
     }
     .pkg-card {
       background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(12px); border-radius: 22px; padding: 2.2rem 1.9rem;
+      backdrop-filter: blur(12px); border-radius: 22px; padding: 2.25rem 1.95rem;
       display: flex; flex-direction: column; position: relative;
       transition: transform 0.3s ease, border-color 0.3s ease;
     }
@@ -333,7 +410,7 @@
     .pkg-card h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
     .pkg-desc { font-size: 0.9rem; color: #d4d4d8; margin-bottom: 1.25rem; }
     .pkg-card.popular .pkg-desc { color: var(--slate); }
-    .pkg-price { font-family: 'Outfit', sans-serif; font-size: 2.35rem; font-weight: 800; margin-bottom: 0.2rem; }
+    .pkg-price { font-family: 'Outfit', sans-serif; font-size: 2.4rem; font-weight: 800; margin-bottom: 0.2rem; }
     .pkg-price span { font-size: 0.88rem; font-weight: 500; opacity: 0.75; }
     .pkg-divider { height: 1px; background: rgba(255, 255, 255, 0.14); margin: 1.25rem 0; }
     .pkg-card.popular .pkg-divider { background: var(--border); }
@@ -342,50 +419,13 @@
     .pkg-list li::before { content: "✓"; color: var(--gold-400); font-weight: 800; }
     .pkg-card.popular .pkg-list li::before { color: var(--purple-700); }
 
-    /* Portfolio Section */
-    .portfolio-section { background: var(--light-bg); }
-    .portfolio-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.85rem;
-    }
-    .portfolio-card {
-      background: var(--white); border: 1px solid var(--border); border-radius: 20px;
-      overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-    .portfolio-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
-    .portfolio-preview {
-      position: relative; background: linear-gradient(135deg, var(--purple-50), #fef3c7);
-      padding: 1.75rem 1.5rem 0; overflow: hidden;
-    }
-    .mini-laptop {
-      background: var(--charcoal); border-radius: 10px 10px 0 0; padding: 6px 6px 0;
-      box-shadow: 0 12px 24px rgba(24,24,27,0.2);
-    }
-    .mini-laptop img { width: 100%; height: 175px; object-fit: cover; border-radius: 5px 5px 0 0; }
-    .mini-phone {
-      position: absolute; bottom: 0; right: 20px; width: 66px;
-      background: var(--charcoal); border-radius: 10px 10px 0 0; padding: 4px 4px 0;
-      box-shadow: 0 8px 18px rgba(0,0,0,0.3);
-    }
-    .mini-phone img { width: 100%; height: 96px; object-fit: cover; border-radius: 6px 6px 0 0; }
-    .portfolio-tag {
-      position: absolute; top: 12px; left: 12px;
-      background: rgba(24, 24, 27, 0.85); color: var(--gold-300);
-      font-size: 0.7rem; font-weight: 700; padding: 0.25rem 0.65rem; border-radius: 999px;
-      text-transform: uppercase; letter-spacing: 0.06em;
-    }
-    .portfolio-body { padding: 1.4rem 1.5rem 1.6rem; flex: 1; display: flex; flex-direction: column; }
-    .portfolio-body h3 { font-size: 1.2rem; color: var(--purple-900); margin-bottom: 0.45rem; }
-    .portfolio-body p { font-size: 0.88rem; color: var(--slate); margin-bottom: 1.25rem; flex: 1; }
-
     /* Contact Section */
     .contact-grid {
       display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 3rem; align-items: start;
     }
     .contact-info-card {
       background: linear-gradient(155deg, var(--purple-900), var(--charcoal));
-      color: var(--white); border-radius: 22px; padding: 2.4rem 2rem;
-      box-shadow: var(--shadow-md);
+      color: var(--white); border-radius: 22px; padding: 2.4rem 2rem; box-shadow: var(--shadow-md);
     }
     .contact-info-card h3 { font-size: 1.65rem; margin-bottom: 0.75rem; }
     .contact-info-card p { color: #e4e4e7; font-size: 0.94rem; margin-bottom: 1.75rem; }
@@ -403,14 +443,11 @@
     }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
     .form-group { margin-bottom: 1.1rem; }
-    .form-group label {
-      display: block; font-size: 0.84rem; font-weight: 600; color: var(--charcoal); margin-bottom: 0.4rem;
-    }
+    .form-group label { display: block; font-size: 0.84rem; font-weight: 600; color: var(--charcoal); margin-bottom: 0.4rem; }
     .form-group input, .form-group select, .form-group textarea {
-      width: 100%; padding: 0.8rem 1rem; border-radius: 10px;
+      width: 100%; padding: 0.82rem 1rem; border-radius: 10px;
       border: 1.5px solid var(--border); background: var(--light-bg);
-      font-family: inherit; font-size: 0.92rem; color: var(--charcoal);
-      outline: none; transition: border-color 0.2s, background 0.2s;
+      font-family: inherit; font-size: 0.92rem; color: var(--charcoal); outline: none;
     }
     .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
       border-color: var(--purple-700); background: var(--white);
@@ -418,16 +455,11 @@
     .form-error { color: #dc2626; font-size: 0.82rem; margin-top: 0.35rem; display: none; }
 
     /* Footer */
-    footer {
-      background: var(--charcoal); color: #e4e4e7; padding: 3.75rem 0 2rem;
-    }
-    .footer-grid {
-      display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2.5rem; margin-bottom: 2.5rem;
-    }
-    .footer-logo { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+    footer { background: var(--charcoal); color: #e4e4e7; padding: 3.75rem 0 2rem; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2.5rem; margin-bottom: 2.5rem; }
     .footer-logo img {
       height: 52px; width: auto; object-fit: contain; background: #fff;
-      padding: 4px 8px; border-radius: 8px;
+      padding: 4px 8px; border-radius: 8px; margin-bottom: 1rem;
     }
     footer h4 { color: var(--gold-300); font-size: 0.98rem; margin-bottom: 1rem; }
     footer ul { list-style: none; }
@@ -457,15 +489,17 @@
       transition: opacity 0.3s ease, transform 0.25s ease;
     }
     .back-to-top.show { opacity: 1; pointer-events: auto; }
-    .back-to-top:hover { transform: translateY(-3px); }
 
     /* Scroll Reveal */
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.6s ease, transform 0.6s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
-    /* Responsive */
+    /* Mobile-First Refinements */
     @media (max-width: 980px) {
-      .hero-grid, .about-grid, .contact-grid, .footer-grid { grid-template-columns: 1fr; }
+      .hero-grid, .contact-grid, .footer-grid { grid-template-columns: 1fr; }
+      .device-rig { transform: none; max-width: 560px; margin: 0 auto; }
+      .phone-frame { width: 112px; right: 4px; bottom: -12px; transform: none; }
+      .fc-top, .fc-bottom { display: none; }
       .pkg-card.popular { transform: none; }
       .pkg-card.popular:hover { transform: translateY(-6px); }
       .nav-links {
@@ -478,11 +512,11 @@
       .nav-links.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
       .menu-toggle { display: flex; }
       .nav-actions .btn-whatsapp { display: none; }
-      .phone { right: 8px; width: 112px; }
     }
     @media (max-width: 580px) {
-      .form-row, .pillars { grid-template-columns: 1fr; }
-      .brand img { height: 42px; }
+      .form-row { grid-template-columns: 1fr; }
+      .brand img { height: 40px; }
+      section { padding: 4.25rem 0; }
     }
   </style>
 </head>
@@ -502,16 +536,16 @@
       <nav aria-label="Main Navigation">
         <ul class="nav-links" id="navLinks">
           <li><a href="#home">Home</a></li>
-          <li><a href="#about">About Us</a></li>
-          <li><a href="#services">Our Services</a></li>
+          <li><a href="#sa-business">Industries</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
           <li><a href="#packages">Packages</a></li>
-          <li><a href="#portfolio">Our Portfolio</a></li>
-          <li><a href="#contact">Contact Us</a></li>
+          <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
 
       <div class="nav-actions">
-        <a href="https://wa.me/27605559754?text=Hi%20DigitalEdge%20Web%20Solutions%2C%20I%27d%20like%20to%20book%20a%20consultation." target="_blank" rel="noopener" class="btn btn-whatsapp">
+        <a href="https://wa.me/27605559754?text=Hi%20DigitalEdge%20Web%20Solutions%2C%20I%27d%20like%20a%20free%20consultation." target="_blank" rel="noopener" class="btn btn-whatsapp">
           WhatsApp Consultation
         </a>
         <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">&#9776;</button>
@@ -520,100 +554,161 @@
   </header>
 
   <main>
-    <!-- Hero Section -->
+    <!-- 3D Interactive Hero Section -->
     <section class="hero" id="home">
-      <div class="orb orb-1"></div>
-      <div class="orb orb-2"></div>
+      <div class="glow-orb orb-purple"></div>
+      <div class="glow-orb orb-gold"></div>
+
       <div class="container hero-grid">
         <div>
-          <span class="badge">Premium Web Development Agency</span>
-          <h1>We Build Digital Experiences That <span class="gradient-text">Drive Real Growth.</span></h1>
-          <p>
-            Partner with DigitalEdge Web Solutions for
-            <span class="rotating-service" id="rotatingService">Business Website Development</span>
-            — crafted to look world-class on every screen and convert visitors into paying clients.
-          </p>
+          <span class="badge">South African 3D Digital Experience</span>
+          <h1>Your Business Deserves More Than Just a <span class="gradient-text">Website.</span></h1>
+          <p>We help South African businesses build a powerful online presence through professional websites, online stores and smart digital solutions.</p>
           <div class="hero-cta">
-            <a href="#packages" class="btn btn-purple">View Packages</a>
-            <a href="#portfolio" class="btn btn-outline">Explore Portfolio</a>
+            <a href="#services" class="btn btn-purple">Explore Our Services</a>
+            <a href="#contact" class="btn btn-outline">Get a Free Consultation</a>
           </div>
-          <div class="hero-metrics">
-            <div class="metric"><strong>100%</strong><span>Mobile Responsive</span></div>
-            <div class="metric"><strong>Fast</strong><span>SEO-Ready Builds</span></div>
-            <div class="metric"><strong>Direct</strong><span>WhatsApp Support</span></div>
+          <div class="hero-trust">
+            <span><i class="trust-dot"></i> .co.za Domains</span>
+            <span><i class="trust-dot"></i> PayFast, Yoco &amp; Ozow</span>
+            <span><i class="trust-dot"></i> Mobile-First &amp; WhatsApp Ready</span>
           </div>
         </div>
 
-        <div class="mockup-stage" aria-hidden="true">
-          <div class="laptop">
-            <div class="laptop-screen">
-              <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80" alt="DigitalEdge Website Mockup" loading="eager" />
-              <div class="laptop-overlay">
-                <small>Build. Grow. Succeed.</small>
-                <strong>Modern Agency &amp; E-Commerce Builds</strong>
+        <div class="stage-3d" id="heroStage" aria-label="Interactive 3D laptop and mobile website preview">
+          <div class="float-card fc-top">
+            WhatsApp Enquiry
+            <small>Direct to 060 555 9754</small>
+          </div>
+          <div class="float-card fc-bottom">
+            SA Online Store Ready
+            <small>From R2,800 Once-Off</small>
+          </div>
+
+          <div class="device-rig" id="deviceRig">
+            <div class="laptop-frame">
+              <div class="laptop-camera"></div>
+              <div class="laptop-screen">
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1000&q=80" alt="South African entrepreneur working on a laptop" loading="eager" />
+                <div class="screen-glass">
+                  <small>Build. Grow. Succeed.</small>
+                  <strong>Websites Engineered for South African Growth</strong>
+                </div>
+              </div>
+            </div>
+            <div class="laptop-base"></div>
+
+            <div class="phone-frame">
+              <div class="phone-screen">
+                <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=500&q=80" alt="Mobile e-commerce storefront preview" loading="eager" />
+                <div class="phone-chip">Mobile-First View</div>
               </div>
             </div>
           </div>
-          <div class="laptop-base"></div>
-          <div class="phone">
-            <div class="phone-screen">
-              <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=500&q=80" alt="Mobile Responsive Preview" loading="eager" />
-              <div class="phone-badge">Mobile First</div>
-            </div>
-          </div>
         </div>
       </div>
     </section>
 
-    <!-- About Section -->
-    <section class="about-section" id="about">
-      <div class="container about-grid reveal">
-        <div class="about-image-wrap">
-          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80" alt="DigitalEdge Web Solutions Team Strategy" loading="lazy" />
-          <div class="about-tag">
-            <strong>DigitalEdge Web Solutions</strong>
-            <span>Helping ambitious businesses establish, modernise &amp; scale online.</span>
-          </div>
+    <!-- South African Business Experience -->
+    <section class="sa-section" id="sa-business">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Built For Local Entrepreneurs</span>
+          <h2>Helping South African Businesses Grow Online.</h2>
+          <p>Practical digital experiences tailored to how South African customers discover, trust, and buy—from mobile browsing to instant WhatsApp enquiries.</p>
         </div>
 
-        <div>
-          <span class="eyebrow" style="color:var(--gold-600);font-weight:700;font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;">About Us</span>
-          <h2 style="font-size:clamp(1.9rem,3.2vw,2.6rem);margin:0.4rem 0 1rem;color:var(--charcoal);">Your Trusted Partner for Modern Digital Solutions</h2>
-          <p style="color:var(--slate);margin-bottom:0.85rem;">
-            At DigitalEdge Web Solutions, we combine clean engineering with sharp visual design to help businesses stand out in a competitive digital market. Whether you are launching your first website, selling online, or streamlining operations with a custom portal, we build solutions focused on measurable growth.
-          </p>
+        <div class="sa-strip reveal">
+          <span class="sa-pill">South African Rand (R) Pricing</span>
+          <span class="sa-pill">.co.za Business Domains</span>
+          <span class="sa-pill">WhatsApp Customer Enquiries</span>
+          <span class="sa-pill">PayFast, Yoco &amp; Ozow Ready</span>
+          <span class="sa-pill">Mobile-First Shopping</span>
+        </div>
 
-          <div class="pillars">
-            <div class="pillar">
-              <div class="pillar-icon">1</div>
-              <div><h4>Professional Development</h4><p>Clean, fast, secure code built to international standards.</p></div>
+        <div class="sa-grid reveal">
+          <article class="sa-card">
+            <div class="sa-img">
+              <img src="https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?auto=format&fit=crop&w=700&q=80" alt="Local fashion boutique owner managing an online store" loading="lazy" />
+              <span class="sa-domain">yourboutique.co.za</span>
             </div>
-            <div class="pillar">
-              <div class="pillar-icon">2</div>
-              <div><h4>Affordable Solutions</h4><p>Transparent packages tailored for startups and growing brands.</p></div>
+            <div class="sa-body">
+              <h3>Clothing &amp; Fashion Boutiques</h3>
+              <p>Mobile-first lookbooks, size selectors, online orders in Rands, and instant WhatsApp fitting requests.</p>
+              <div class="sa-meta"><span>Online Store Demo</span><span>From R8,900</span></div>
             </div>
-            <div class="pillar">
-              <div class="pillar-icon">3</div>
-              <div><h4>Modern &amp; Mobile-First</h4><p>Sharp layouts that adapt seamlessly across phones and desktops.</p></div>
-            </div>
-            <div class="pillar">
-              <div class="pillar-icon">4</div>
-              <div><h4>Reliable Support</h4><p>Direct WhatsApp communication and dependable post-launch care.</p></div>
-            </div>
-          </div>
+          </article>
 
-          <a href="#contact" class="btn btn-purple">Start Your Project</a>
+          <article class="sa-card">
+            <div class="sa-img">
+              <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=700&q=80" alt="Mechanic running an automotive workshop" loading="lazy" />
+              <span class="sa-domain">yourworkshop.co.za</span>
+            </div>
+            <div class="sa-body">
+              <h3>Automotive Workshops</h3>
+              <p>Service booking forms, vehicle repair menus, fleet maintenance enquiry pages, and Google Maps directions.</p>
+              <div class="sa-meta"><span>Service Site Demo</span><span>From R2,800</span></div>
+            </div>
+          </article>
+
+          <article class="sa-card">
+            <div class="sa-img">
+              <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=700&q=80" alt="Beauty salon owner managing appointments" loading="lazy" />
+              <span class="sa-domain">yoursalon.co.za</span>
+            </div>
+            <div class="sa-body">
+              <h3>Beauty &amp; Wellness</h3>
+              <p>Treatment price lists, appointment booking links, clean galleries, and automated WhatsApp confirmations.</p>
+              <div class="sa-meta"><span>Booking Site Demo</span><span>From R5,500</span></div>
+            </div>
+          </article>
+
+          <article class="sa-card">
+            <div class="sa-img">
+              <img src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=700&q=80" alt="Catering business displaying products online" loading="lazy" />
+              <span class="sa-domain">yourcatering.co.za</span>
+            </div>
+            <div class="sa-body">
+              <h3>Restaurants &amp; Catering</h3>
+              <p>Digital menus, platter quote builders, event catering calendars, and one-tap WhatsApp order buttons.</p>
+              <div class="sa-meta"><span>Menu &amp; Quote Demo</span><span>From R2,800</span></div>
+            </div>
+          </article>
+
+          <article class="sa-card">
+            <div class="sa-img">
+              <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=700&q=80" alt="Schools and educational services" loading="lazy" />
+              <span class="sa-domain">youracademy.co.za</span>
+            </div>
+            <div class="sa-body">
+              <h3>Schools &amp; Educational Services</h3>
+              <p>Clear fee tables, enrolment enquiries, parent information hubs, and mobile-friendly school calendars.</p>
+              <div class="sa-meta"><span>Education Demo</span><span>From R5,500</span></div>
+            </div>
+          </article>
+
+          <article class="sa-card">
+            <div class="sa-img">
+              <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=700&q=80" alt="Small business owner packaging customer orders" loading="lazy" />
+              <span class="sa-domain">yourshop.co.za</span>
+            </div>
+            <div class="sa-body">
+              <h3>Retail &amp; Professional Services</h3>
+              <p>Product catalogues, secure local card/EFT checkout, and credible corporate profiles that convert leads.</p>
+              <div class="sa-meta"><span>Retail &amp; B2B Demo</span><span>From R5,500</span></div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Services Section (All 10 Services) -->
+    <!-- Core Services (10 Services) -->
     <section id="services">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">What We Do</span>
-          <h2>Our Core Services</h2>
-          <p>End-to-end digital services engineered to build your brand credibility, automate workflows, and attract more customers.</p>
+          <span class="eyebrow">What We Build</span>
+          <h2>Services With Realistic Visuals</h2>
+          <p>Modern websites, e-commerce stores, operational portals, and brand systems tailored to your business goals.</p>
         </div>
 
         <div class="services-grid reveal">
@@ -621,7 +716,7 @@
             <div class="service-img"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=700&q=80" alt="Business Website Development" loading="lazy" /></div>
             <div class="service-body">
               <h3>Business Website Development</h3>
-              <p>Fast, responsive, conversion-focused websites designed to showcase your services and build instant trust.</p>
+              <p>Fast, responsive, conversion-focused websites built to showcase your brand and generate enquiries.</p>
               <a href="#contact" class="service-link" data-service="Business Website Development">Request Service &rarr;</a>
             </div>
           </article>
@@ -630,7 +725,7 @@
             <div class="service-img"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=700&q=80" alt="E-commerce Website Development" loading="lazy" /></div>
             <div class="service-body">
               <h3>E-commerce Website Development</h3>
-              <p>Complete online stores with product catalogues, cart management, and secure South African payment gateways.</p>
+              <p>Online stores with Rand pricing, stock control, and PayFast, Yoco, Ozow &amp; card checkout.</p>
               <a href="#contact" class="service-link" data-service="E-commerce Website Development">Request Service &rarr;</a>
             </div>
           </article>
@@ -639,7 +734,7 @@
             <div class="service-img"><img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=700&q=80" alt="Website Redesign" loading="lazy" /></div>
             <div class="service-body">
               <h3>Website Redesign</h3>
-              <p>Transform outdated sites into modern, mobile-friendly platforms with improved speed and user experience.</p>
+              <p>Upgrade outdated websites into sharp, mobile-first digital platforms that load fast and build trust.</p>
               <a href="#contact" class="service-link" data-service="Website Redesign">Request Service &rarr;</a>
             </div>
           </article>
@@ -648,7 +743,7 @@
             <div class="service-img"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=80" alt="Website Maintenance" loading="lazy" /></div>
             <div class="service-body">
               <h3>Website Maintenance</h3>
-              <p>Ongoing security updates, backups, uptime monitoring, and content edits to keep your website running smoothly.</p>
+              <p>Ongoing updates, security checks, backups, and performance monitoring to keep your site online 24/7.</p>
               <a href="#contact" class="service-link" data-service="Website Maintenance">Request Service &rarr;</a>
             </div>
           </article>
@@ -657,7 +752,7 @@
             <div class="service-img"><img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=700&q=80" alt="Custom Web Applications" loading="lazy" /></div>
             <div class="service-body">
               <h3>Custom Web Applications</h3>
-              <p>Tailored web apps built around your unique business processes, customer workflows, and reporting needs.</p>
+              <p>Tailored web applications designed around your business workflows, forms, and customer journeys.</p>
               <a href="#contact" class="service-link" data-service="Custom Web Applications">Request Service &rarr;</a>
             </div>
           </article>
@@ -666,7 +761,7 @@
             <div class="service-img"><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=700&q=80" alt="Employee Portals and Management Systems" loading="lazy" /></div>
             <div class="service-body">
               <h3>Employee Portals &amp; Management Systems</h3>
-              <p>Role-based operational portals to manage staff, fleet compliance, subscriptions, and internal records securely.</p>
+              <p>Role-based portals for staff management, fleet compliance, subscriptions, and operational reporting.</p>
               <a href="#contact" class="service-link" data-service="Employee Portals and Management Systems">Request Service &rarr;</a>
             </div>
           </article>
@@ -675,17 +770,17 @@
             <div class="service-img"><img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=700&q=80" alt="Business Branding and Logo Design" loading="lazy" /></div>
             <div class="service-body">
               <h3>Business Branding &amp; Logo Design</h3>
-              <p>Memorable logos, brand guidelines, promotional posters, and cohesive visual assets across print and digital.</p>
+              <p>Distinctive logos, brand guidelines, posters, and cohesive visual identities for print and digital.</p>
               <a href="#contact" class="service-link" data-service="Business Branding and Logo Design">Request Service &rarr;</a>
             </div>
           </article>
 
           <article class="service-card">
-            <div class="service-img"><img src="https://images.unsplash.com/photo-1557200134-90327ee9fafa?auto=format&fit=crop&w=700&q=80" alt="Domain Registration and Business Emails" loading="lazy" /></div>
+            <div class="service-img"><img src="https://images.unsplash.com/photo-1557200134-90327ee9fafa?auto=format&fit=crop&w=700&q=80" alt="Professional Business Emails" loading="lazy" /></div>
             <div class="service-body">
-              <h3>Domain Registration &amp; Business Emails</h3>
-              <p>Custom .co.za / .com domains, DNS configuration, SSL security, and professional @yourbusiness email setup.</p>
-              <a href="#contact" class="service-link" data-service="Domain Registration and Business Emails">Request Service &rarr;</a>
+              <h3>Professional Business Emails</h3>
+              <p>.co.za domain registration, DNS setup, SSL security, and branded @yourbusiness.co.za email accounts.</p>
+              <a href="#contact" class="service-link" data-service="Professional Business Emails">Request Service &rarr;</a>
             </div>
           </article>
 
@@ -693,7 +788,7 @@
             <div class="service-img"><img src="https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?auto=format&fit=crop&w=700&q=80" alt="Search Engine Optimisation" loading="lazy" /></div>
             <div class="service-body">
               <h3>Search Engine Optimisation (SEO)</h3>
-              <p>On-page and technical SEO plus Google Business optimisation to help local customers discover your brand first.</p>
+              <p>On-page SEO, speed optimisation, and Google Business Profile setup so local clients find you first.</p>
               <a href="#contact" class="service-link" data-service="Search Engine Optimisation">Request Service &rarr;</a>
             </div>
           </article>
@@ -702,7 +797,7 @@
             <div class="service-img"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=80" alt="Digital Solutions and Automation" loading="lazy" /></div>
             <div class="service-body">
               <h3>Digital Solutions &amp; Automation</h3>
-              <p>Automated enquiry routing, WhatsApp workflows, and smart digital tools that save time and boost productivity.</p>
+              <p>Smart enquiry forms, WhatsApp routing, and workflow automation that reduce manual admin.</p>
               <a href="#contact" class="service-link" data-service="Digital Solutions and Automation">Request Service &rarr;</a>
             </div>
           </article>
@@ -710,13 +805,26 @@
       </div>
     </section>
 
-    <!-- Website Packages Section -->
+    <!-- 3D Portfolio Showcase -->
+    <section class="portfolio-section" id="portfolio">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Desktop &amp; Mobile Mockups</span>
+          <h2>3D Portfolio Showcase</h2>
+          <p>Explore responsive laptop and smartphone previews. Demonstration concepts are clearly labelled so every project stays transparent.</p>
+        </div>
+
+        <div class="portfolio-grid reveal" id="portfolioGrid"></div>
+      </div>
+    </section>
+
+    <!-- Premium Pricing Section -->
     <section class="packages-section" id="packages">
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Transparent Pricing</span>
           <h2>Website Packages</h2>
-          <p>Choose the package that matches your business goals. Click any option to send your enquiry straight to WhatsApp.</p>
+          <p>Clear South African Rand pricing with zero hidden fees. Choose your package and send your enquiry straight to WhatsApp.</p>
         </div>
 
         <div class="packages-grid reveal">
@@ -733,7 +841,7 @@
               <li>Basic On-Page SEO &amp; Google Maps Setup</li>
               <li>Free SSL Certificate &amp; Cloud Hosting Setup</li>
             </ul>
-            <a href="https://wa.me/27605559754?text=Hi%20DigitalEdge%20Web%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20the%20Starter%20-%20Business%20Launchpad%20package%20(R2%2C800)." target="_blank" rel="noopener" class="btn btn-gold">Enquire on WhatsApp</a>
+            <a href="https://wa.me/27605559754?text=Hi%20DigitalEdge%20Web%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20the%20Business%20Launchpad%20package%20(R2%2C800)." target="_blank" rel="noopener" class="btn btn-gold">Enquire on WhatsApp</a>
           </div>
 
           <div class="pkg-card popular">
@@ -751,7 +859,7 @@
               <li>Google Business Profile &amp; Analytics Setup</li>
               <li>30 Days Post-Launch Priority Support</li>
             </ul>
-            <a href="https://wa.me/27605559754?text=Hi%20DigitalEdge%20Web%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20the%20Growth%20-%20Pro%20Brand%20%26%203D%20Interactive%20package%20(R5%2C500)." target="_blank" rel="noopener" class="btn btn-purple">Enquire on WhatsApp</a>
+            <a href="https://wa.me/27605559754?text=Hi%20DigitalEdge%20Web%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20the%20Pro%20Brand%20%26%203D%20Interactive%20package%20(R5%2C500)." target="_blank" rel="noopener" class="btn btn-purple">Enquire on WhatsApp</a>
           </div>
 
           <div class="pkg-card">
@@ -767,22 +875,9 @@
               <li>Automated Order Emails &amp; Stock Dashboard</li>
               <li>Staff Training &amp; 60 Days Priority Support</li>
             </ul>
-            <a href="https://wa.me/27605559754?text=Hi%20DigitalEdge%20Web%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20the%20Commerce%20-%20Online%20Store%20%26%20Portal%20package%20(R8%2C900)." target="_blank" rel="noopener" class="btn btn-gold">Enquire on WhatsApp</a>
+            <a href="https://wa.me/27605559754?text=Hi%20DigitalEdge%20Web%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20the%20Online%20Store%20%26%20Portal%20package%20(R8%2C900)." target="_blank" rel="noopener" class="btn btn-gold">Enquire on WhatsApp</a>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- Portfolio Section (Easy to Edit in JS Array Below) -->
-    <section class="portfolio-section" id="portfolio">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Our Work</span>
-          <h2>Our Portfolio</h2>
-          <p>Explore responsive laptop and mobile website builds and demonstration concepts designed by DigitalEdge Web Solutions.</p>
-        </div>
-
-        <div class="portfolio-grid reveal" id="portfolioGrid"></div>
       </div>
     </section>
 
@@ -791,14 +886,14 @@
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Get In Touch</span>
-          <h2>Let’s Build Something Exceptional</h2>
-          <p>Complete the form below to send your project brief directly to our WhatsApp desk (060 555 9754).</p>
+          <h2>Start Your Project Today</h2>
+          <p>Share your project details below to send a formatted WhatsApp enquiry straight to 060 555 9754.</p>
         </div>
 
         <div class="contact-grid reveal">
           <div class="contact-info-card">
-            <h3>Start a Conversation</h3>
-            <p>Have a project in mind or need advice on the right package? Reach out directly and we’ll respond promptly with a clear roadmap.</p>
+            <h3>Let’s Grow Your Business Online</h3>
+            <p>Whether you need a new business website, an online store, or a custom operational portal, we respond promptly with a clear roadmap.</p>
 
             <div class="contact-detail">
               <div class="contact-icon">WA</div>
@@ -810,12 +905,12 @@
             <div class="contact-detail">
               <div class="contact-icon">DE</div>
               <div>
-                <small>Brand Promise</small>
+                <small>Brand Tagline</small>
                 <strong>Build. Grow. Succeed.</strong>
               </div>
             </div>
 
-            <a href="https://wa.me/27605559754?text=Hi%20DigitalEdge%20Web%20Solutions%2C%20I%20would%20like%20to%20discuss%20a%20new%20project." target="_blank" rel="noopener" class="btn btn-whatsapp" style="width:100%;margin-top:1.5rem;">
+            <a href="https://wa.me/27605559754?text=Hi%20DigitalEdge%20Web%20Solutions%2C%20I%20would%20like%20to%20discuss%20a%20website." target="_blank" rel="noopener" class="btn btn-whatsapp" style="width:100%;margin-top:1.5rem;">
               Chat Directly on WhatsApp
             </a>
           </div>
@@ -844,9 +939,9 @@
                 <label for="serviceRequired">Service Required *</label>
                 <select id="serviceRequired" required>
                   <option value="">Select a service or package...</option>
-                  <option value="Starter Package - Business Launchpad (R2,800)">Starter Package — R2,800</option>
-                  <option value="Growth Package - Pro Brand & 3D Interactive (R5,500)">Growth Package — R5,500 (Most Popular)</option>
-                  <option value="Commerce Package - Online Store & Portal (R8,900)">Commerce Package — R8,900</option>
+                  <option value="Business Launchpad (R2,800)">Business Launchpad — R2,800</option>
+                  <option value="Pro Brand & 3D Interactive (R5,500)">Pro Brand &amp; 3D Interactive — R5,500</option>
+                  <option value="Online Store & Portal (R8,900)">Online Store &amp; Portal — R8,900</option>
                   <option value="Business Website Development">Business Website Development</option>
                   <option value="E-commerce Website Development">E-commerce Website Development</option>
                   <option value="Website Redesign">Website Redesign</option>
@@ -854,7 +949,7 @@
                   <option value="Custom Web Applications">Custom Web Applications</option>
                   <option value="Employee Portals and Management Systems">Employee Portals &amp; Management Systems</option>
                   <option value="Business Branding and Logo Design">Business Branding &amp; Logo Design</option>
-                  <option value="Domain Registration and Business Emails">Domain Registration &amp; Business Emails</option>
+                  <option value="Professional Business Emails">Professional Business Emails</option>
                   <option value="Search Engine Optimisation">Search Engine Optimisation</option>
                   <option value="Digital Solutions and Automation">Digital Solutions &amp; Automation</option>
                 </select>
@@ -864,12 +959,12 @@
 
             <div class="form-group">
               <label for="projectDesc">Project Description *</label>
-              <textarea id="projectDesc" rows="4" placeholder="Briefly describe your goals, timeline, or features you need..." required></textarea>
+              <textarea id="projectDesc" rows="4" placeholder="Tell us about your business, goals, and timeline..." required></textarea>
               <div class="form-error" id="errDesc">Please share a brief description of your project.</div>
             </div>
 
             <button type="submit" class="btn btn-whatsapp" style="width:100%;padding:0.95rem;">
-              Send Project Brief via WhatsApp
+              Send Project Details via WhatsApp
             </button>
           </form>
         </div>
@@ -886,7 +981,7 @@
             <img src="/logo.jpg" alt="DigitalEdge Web Solutions Logo" />
           </div>
           <p style="font-size:0.9rem;color:#d4d4d8;max-width:340px;">
-            DigitalEdge Web Solutions builds professional websites, e-commerce stores, custom portals, and branding designed to help your business Build. Grow. Succeed.
+            DigitalEdge Web Solutions builds professional websites, e-commerce stores, custom portals, and digital solutions for South African businesses. Build. Grow. Succeed.
           </p>
         </div>
 
@@ -894,10 +989,10 @@
           <h4>Quick Links</h4>
           <ul>
             <li><a href="#home">Home</a></li>
-            <li><a href="#about">About Us</a></li>
+            <li><a href="#sa-business">South African Industries</a></li>
             <li><a href="#services">Our Services</a></li>
+            <li><a href="#portfolio">3D Portfolio</a></li>
             <li><a href="#packages">Packages</a></li>
-            <li><a href="#portfolio">Our Portfolio</a></li>
             <li><a href="#contact">Contact Us</a></li>
           </ul>
         </div>
@@ -913,13 +1008,13 @@
 
       <div class="footer-bottom">
         <span>&copy; 2026 DigitalEdge Web Solutions. All rights reserved.</span>
-        <span>Built with performance, SEO &amp; mobile responsiveness in mind.</span>
+        <span>Mobile-first, fast-loading &amp; optimised for Vercel deployment.</span>
       </div>
     </div>
   </footer>
 
   <!-- Floating WhatsApp & Back-to-Top -->
-  <a href="https://wa.me/27605559754?text=Hi%20DigitalEdge%20Web%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20a%20website." target="_blank" rel="noopener" class="floating-wa" aria-label="Chat on WhatsApp">
+  <a href="https://wa.me/27605559754?text=Hi%20DigitalEdge%20Web%20Solutions%2C%20I%27d%20like%20to%20enquire%20about%20a%20website." target="_blank" rel="noopener" class="floating-wa" aria-label="Chat on WhatsApp">
     &#9993;
   </a>
   <button class="back-to-top" id="backToTop" aria-label="Back to top">&uarr;</button>
@@ -927,42 +1022,41 @@
   <script>
     const WHATSAPP_NUMBER = '27605559754';
 
-    // ---------------------------------------------------------
-    // EASY PORTFOLIO MANAGEMENT
-    // Add new projects or swap image URLs right here.
-    // ---------------------------------------------------------
+    // EASY PORTFOLIO MANAGEMENT: Add projects or replace images here
     const portfolioProjects = [
       {
-        title: 'Corporate Services Website',
+        title: 'Xilauli Professional Services',
+        category: 'Corporate Services',
         badge: 'Live Project',
-        description: 'Responsive business website with clean brand identity, service showcase, and direct client enquiry integration for Xilauli Professional Services.',
+        description: 'Responsive corporate website featuring company services, brand identity, and direct enquiry integration.',
         desktopImg: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=700&q=80',
         mobileImg: 'https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=400&q=80',
         url: 'https://xilauli-professionals.co.za',
         buttonLabel: 'View Website'
       },
       {
-        title: 'Multi-Division Operations Portal',
-        badge: 'Demonstration Concept',
-        description: 'Role-based management portal concept for tracking branch managers, fleet compliance, subscriptions, and insurance schedules.',
-        desktopImg: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=80',
-        mobileImg: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=400&q=80',
+        title: 'SA Fashion Boutique Store',
+        category: 'E-Commerce',
+        badge: 'Demonstration Project',
+        description: 'Mobile-first online clothing store concept with Rand pricing, quick cart checkout, and WhatsApp order enquiries.',
+        desktopImg: 'https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?auto=format&fit=crop&w=700&q=80',
+        mobileImg: 'https://images.unsplash.com/photo-1512428559087-560fa5ceab42?auto=format&fit=crop&w=400&q=80',
         url: '#contact',
         buttonLabel: 'Request Similar Build'
       },
       {
-        title: 'Modern E-Commerce Storefront',
-        badge: 'Demonstration Concept',
-        description: 'High-converting online store demonstration featuring mobile-first product browsing, quick checkout, and WhatsApp order support.',
-        desktopImg: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=700&q=80',
-        mobileImg: 'https://images.unsplash.com/photo-1512428559087-560fa5ceab42?auto=format&fit=crop&w=400&q=80',
+        title: 'Operations & Fleet Portal',
+        category: 'Management System',
+        badge: 'Demonstration Project',
+        description: 'Role-based internal portal concept for tracking branch teams, vehicle compliance, subscriptions, and records.',
+        desktopImg: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=80',
+        mobileImg: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=400&q=80',
         url: '#contact',
         buttonLabel: 'Request Similar Build'
       }
     ];
 
-    const portfolioGrid = document.getElementById('portfolioGrid');
-    portfolioGrid.innerHTML = portfolioProjects.map(p => `
+    document.getElementById('portfolioGrid').innerHTML = portfolioProjects.map(p => `
       <article class="portfolio-card">
         <div class="portfolio-preview">
           <span class="portfolio-tag">${p.badge}</span>
@@ -974,12 +1068,28 @@
           </div>
         </div>
         <div class="portfolio-body">
+          <span class="portfolio-cat">${p.category}</span>
           <h3>${p.title}</h3>
           <p>${p.description}</p>
           <a href="${p.url}" ${p.url.startsWith('http') ? 'target="_blank" rel="noopener"' : ''} class="btn btn-outline">${p.buttonLabel}</a>
         </div>
       </article>
     `).join('');
+
+    // Subtle 3D Mouse Tilt on Desktop Hero Stage
+    const heroStage = document.getElementById('heroStage');
+    const deviceRig = document.getElementById('deviceRig');
+    if (window.matchMedia('(min-width: 981px)').matches && heroStage && deviceRig) {
+      heroStage.addEventListener('mousemove', (e) => {
+        const rect = heroStage.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        deviceRig.style.transform = `rotateY(${-10 + x * 14}deg) rotateX(${5 - y * 10}deg)`;
+      });
+      heroStage.addEventListener('mouseleave', () => {
+        deviceRig.style.transform = 'rotateY(-10deg) rotateX(5deg)';
+      });
+    }
 
     // Sticky Navbar & Back-to-Top
     const navbar = document.getElementById('navbar');
@@ -1006,31 +1116,10 @@
       });
     });
 
-    // Rotating Hero Service Text
-    const rotatingServices = [
-      'Business Website Development',
-      'E-commerce Website Development',
-      'Custom Web Applications',
-      'Employee Portals & Systems',
-      'Business Branding & Logo Design',
-      'Search Engine Optimisation'
-    ];
-    let sIdx = 0;
-    const rotEl = document.getElementById('rotatingService');
-    setInterval(() => {
-      rotEl.style.opacity = 0;
-      setTimeout(() => {
-        sIdx = (sIdx + 1) % rotatingServices.length;
-        rotEl.textContent = rotatingServices[sIdx];
-        rotEl.style.opacity = 1;
-      }, 300);
-    }, 3000);
-
-    // Pre-select Service from Service Card Links
+    // Pre-select Service from Service Cards
     document.querySelectorAll('.service-link').forEach(link => {
       link.addEventListener('click', () => {
-        const svc = link.getAttribute('data-service');
-        document.getElementById('serviceRequired').value = svc;
+        document.getElementById('serviceRequired').value = link.getAttribute('data-service');
       });
     });
 
