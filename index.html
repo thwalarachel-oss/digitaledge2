@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DigitalEdge Web Solutions | Build. Grow. Succeed.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #060913;
+      --card-bg: rgba(13, 20, 38, 0.68);
+      --card-border: rgba(56, 189, 248, 0.18);
+      --cyan: #38bdf8;
+      --blue: #2563eb;
+      --gold: #f59e0b;
+      --whatsapp: #22c55e;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, .brand-font {
+      font-family: 'Outfit', sans-serif;
+    }
+
+    /* Fixed 3D WebGL Background */
+    #webgl-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Navigation */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 50;
+      padding: 1.1rem 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(6, 9, 19, 0.72);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    /* Replace .logo-mark with <img src="logo.png" alt="DigitalEdge Logo" style="height:40px;"> */
+    .logo-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: #fff;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
+    }
+
+    .logo-text span {
+      display: block;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .logo-text small {
+      display: block;
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    nav {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--text-main);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(56, 189, 248, 0.45);
+    }
+
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #22c55e, #15803d);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(34, 197, 94, 0.3);
+    }
+
+    .btn-whatsapp:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(34, 197, 94, 0.45);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-main);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--cyan);
+    }
+
+    /* Main Content Wrapper */
+    main {
+      position: relative;
+      z-index: 10;
+    }
+
+    section {
+      padding: 6.5rem 6%;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 8rem;
+    }
+
+    .hero-content {
+      max-width: 620px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: var(--cyan);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 5vw, 4.2rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.25rem;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #ffffff 20%, var(--cyan) 65%, #818cf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-bottom: 2.2rem;
+      max-width: 540px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    /* Section Headings */
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 4rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2rem, 3.6vw, 2.9rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.85rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+    }
+
+    /* Packages Grid */
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.75rem;
+      align-items: stretch;
+    }
+
+    .pkg-card {
+      position: relative;
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 2.25rem 2rem;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .pkg-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--cyan);
+      box-shadow: 0 20px 45px rgba(6, 9, 19, 0.8), 0 0 25px rgba(56, 189, 248, 0.15);
+    }
+
+    .pkg-card.featured {
+      border: 1.5px solid var(--cyan);
+      background: linear-gradient(180deg, rgba(16, 29, 58, 0.85) 0%, rgba(11, 18, 36, 0.85) 100%);
+      box-shadow: 0 18px 40px rgba(56, 189, 248, 0.12);
+    }
+
+    .badge-popular {
+      position: absolute;
+      top: -13px;
+      right: 24px;
+      background: linear-gradient(135deg, var(--gold), #ea580c);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+    }
+
+    .pkg-tier {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--cyan);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .pkg-name {
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin-bottom: 0.65rem;
+    }
+
+    .pkg-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .pkg-price {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2.35rem;
+      font-weight: 800;
+      margin-bottom: 0.25rem;
+    }
+
+    .pkg-price span {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .pkg-divider {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.08);
+      margin: 1.4rem 0;
+    }
+
+    .pkg-features {
+      list-style: none;
+      margin-bottom: 2rem;
+      flex-grow: 1;
+    }
+
+    .pkg-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      margin-bottom: 0.8rem;
+    }
+
+    .check {
+      color: var(--cyan);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* Add-on Services Strip */
+    .addons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .addon-box {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 1.5rem;
+    }
+
+    .addon-box h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.4rem;
+      color: var(--text-main);
+    }
+
+    .addon-box p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .addon-tag {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--cyan);
+    }
+
+    /* Contact / Quote Section */
+    .cta-panel {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.85), rgba(30, 58, 138, 0.45));
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 26px;
+      padding: 3.5rem 2.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .direct-contact {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      color: var(--whatsapp);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .direct-contact:hover {
+      text-decoration: underline;
+    }
+
+    .quote-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .quote-form input,
+    .quote-form select,
+    .quote-form textarea {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      background: rgba(6, 9, 19, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .quote-form input:focus,
+    .quote-form select:focus,
+    .quote-form textarea:focus {
+      border-color: var(--cyan);
+    }
+
+    footer {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 2.5rem 6%;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    footer a {
+      color: var(--cyan);
+      text-decoration: none;
+    }
+
+    @media (max-width: 860px) {
+      nav a:not(.btn) { display: none; }
+      .cta-panel { grid-template-columns: 1fr; padding: 2.25rem 1.5rem; }
+      .hero { text-align: center; justify-content: center; }
+      .hero-actions { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Interactive 3D Canvas -->
+  <div id="webgl-canvas"></div>
+
+  <!-- Header -->
+  <header>
+    <a href="#" class="logo-wrap">
+      <!-- Swap .logo-mark with your logo file: <img src="logo.png" alt="DigitalEdge" style="height:40px;"> -->
+      <div class="logo-mark">DE</div>
+      <div class="logo-text">
+        <span class="brand-font">DigitalEdge</span>
+        <small>Build. Grow. Succeed.</small>
+      </div>
+    </a>
+
+    <nav>
+      <a href="#packages">Packages</a>
+      <a href="#addons">Add-Ons</a>
+      <a href="#quote" class="btn btn-primary">Request a Quote</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-content">
+        <div class="pill">Next-Gen Web &amp; E-Commerce Studio</div>
+        <h1>Websites Built to <span class="gradient-text">Stand Out &amp; Convert.</span></h1>
+        <p>From sleek business websites to interactive 3D product showcases and full-scale online stores, DigitalEdge builds fast, modern digital experiences engineered to grow your brand.</p>
+        <div class="hero-actions">
+          <a href="#packages" class="btn btn-primary">Explore Packages</a>
+          <a href="#quote" class="btn btn-outline">Book a Free Consultation</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section id="packages">
+      <div class="section-header">
+        <h2>Transparent Website Packages</h2>
+        <p>Choose a tailored package built for your stage of growth—complete with mobile responsiveness, SSL security, and modern design.</p>
+      </div>
+
+      <div class="packages-grid">
+        <!-- Starter Package -->
+        <div class="pkg-card">
+          <div class="pkg-tier">Starter</div>
+          <h3 class="pkg-name">Business Launchpad</h3>
+          <p class="pkg-desc">Ideal for startups, contractors, and local businesses needing a sharp, credible online presence.</p>
+          <div class="pkg-price">R2,800 <span>/ once-off</span></div>
+          <div class="pkg-divider"></div>
+          <ul class="pkg-features">
+            <li><span class="check">✓</span> Up to 4 Custom Responsive Pages</li>
+            <li><span class="check">✓</span> Mobile-First Modern UI Design</li>
+            <li><span class="check">✓</span> Direct WhatsApp &amp; Contact Form Integration</li>
+            <li><span class="check">✓</span> Basic On-Page SEO &amp; Google Maps Setup</li>
+            <li><span class="check">✓</span> Free SSL Certificate &amp; Fast Cloud Hosting Setup</li>
+          </ul>
+          <button class="btn btn-outline select-pkg" data-pkg="Starter - Business Launchpad (R2,800)">Select Starter</button>
+        </div>
+
+        <!-- Growth Package (Featured) -->
+        <div class="pkg-card featured">
+          <div class="badge-popular">Most Popular</div>
+          <div class="pkg-tier">Growth</div>
+          <h3 class="pkg-name">Pro Brand &amp; 3D Interactive</h3>
+          <p class="pkg-desc">Designed for established brands ready to stand out with interactive animations, custom visuals, and lead capture.</p>
+          <div class="pkg-price">R5,500 <span>/ once-off</span></div>
+          <div class="pkg-divider"></div>
+          <ul class="pkg-features">
+            <li><span class="check">✓</span> Up to 8 Custom Pages + Interactive 3D Hero</li>
+            <li><span class="check">✓</span> Custom Domain &amp; Up to 5 Business Emails</li>
+            <li><span class="check">✓</span> Booking / Quote Request System</li>
+            <li><span class="check">✓</span> Speed Optimization &amp; Technical SEO</li>
+            <li><span class="check">✓</span> Google Business Profile &amp; Analytics Setup</li>
+            <li><span class="check">✓</span> 30 Days Post-Launch Priority Support</li>
+          </ul>
+          <button class="btn btn-primary select-pkg" data-pkg="Growth - Pro Brand & 3D Interactive (R5,500)">Select Growth</button>
+        </div>
+
+        <!-- E-Commerce Package -->
+        <div class="pkg-card">
+          <div class="pkg-tier">Commerce</div>
+          <h3 class="pkg-name">Online Store &amp; Portal</h3>
+          <p class="pkg-desc">Complete e-commerce store or custom client portal with secure South African payment gateways and inventory tools.</p>
+          <div class="pkg-price">R8,900 <span>/ once-off</span></div>
+          <div class="pkg-divider"></div>
+          <ul class="pkg-features">
+            <li><span class="check">✓</span> Full E-Commerce Store (Up to 50 Products)</li>
+            <li><span class="check">✓</span> PayFast, Yoco, Ozow &amp; Card Checkout</li>
+            <li><span class="check">✓</span> Interactive 3D Product Preview Support</li>
+            <li><span class="check">✓</span> Automated Order Emails &amp; Stock Dashboard</li>
+            <li><span class="check">✓</span> Staff Training &amp; 60 Days Priority Support</li>
+          </ul>
+          <button class="btn btn-outline select-pkg" data-pkg="Commerce - Online Store & Portal (R8,900)">Select Commerce</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Add-Ons Section -->
+    <section id="addons">
+      <div class="section-header">
+        <h2>Power-Up Add-Ons &amp; Retainers</h2>
+        <p>Scale your brand further with dedicated branding, domain infrastructure, and ongoing care.</p>
+      </div>
+
+      <div class="addons-grid">
+        <div class="addon-box">
+          <h3>Brand Identity &amp; Logo Kit</h3>
+          <p>Custom vector logo, embroidery-ready mark, color palette, and social media launch banners.</p>
+          <div class="addon-tag">From R1,200</div>
+        </div>
+        <div class="addon-box">
+          <h3>Domain &amp; Business Email</h3>
+          <p>.co.za or .com domain registration, DNS configuration, and branded @yourcompany emails.</p>
+          <div class="addon-tag">From R450 / year</div>
+        </div>
+        <div class="addon-box">
+          <h3>Website Redesign</h3>
+          <p>Modernize an outdated website with fast loading speeds, mobile responsiveness, and 3D motion.</p>
+          <div class="addon-tag">Custom Quote</div>
+        </div>
+        <div class="addon-box">
+          <h3>Monthly Care &amp; SEO</h3>
+          <p>Security backups, content updates, uptime monitoring, and monthly Google ranking improvements.</p>
+          <div class="addon-tag">From R650 / month</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / Quote Form -->
+    <section id="quote">
+      <div class="cta-panel">
+        <div>
+          <div class="pill">Start Your Project</div>
+          <h2 style="font-size: 2.2rem; margin-bottom: 1rem;">Ready to Build Your Digital Edge?</h2>
+          <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
+            Select a package or tell us about your business goals. Submit below to send your project brief directly to our WhatsApp desk for a fast response.
+          </p>
+          <p style="font-size: 0.92rem; color: #cbd5e1;">
+            <strong>DigitalEdge Web Solutions</strong><br>
+            Build. Grow. Succeed.
+          </p>
+          <a href="https://wa.me/27605559754?text=Hi%20DigitalEdge%20Web%20Solutions!%20I%20would%20like%20to%20enquire%20about%20a%20website." target="_blank" rel="noopener" class="direct-contact">
+            Chat directly on WhatsApp: 060 555 9754 &rarr;
+          </a>
+        </div>
+
+        <form class="quote-form" id="projectForm">
+          <input type="text" id="clientName" placeholder="Your Full Name or Company" required />
+          <input type="email" id="clientEmail" placeholder="Email Address" required />
+          <select id="packageSelect">
+            <option value="Growth - Pro Brand & 3D Interactive (R5,500)">Growth — Pro Brand &amp; 3D Interactive (R5,500)</option>
+            <option value="Starter - Business Launchpad (R2,800)">Starter — Business Launchpad (R2,800)</option>
+            <option value="Commerce - Online Store & Portal (R8,900)">Commerce — Online Store &amp; Portal (R8,900)</option>
+            <option value="Custom Web App / Portal">Custom Web App / Management Portal</option>
+          </select>
+          <textarea rows="3" id="projectNotes" placeholder="Tell us briefly about your business or website goals..."></textarea>
+          <button type="submit" class="btn btn-whatsapp" style="width: 100%;">Send Inquiry via WhatsApp</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 DigitalEdge Web Solutions — Build. Grow. Succeed. | WhatsApp: <a href="https://wa.me/27605559754" target="_blank" rel="noopener">060 555 9754</a>
+  </footer>
+
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+
+  <!-- Three.js Module -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"
+      }
+    }
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    // 1. Setup Scene, Camera, Renderer
+    const container = document.getElementById('webgl-canvas');
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(0, 0, 7.5);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    container.appendChild(renderer.domElement);
+
+    // 2. Build 3D DigitalEdge Centerpiece
+    const heroGroup = new THREE.Group();
+    heroGroup.position.set(window.innerWidth > 860 ? 2.2 : 0, 0, 0);
+
+    const coreGeo = new THREE.OctahedronGeometry(1.15, 0);
+    const coreMat = new THREE.MeshStandardMaterial({
+      color: 0x0284c7,
+      metalness: 0.85,
+      roughness: 0.15
+    });
+    const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+
+    const cageGeo = new THREE.IcosahedronGeometry(1.75, 1);
+    const cageMat = new THREE.MeshBasicMaterial({
+      color: 0x38bdf8,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.28
+    });
+    const cageMesh = new THREE.Mesh(cageGeo, cageMat);
+
+    const ringGeo = new THREE.TorusGeometry(2.35, 0.025, 16, 100);
+    const ringMat = new THREE.MeshStandardMaterial({
+      color: 0xf59e0b,
+      emissive: 0xd97706,
+      emissiveIntensity: 0.4,
+      metalness: 0.8,
+      roughness: 0.2
+    });
+    const ringMesh = new THREE.Mesh(ringGeo, ringMat);
+    ringMesh.rotation.x = Math.PI / 2.6;
+
+    heroGroup.add(coreMesh, cageMesh, ringMesh);
+    scene.add(heroGroup);
+
+    // Floating Particle Field
+    const particlesGeo = new THREE.BufferGeometry();
+    const count = 240;
+    const positions = new Float32Array(count * 3);
+    for (let i = 0; i < count * 3; i++) {
+      positions[i] = (Math.random() - 0.5) * 18;
+    }
+    particlesGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    const particlesMat = new THREE.PointsMaterial({
+      color: 0x38bdf8,
+      size: 0.035,
+      transparent: true,
+      opacity: 0.45
+    });
+    const particles = new THREE.Points(particlesGeo, particlesMat);
+    scene.add(particles);
+
+    // 3. Studio Lighting
+    const keyLight = new THREE.DirectionalLight(0xffffff, 3.2);
+    keyLight.position.set(5, 6, 5);
+    const fillLight = new THREE.PointLight(0x38bdf8, 22);
+    fillLight.position.set(-4, 2, 4);
+    const warmRim = new THREE.PointLight(0xf59e0b, 14);
+    warmRim.position.set(3, -4, 2);
+    scene.add(keyLight, fillLight, warmRim, new THREE.AmbientLight(0xffffff, 0.45));
+
+    // 4. Scroll-Driven Choreography
+    const scrollTl = gsap.timeline({
+      scrollTrigger: {
+        trigger: 'main',
+        start: 'top top',
+        end: 'bottom bottom',
+        scrub: 1.3
+      }
+    });
+
+    scrollTl
+      .to(heroGroup.position, { x: 0, y: 0.4, z: -1.5 }, 0)
+      .to(heroGroup.rotation, { x: Math.PI * 0.8, y: Math.PI * 1.5 }, 0)
+      .to(ringMesh.rotation, { x: Math.PI * 1.2, y: Math.PI * 0.6 }, 0)
+      .to(heroGroup.position, { x: window.innerWidth > 860 ? -2.2 : 0, y: -0.2, z: -0.5 }, 0.55)
+      .to(heroGroup.rotation, { x: Math.PI * 1.8, y: Math.PI * 3 }, 0.55);
+
+    // 5. Mouse Parallax & Resize Handling
+    let targetX = 0, targetY = 0;
+    window.addEventListener('mousemove', (e) => {
+      targetX = (e.clientX / window.innerWidth - 0.5) * 0.5;
+      targetY = (e.clientY / window.innerHeight - 0.5) * 0.5;
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // 6. Render Loop
+    function animate() {
+      requestAnimationFrame(animate);
+      coreMesh.rotation.y += 0.005;
+      coreMesh.rotation.x += 0.002;
+      cageMesh.rotation.y -= 0.0025;
+      ringMesh.rotation.z += 0.004;
+      particles.rotation.y += 0.0006;
+
+      camera.position.x += (targetX - camera.position.x) * 0.04;
+      camera.position.y += (-targetY - camera.position.y) * 0.04;
+      camera.lookAt(0, 0, 0);
+
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    // 7. Interactive Package Selection -> Scrolls to Quote Form & Pre-selects Package
+    document.querySelectorAll('.select-pkg').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const chosen = btn.getAttribute('data-pkg');
+        document.getElementById('packageSelect').value = chosen;
+        document.getElementById('quote').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // 8. Direct WhatsApp Message Launcher (060 555 9754)
+    const WHATSAPP_NUMBER = '27605559754';
+
+    document.getElementById('projectForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('clientName').value.trim();
+      const email = document.getElementById('clientEmail').value.trim();
+      const pkg = document.getElementById('packageSelect').value;
+      const notes = document.getElementById('projectNotes').value.trim();
+
+      const message =
+        `Hi DigitalEdge Web Solutions! I'd like to start a website project.\n\n` +
+        `*Name / Business:* ${name}\n` +
+        `*Email:* ${email}\n` +
+        `*Selected Package:* ${pkg}\n` +
+        (notes ? `*Project Details:* ${notes}` : '');
+
+      const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, '_blank', 'noopener');
+    });
+  </script>
+</body>
+</html>
