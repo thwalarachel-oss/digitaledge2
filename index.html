@@ -4,806 +4,1076 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DigitalEdge Web Solutions | Build. Grow. Succeed.</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <meta name="description" content="DigitalEdge Web Solutions builds professional websites, e-commerce stores, custom web applications, branding, and digital solutions in South Africa." />
+  <meta name="keywords" content="web design, website development, e-commerce, DigitalEdge Web Solutions, South Africa, custom web apps, SEO, branding" />
+
+  <!-- Favicon using your existing logo.jpg -->
+  <link rel="icon" type="image/jpeg" href="/logo.jpg" />
+  <link rel="apple-touch-icon" href="/logo.jpg" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:title" content="DigitalEdge Web Solutions | Build. Grow. Succeed." />
+  <meta property="og:description" content="Professional website development, e-commerce stores, custom portals, branding & SEO tailored to grow your business." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://digitaledge2-9skg.vercel.app/" />
+  <meta property="og:image" content="https://digitaledge2-9skg.vercel.app/logo.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
   <style>
     :root {
-      --bg-dark: #060913;
-      --card-bg: rgba(13, 20, 38, 0.68);
-      --card-border: rgba(56, 189, 248, 0.18);
-      --cyan: #38bdf8;
-      --blue: #2563eb;
-      --gold: #f59e0b;
+      --purple-900: #2e1065;
+      --purple-800: #4c1d95;
+      --purple-700: #6d28d9;
+      --purple-600: #7c3aed;
+      --purple-100: #ede9fe;
+      --purple-50: #f5f3ff;
+      --gold-600: #b45309;
+      --gold-500: #d97706;
+      --gold-400: #f59e0b;
+      --gold-300: #fcd34d;
+      --charcoal: #18181b;
+      --charcoal-soft: #27272a;
+      --slate: #475569;
+      --muted: #64748b;
+      --light-bg: #f8fafc;
+      --white: #ffffff;
+      --border: #e2e8f0;
       --whatsapp: #22c55e;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
+      --whatsapp-dark: #16a34a;
+      --shadow-sm: 0 4px 12px rgba(24, 24, 27, 0.06);
+      --shadow-md: 0 12px 30px rgba(46, 16, 101, 0.10);
+      --shadow-lg: 0 24px 55px rgba(46, 16, 101, 0.16);
+      --radius: 18px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      background-color: var(--bg-dark);
-      color: var(--text-main);
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      color: var(--charcoal);
+      background: var(--white);
+      line-height: 1.65;
       overflow-x: hidden;
-      line-height: 1.6;
     }
+    h1, h2, h3, h4, .brand-font { font-family: 'Outfit', sans-serif; line-height: 1.15; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
 
-    h1, h2, h3, .brand-font {
-      font-family: 'Outfit', sans-serif;
-    }
+    .container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 5%; }
+    section { padding: 5.5rem 0; position: relative; }
 
-    /* Fixed 3D WebGL Background */
-    #webgl-canvas {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    /* Navigation */
-    header {
-      position: fixed;
-      top: 0;
-      width: 100%;
-      z-index: 50;
-      padding: 1.1rem 6%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: rgba(6, 9, 19, 0.72);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    .logo-wrap {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      text-decoration: none;
-      color: var(--text-main);
-    }
-
-    /* Replace .logo-mark with <img src="logo.png" alt="DigitalEdge Logo" style="height:40px;"> */
-    .logo-mark {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--cyan), var(--blue));
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 1.15rem;
-      color: #fff;
-      box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
-    }
-
-    .logo-text span {
-      display: block;
-      font-weight: 800;
-      font-size: 1.15rem;
-      letter-spacing: -0.02em;
-    }
-
-    .logo-text small {
-      display: block;
-      font-size: 0.68rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--cyan);
-      font-weight: 600;
-    }
-
-    nav {
-      display: flex;
-      gap: 2rem;
-      align-items: center;
-    }
-
-    nav a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-
-    nav a:hover {
-      color: var(--text-main);
-    }
-
+    /* Buttons */
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      padding: 0.75rem 1.5rem;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.92rem;
-      text-decoration: none;
-      cursor: pointer;
-      border: none;
-      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      padding: 0.8rem 1.55rem; border-radius: 999px; font-weight: 600; font-size: 0.94rem;
+      cursor: pointer; border: none; transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
     }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--cyan), var(--blue));
-      color: #fff;
-      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35);
+    .btn:hover { transform: translateY(-2px); }
+    .btn-purple {
+      background: linear-gradient(135deg, var(--purple-700), var(--purple-900));
+      color: var(--white); box-shadow: 0 8px 20px rgba(109, 40, 217, 0.28);
     }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(56, 189, 248, 0.45);
+    .btn-purple:hover { box-shadow: 0 12px 28px rgba(109, 40, 217, 0.38); }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-400), var(--gold-600));
+      color: var(--white); box-shadow: 0 8px 20px rgba(217, 119, 6, 0.3);
     }
-
-    .btn-whatsapp {
-      background: linear-gradient(135deg, #22c55e, #15803d);
-      color: #fff;
-      box-shadow: 0 8px 24px rgba(34, 197, 94, 0.3);
-    }
-
-    .btn-whatsapp:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(34, 197, 94, 0.45);
-    }
-
     .btn-outline {
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--text-main);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: transparent; color: var(--purple-800); border: 1.5px solid var(--purple-700);
+    }
+    .btn-outline:hover { background: var(--purple-50); }
+    .btn-whatsapp {
+      background: linear-gradient(135deg, var(--whatsapp), var(--whatsapp-dark));
+      color: var(--white); box-shadow: 0 8px 20px rgba(34, 197, 94, 0.28);
+    }
+    .btn-whatsapp:hover { box-shadow: 0 12px 26px rgba(34, 197, 94, 0.4); }
+
+    /* Sticky Navbar */
+    .navbar {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow 0.3s ease;
+    }
+    .navbar.scrolled { box-shadow: var(--shadow-sm); }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 78px; gap: 1rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0; }
+    .brand img {
+      height: 50px; width: auto; max-width: 170px;
+      object-fit: contain; border-radius: 6px;
+    }
+    .brand-text strong {
+      display: block; font-family: 'Outfit', sans-serif;
+      font-size: 1.12rem; color: var(--purple-900); line-height: 1.1;
+    }
+    .brand-text span {
+      display: block; font-size: 0.68rem; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--gold-600); font-weight: 700;
     }
 
-    .btn-outline:hover {
-      background: rgba(255, 255, 255, 0.1);
-      border-color: var(--cyan);
+    .nav-links { display: flex; align-items: center; gap: 1.65rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.92rem; font-weight: 600; color: var(--charcoal);
+      position: relative; padding: 0.25rem 0; transition: color 0.2s;
     }
-
-    /* Main Content Wrapper */
-    main {
-      position: relative;
-      z-index: 10;
+    .nav-links a::after {
+      content: ""; position: absolute; left: 0; bottom: 0; width: 0; height: 2px;
+      background: linear-gradient(90deg, var(--purple-700), var(--gold-500));
+      transition: width 0.25s ease;
     }
+    .nav-links a:hover { color: var(--purple-700); }
+    .nav-links a:hover::after { width: 100%; }
 
-    section {
-      padding: 6.5rem 6%;
-      max-width: 1280px;
-      margin: 0 auto;
+    .nav-actions { display: flex; align-items: center; gap: 0.75rem; }
+    .menu-toggle {
+      display: none; background: var(--purple-50); border: 1px solid var(--purple-100);
+      color: var(--purple-900); width: 42px; height: 42px; border-radius: 10px;
+      font-size: 1.35rem; cursor: pointer; align-items: center; justify-content: center;
     }
 
     /* Hero Section */
     .hero {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      padding-top: 8rem;
+      background: radial-gradient(circle at 85% 20%, rgba(124, 58, 237, 0.11), transparent 45%),
+                  radial-gradient(circle at 12% 80%, rgba(245, 158, 11, 0.10), transparent 42%),
+                  linear-gradient(180deg, #faf8ff 0%, #ffffff 100%);
+      padding: 4.5rem 0 5.5rem; overflow: hidden;
+    }
+    .orb {
+      position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0.35; pointer-events: none;
+      animation: floatOrb 12s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 320px; height: 320px; background: var(--purple-600); top: -80px; right: -80px; }
+    .orb-2 { width: 240px; height: 240px; background: var(--gold-400); bottom: -60px; left: -60px; animation-delay: 2s; }
+    @keyframes floatOrb {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(28px, -22px) scale(1.08); }
     }
 
-    .hero-content {
-      max-width: 620px;
+    .hero-grid {
+      display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 3.5rem; align-items: center;
+      position: relative; z-index: 2;
     }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.4rem 1rem;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      color: var(--cyan);
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      margin-bottom: 1.5rem;
+    .badge {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      padding: 0.4rem 0.95rem; border-radius: 999px;
+      background: var(--purple-100); color: var(--purple-900);
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+      margin-bottom: 1.2rem; border: 1px solid rgba(109, 40, 217, 0.15);
     }
-
     .hero h1 {
-      font-size: clamp(2.6rem, 5vw, 4.2rem);
-      font-weight: 800;
-      line-height: 1.08;
-      letter-spacing: -0.03em;
-      margin-bottom: 1.25rem;
+      font-size: clamp(2.45rem, 4.6vw, 3.85rem); font-weight: 800; color: var(--charcoal);
+      letter-spacing: -0.025em; margin-bottom: 1rem;
     }
-
     .gradient-text {
-      background: linear-gradient(135deg, #ffffff 20%, var(--cyan) 65%, #818cf8 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      background: linear-gradient(120deg, var(--purple-800), var(--purple-600), var(--gold-500));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .rotating-service {
+      display: inline-block; color: var(--purple-700); font-weight: 700;
+      min-height: 1.4em; border-bottom: 2px solid var(--gold-400);
+      transition: opacity 0.35s ease;
+    }
+    .hero p { font-size: 1.06rem; color: var(--slate); max-width: 540px; margin: 1rem 0 2rem; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-bottom: 2.2rem; }
+
+    .hero-metrics { display: flex; flex-wrap: wrap; gap: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+    .metric strong { display: block; font-family: 'Outfit', sans-serif; font-size: 1.45rem; color: var(--purple-900); }
+    .metric span { font-size: 0.84rem; color: var(--muted); font-weight: 500; }
+
+    /* 3D Laptop + Phone Mockup Stage */
+    .mockup-stage { position: relative; perspective: 1200px; padding: 1rem 0 2.5rem; }
+    .laptop {
+      background: var(--charcoal); border-radius: 16px 16px 6px 6px; padding: 10px 10px 14px;
+      box-shadow: var(--shadow-lg); transform: rotateY(-12deg) rotateX(6deg);
+      transition: transform 0.5s ease;
+      border: 1px solid #3f3f46;
+    }
+    .mockup-stage:hover .laptop { transform: rotateY(-4deg) rotateX(2deg) translateY(-6px); }
+    .laptop-screen {
+      background: #0f0720; border-radius: 8px; overflow: hidden; aspect-ratio: 16 / 10; position: relative;
+    }
+    .laptop-screen img { width: 100%; height: 100%; object-fit: cover; opacity: 0.92; }
+    .laptop-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(46, 16, 101, 0.72), rgba(24, 24, 27, 0.35));
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 1.25rem; color: #fff;
+    }
+    .laptop-overlay small { color: var(--gold-300); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.7rem; }
+    .laptop-overlay strong { font-family: 'Outfit', sans-serif; font-size: 1.15rem; }
+    .laptop-base {
+      height: 12px; width: 108%; margin-left: -4%;
+      background: linear-gradient(180deg, #e4e4e7, #a1a1aa);
+      border-radius: 0 0 12px 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+    }
+    .phone {
+      position: absolute; bottom: 0; right: -8px; width: 138px;
+      background: var(--charcoal); border-radius: 22px; padding: 7px;
+      border: 2px solid #52525b; box-shadow: 0 18px 36px rgba(24,24,27,0.32);
+      transform: rotateY(-10deg) translateZ(40px);
+      animation: floatPhone 5s ease-in-out infinite alternate;
+    }
+    @keyframes floatPhone {
+      from { transform: translateY(0) rotateY(-8deg); }
+      to { transform: translateY(-10px) rotateY(-4deg); }
+    }
+    .phone-screen { border-radius: 15px; overflow: hidden; aspect-ratio: 9 / 17; background: var(--purple-900); position: relative; }
+    .phone-screen img { width: 100%; height: 100%; object-fit: cover; }
+    .phone-badge {
+      position: absolute; bottom: 8px; left: 8px; right: 8px;
+      background: rgba(255,255,255,0.95); color: var(--purple-900);
+      font-size: 0.62rem; font-weight: 800; text-align: center; padding: 0.35rem; border-radius: 8px;
     }
 
-    .hero p {
-      font-size: 1.1rem;
-      color: var(--text-muted);
-      margin-bottom: 2.2rem;
-      max-width: 540px;
+    /* Section Headers */
+    .section-head { text-align: center; max-width: 680px; margin: 0 auto 3.25rem; }
+    .section-head .eyebrow {
+      display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--gold-600); margin-bottom: 0.5rem;
     }
+    .section-head h2 { font-size: clamp(1.9rem, 3.4vw, 2.75rem); color: var(--charcoal); margin-bottom: 0.85rem; }
+    .section-head p { color: var(--slate); font-size: 1rem; }
 
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
+    /* About Section */
+    .about-section { background: var(--light-bg); }
+    .about-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 3.5rem; align-items: center; }
+    .about-image-wrap { position: relative; border-radius: 22px; overflow: hidden; box-shadow: var(--shadow-md); }
+    .about-image-wrap img { width: 100%; height: 420px; object-fit: cover; }
+    .about-tag {
+      position: absolute; bottom: 20px; left: 20px; right: 20px;
+      background: rgba(24, 24, 27, 0.88); backdrop-filter: blur(8px);
+      color: var(--white); padding: 1rem 1.25rem; border-radius: 14px;
+      border-left: 4px solid var(--gold-400);
     }
-
-    /* Section Headings */
-    .section-header {
-      text-align: center;
-      max-width: 680px;
-      margin: 0 auto 4rem;
+    .about-tag strong { display: block; color: var(--gold-300); font-size: 0.95rem; }
+    .about-tag span { font-size: 0.84rem; color: #e4e4e7; }
+    .pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.75rem 0 2rem; }
+    .pillar {
+      background: var(--white); border: 1px solid var(--border); border-radius: 14px;
+      padding: 1rem 1.1rem; display: flex; gap: 0.75rem; align-items: flex-start;
+      box-shadow: var(--shadow-sm);
     }
-
-    .section-header h2 {
-      font-size: clamp(2rem, 3.6vw, 2.9rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.85rem;
+    .pillar-icon {
+      width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0;
+      background: var(--purple-100); color: var(--purple-800);
+      display: grid; place-items: center; font-weight: 800; font-size: 0.9rem;
     }
+    .pillar h4 { font-size: 0.95rem; color: var(--charcoal); margin-bottom: 0.15rem; }
+    .pillar p { font-size: 0.82rem; color: var(--muted); }
 
-    .section-header p {
-      color: var(--text-muted);
-      font-size: 1.02rem;
+    /* Services Grid */
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.6rem;
     }
+    .service-card {
+      background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; display: flex; flex-direction: column;
+      box-shadow: var(--shadow-sm); transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-6px); box-shadow: var(--shadow-md); border-color: var(--purple-600);
+    }
+    .service-img { height: 175px; overflow: hidden; background: var(--purple-900); }
+    .service-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s ease; }
+    .service-card:hover .service-img img { transform: scale(1.06); }
+    .service-body { padding: 1.35rem 1.4rem 1.5rem; display: flex; flex-direction: column; flex: 1; }
+    .service-body h3 { font-size: 1.15rem; color: var(--purple-900); margin-bottom: 0.5rem; }
+    .service-body p { font-size: 0.88rem; color: var(--slate); margin-bottom: 1.1rem; flex: 1; }
+    .service-link {
+      font-size: 0.88rem; font-weight: 700; color: var(--purple-700);
+      display: inline-flex; align-items: center; gap: 0.35rem;
+    }
+    .service-link:hover { color: var(--gold-600); }
 
-    /* Packages Grid */
+    /* Packages Section (Dark Charcoal Accent Band) */
+    .packages-section {
+      background: linear-gradient(160deg, var(--charcoal) 0%, #241046 58%, var(--charcoal) 100%);
+      color: var(--white);
+    }
+    .packages-section .section-head h2 { color: var(--white); }
+    .packages-section .section-head p { color: #d4d4d8; }
+    .packages-section .eyebrow { color: var(--gold-300); }
+
     .packages-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 1.75rem;
-      align-items: stretch;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.75rem; align-items: stretch;
     }
-
     .pkg-card {
-      position: relative;
-      background: var(--card-bg);
-      backdrop-filter: blur(16px);
-      border: 1px solid var(--card-border);
-      border-radius: 22px;
-      padding: 2.25rem 2rem;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px); border-radius: 22px; padding: 2.2rem 1.9rem;
+      display: flex; flex-direction: column; position: relative;
+      transition: transform 0.3s ease, border-color 0.3s ease;
     }
-
-    .pkg-card:hover {
-      transform: translateY(-8px);
-      border-color: var(--cyan);
-      box-shadow: 0 20px 45px rgba(6, 9, 19, 0.8), 0 0 25px rgba(56, 189, 248, 0.15);
+    .pkg-card:hover { transform: translateY(-6px); border-color: var(--gold-400); }
+    .pkg-card.popular {
+      background: var(--white); color: var(--charcoal);
+      border: 2px solid var(--gold-400); box-shadow: 0 24px 55px rgba(0, 0, 0, 0.35);
+      transform: scale(1.03);
     }
-
-    .pkg-card.featured {
-      border: 1.5px solid var(--cyan);
-      background: linear-gradient(180deg, rgba(16, 29, 58, 0.85) 0%, rgba(11, 18, 36, 0.85) 100%);
-      box-shadow: 0 18px 40px rgba(56, 189, 248, 0.12);
+    .pkg-card.popular:hover { transform: scale(1.03) translateY(-6px); }
+    .popular-pill {
+      position: absolute; top: -14px; right: 22px;
+      background: linear-gradient(135deg, var(--gold-400), var(--gold-600));
+      color: var(--white); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em;
+      text-transform: uppercase; padding: 0.35rem 0.9rem; border-radius: 999px;
+      box-shadow: 0 6px 16px rgba(217, 119, 6, 0.4);
     }
-
-    .badge-popular {
-      position: absolute;
-      top: -13px;
-      right: 24px;
-      background: linear-gradient(135deg, var(--gold), #ea580c);
-      color: #fff;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 0.3rem 0.85rem;
-      border-radius: 999px;
-    }
-
     .pkg-tier {
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--cyan);
-      font-weight: 700;
-      margin-bottom: 0.4rem;
+      font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em;
+      color: var(--gold-300); margin-bottom: 0.35rem;
     }
+    .pkg-card.popular .pkg-tier { color: var(--purple-700); }
+    .pkg-card h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .pkg-desc { font-size: 0.9rem; color: #d4d4d8; margin-bottom: 1.25rem; }
+    .pkg-card.popular .pkg-desc { color: var(--slate); }
+    .pkg-price { font-family: 'Outfit', sans-serif; font-size: 2.35rem; font-weight: 800; margin-bottom: 0.2rem; }
+    .pkg-price span { font-size: 0.88rem; font-weight: 500; opacity: 0.75; }
+    .pkg-divider { height: 1px; background: rgba(255, 255, 255, 0.14); margin: 1.25rem 0; }
+    .pkg-card.popular .pkg-divider { background: var(--border); }
+    .pkg-list { list-style: none; margin-bottom: 1.85rem; flex: 1; }
+    .pkg-list li { display: flex; gap: 0.6rem; font-size: 0.9rem; margin-bottom: 0.72rem; }
+    .pkg-list li::before { content: "✓"; color: var(--gold-400); font-weight: 800; }
+    .pkg-card.popular .pkg-list li::before { color: var(--purple-700); }
 
-    .pkg-name {
-      font-size: 1.55rem;
-      font-weight: 700;
-      margin-bottom: 0.65rem;
+    /* Portfolio Section */
+    .portfolio-section { background: var(--light-bg); }
+    .portfolio-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.85rem;
     }
-
-    .pkg-desc {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 1.5rem;
+    .portfolio-card {
+      background: var(--white); border: 1px solid var(--border); border-radius: 20px;
+      overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
-
-    .pkg-price {
-      font-family: 'Outfit', sans-serif;
-      font-size: 2.35rem;
-      font-weight: 800;
-      margin-bottom: 0.25rem;
+    .portfolio-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+    .portfolio-preview {
+      position: relative; background: linear-gradient(135deg, var(--purple-50), #fef3c7);
+      padding: 1.75rem 1.5rem 0; overflow: hidden;
     }
-
-    .pkg-price span {
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--text-muted);
+    .mini-laptop {
+      background: var(--charcoal); border-radius: 10px 10px 0 0; padding: 6px 6px 0;
+      box-shadow: 0 12px 24px rgba(24,24,27,0.2);
     }
-
-    .pkg-divider {
-      height: 1px;
-      background: rgba(255, 255, 255, 0.08);
-      margin: 1.4rem 0;
+    .mini-laptop img { width: 100%; height: 175px; object-fit: cover; border-radius: 5px 5px 0 0; }
+    .mini-phone {
+      position: absolute; bottom: 0; right: 20px; width: 66px;
+      background: var(--charcoal); border-radius: 10px 10px 0 0; padding: 4px 4px 0;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.3);
     }
-
-    .pkg-features {
-      list-style: none;
-      margin-bottom: 2rem;
-      flex-grow: 1;
+    .mini-phone img { width: 100%; height: 96px; object-fit: cover; border-radius: 6px 6px 0 0; }
+    .portfolio-tag {
+      position: absolute; top: 12px; left: 12px;
+      background: rgba(24, 24, 27, 0.85); color: var(--gold-300);
+      font-size: 0.7rem; font-weight: 700; padding: 0.25rem 0.65rem; border-radius: 999px;
+      text-transform: uppercase; letter-spacing: 0.06em;
     }
+    .portfolio-body { padding: 1.4rem 1.5rem 1.6rem; flex: 1; display: flex; flex-direction: column; }
+    .portfolio-body h3 { font-size: 1.2rem; color: var(--purple-900); margin-bottom: 0.45rem; }
+    .portfolio-body p { font-size: 0.88rem; color: var(--slate); margin-bottom: 1.25rem; flex: 1; }
 
-    .pkg-features li {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.65rem;
-      font-size: 0.92rem;
-      color: #cbd5e1;
-      margin-bottom: 0.8rem;
+    /* Contact Section */
+    .contact-grid {
+      display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 3rem; align-items: start;
     }
-
-    .check {
-      color: var(--cyan);
-      font-weight: 800;
-      flex-shrink: 0;
+    .contact-info-card {
+      background: linear-gradient(155deg, var(--purple-900), var(--charcoal));
+      color: var(--white); border-radius: 22px; padding: 2.4rem 2rem;
+      box-shadow: var(--shadow-md);
     }
-
-    /* Add-on Services Strip */
-    .addons-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1.25rem;
+    .contact-info-card h3 { font-size: 1.65rem; margin-bottom: 0.75rem; }
+    .contact-info-card p { color: #e4e4e7; font-size: 0.94rem; margin-bottom: 1.75rem; }
+    .contact-detail { display: flex; gap: 0.85rem; margin-bottom: 1.15rem; align-items: center; }
+    .contact-icon {
+      width: 40px; height: 40px; border-radius: 10px; background: rgba(255,255,255,0.12);
+      color: var(--gold-300); display: grid; place-items: center; font-weight: 800; flex-shrink: 0;
     }
+    .contact-detail small { display: block; color: #d4d4d8; font-size: 0.76rem; }
+    .contact-detail strong { font-size: 0.96rem; }
 
-    .addon-box {
-      background: var(--card-bg);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 16px;
-      padding: 1.5rem;
+    .contact-form-card {
+      background: var(--white); border: 1px solid var(--border); border-radius: 22px;
+      padding: 2.4rem 2.2rem; box-shadow: var(--shadow-md);
     }
-
-    .addon-box h3 {
-      font-size: 1.1rem;
-      margin-bottom: 0.4rem;
-      color: var(--text-main);
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { margin-bottom: 1.1rem; }
+    .form-group label {
+      display: block; font-size: 0.84rem; font-weight: 600; color: var(--charcoal); margin-bottom: 0.4rem;
     }
-
-    .addon-box p {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      margin-bottom: 0.75rem;
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 0.8rem 1rem; border-radius: 10px;
+      border: 1.5px solid var(--border); background: var(--light-bg);
+      font-family: inherit; font-size: 0.92rem; color: var(--charcoal);
+      outline: none; transition: border-color 0.2s, background 0.2s;
     }
-
-    .addon-tag {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--cyan);
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--purple-700); background: var(--white);
     }
+    .form-error { color: #dc2626; font-size: 0.82rem; margin-top: 0.35rem; display: none; }
 
-    /* Contact / Quote Section */
-    .cta-panel {
-      background: linear-gradient(135deg, rgba(15, 23, 42, 0.85), rgba(30, 58, 138, 0.45));
-      backdrop-filter: blur(18px);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      border-radius: 26px;
-      padding: 3.5rem 2.5rem;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2.5rem;
-      align-items: center;
-    }
-
-    .direct-contact {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin-top: 1rem;
-      color: var(--whatsapp);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-    }
-
-    .direct-contact:hover {
-      text-decoration: underline;
-    }
-
-    .quote-form {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .quote-form input,
-    .quote-form select,
-    .quote-form textarea {
-      width: 100%;
-      padding: 0.85rem 1rem;
-      border-radius: 12px;
-      background: rgba(6, 9, 19, 0.75);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: var(--text-main);
-      font-family: inherit;
-      font-size: 0.92rem;
-      outline: none;
-    }
-
-    .quote-form input:focus,
-    .quote-form select:focus,
-    .quote-form textarea:focus {
-      border-color: var(--cyan);
-    }
-
+    /* Footer */
     footer {
-      position: relative;
-      z-index: 10;
-      text-align: center;
-      padding: 2.5rem 6%;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-      color: var(--text-muted);
-      font-size: 0.88rem;
+      background: var(--charcoal); color: #e4e4e7; padding: 3.75rem 0 2rem;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2.5rem; margin-bottom: 2.5rem;
+    }
+    .footer-logo { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+    .footer-logo img {
+      height: 52px; width: auto; object-fit: contain; background: #fff;
+      padding: 4px 8px; border-radius: 8px;
+    }
+    footer h4 { color: var(--gold-300); font-size: 0.98rem; margin-bottom: 1rem; }
+    footer ul { list-style: none; }
+    footer ul li { margin-bottom: 0.55rem; font-size: 0.88rem; }
+    footer ul a:hover { color: var(--gold-300); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem;
+      font-size: 0.84rem; color: #a1a1aa;
     }
 
-    footer a {
-      color: var(--cyan);
-      text-decoration: none;
+    /* Floating WhatsApp & Back-to-Top */
+    .floating-wa {
+      position: fixed; bottom: 22px; right: 22px; z-index: 999;
+      width: 58px; height: 58px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--whatsapp), var(--whatsapp-dark));
+      color: #fff; display: grid; place-items: center; font-size: 1.55rem;
+      box-shadow: 0 10px 26px rgba(34, 197, 94, 0.45);
+      transition: transform 0.25s ease;
     }
+    .floating-wa:hover { transform: scale(1.08); }
+    .back-to-top {
+      position: fixed; bottom: 90px; right: 26px; z-index: 998;
+      width: 46px; height: 46px; border-radius: 50%; border: none; cursor: pointer;
+      background: var(--purple-900); color: var(--gold-300); font-size: 1.2rem;
+      box-shadow: var(--shadow-md); opacity: 0; pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.25s ease;
+    }
+    .back-to-top.show { opacity: 1; pointer-events: auto; }
+    .back-to-top:hover { transform: translateY(-3px); }
 
-    @media (max-width: 860px) {
-      nav a:not(.btn) { display: none; }
-      .cta-panel { grid-template-columns: 1fr; padding: 2.25rem 1.5rem; }
-      .hero { text-align: center; justify-content: center; }
-      .hero-actions { justify-content: center; }
+    /* Scroll Reveal */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero-grid, .about-grid, .contact-grid, .footer-grid { grid-template-columns: 1fr; }
+      .pkg-card.popular { transform: none; }
+      .pkg-card.popular:hover { transform: translateY(-6px); }
+      .nav-links {
+        position: fixed; top: 78px; left: 0; right: 0; background: var(--white);
+        flex-direction: column; padding: 1.5rem 5% 2rem; gap: 1.15rem;
+        border-bottom: 1px solid var(--border); box-shadow: var(--shadow-md);
+        transform: translateY(-140%); opacity: 0; pointer-events: none;
+        transition: transform 0.3s ease, opacity 0.3s ease;
+      }
+      .nav-links.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+      .menu-toggle { display: flex; }
+      .nav-actions .btn-whatsapp { display: none; }
+      .phone { right: 8px; width: 112px; }
+    }
+    @media (max-width: 580px) {
+      .form-row, .pillars { grid-template-columns: 1fr; }
+      .brand img { height: 42px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Interactive 3D Canvas -->
-  <div id="webgl-canvas"></div>
+  <!-- Sticky Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="DigitalEdge Web Solutions Home">
+        <img src="/logo.jpg" alt="DigitalEdge Web Solutions Logo" />
+        <div class="brand-text">
+          <strong>DigitalEdge</strong>
+          <span>Build. Grow. Succeed.</span>
+        </div>
+      </a>
 
-  <!-- Header -->
-  <header>
-    <a href="#" class="logo-wrap">
-      <!-- Swap .logo-mark with your logo file: <img src="logo.png" alt="DigitalEdge" style="height:40px;"> -->
-      <div class="logo-mark">DE</div>
-      <div class="logo-text">
-        <span class="brand-font">DigitalEdge</span>
-        <small>Build. Grow. Succeed.</small>
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#services">Our Services</a></li>
+          <li><a href="#packages">Packages</a></li>
+          <li><a href="#portfolio">Our Portfolio</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://wa.me/27605559754?text=Hi%20DigitalEdge%20Web%20Solutions%2C%20I%27d%20like%20to%20book%20a%20consultation." target="_blank" rel="noopener" class="btn btn-whatsapp">
+          WhatsApp Consultation
+        </a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">&#9776;</button>
       </div>
-    </a>
-
-    <nav>
-      <a href="#packages">Packages</a>
-      <a href="#addons">Add-Ons</a>
-      <a href="#quote" class="btn btn-primary">Request a Quote</a>
-    </nav>
+    </div>
   </header>
 
   <main>
-    <!-- Hero -->
-    <section class="hero">
-      <div class="hero-content">
-        <div class="pill">Next-Gen Web &amp; E-Commerce Studio</div>
-        <h1>Websites Built to <span class="gradient-text">Stand Out &amp; Convert.</span></h1>
-        <p>From sleek business websites to interactive 3D product showcases and full-scale online stores, DigitalEdge builds fast, modern digital experiences engineered to grow your brand.</p>
-        <div class="hero-actions">
-          <a href="#packages" class="btn btn-primary">Explore Packages</a>
-          <a href="#quote" class="btn btn-outline">Book a Free Consultation</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Packages Section -->
-    <section id="packages">
-      <div class="section-header">
-        <h2>Transparent Website Packages</h2>
-        <p>Choose a tailored package built for your stage of growth—complete with mobile responsiveness, SSL security, and modern design.</p>
-      </div>
-
-      <div class="packages-grid">
-        <!-- Starter Package -->
-        <div class="pkg-card">
-          <div class="pkg-tier">Starter</div>
-          <h3 class="pkg-name">Business Launchpad</h3>
-          <p class="pkg-desc">Ideal for startups, contractors, and local businesses needing a sharp, credible online presence.</p>
-          <div class="pkg-price">R2,800 <span>/ once-off</span></div>
-          <div class="pkg-divider"></div>
-          <ul class="pkg-features">
-            <li><span class="check">✓</span> Up to 4 Custom Responsive Pages</li>
-            <li><span class="check">✓</span> Mobile-First Modern UI Design</li>
-            <li><span class="check">✓</span> Direct WhatsApp &amp; Contact Form Integration</li>
-            <li><span class="check">✓</span> Basic On-Page SEO &amp; Google Maps Setup</li>
-            <li><span class="check">✓</span> Free SSL Certificate &amp; Fast Cloud Hosting Setup</li>
-          </ul>
-          <button class="btn btn-outline select-pkg" data-pkg="Starter - Business Launchpad (R2,800)">Select Starter</button>
-        </div>
-
-        <!-- Growth Package (Featured) -->
-        <div class="pkg-card featured">
-          <div class="badge-popular">Most Popular</div>
-          <div class="pkg-tier">Growth</div>
-          <h3 class="pkg-name">Pro Brand &amp; 3D Interactive</h3>
-          <p class="pkg-desc">Designed for established brands ready to stand out with interactive animations, custom visuals, and lead capture.</p>
-          <div class="pkg-price">R5,500 <span>/ once-off</span></div>
-          <div class="pkg-divider"></div>
-          <ul class="pkg-features">
-            <li><span class="check">✓</span> Up to 8 Custom Pages + Interactive 3D Hero</li>
-            <li><span class="check">✓</span> Custom Domain &amp; Up to 5 Business Emails</li>
-            <li><span class="check">✓</span> Booking / Quote Request System</li>
-            <li><span class="check">✓</span> Speed Optimization &amp; Technical SEO</li>
-            <li><span class="check">✓</span> Google Business Profile &amp; Analytics Setup</li>
-            <li><span class="check">✓</span> 30 Days Post-Launch Priority Support</li>
-          </ul>
-          <button class="btn btn-primary select-pkg" data-pkg="Growth - Pro Brand & 3D Interactive (R5,500)">Select Growth</button>
-        </div>
-
-        <!-- E-Commerce Package -->
-        <div class="pkg-card">
-          <div class="pkg-tier">Commerce</div>
-          <h3 class="pkg-name">Online Store &amp; Portal</h3>
-          <p class="pkg-desc">Complete e-commerce store or custom client portal with secure South African payment gateways and inventory tools.</p>
-          <div class="pkg-price">R8,900 <span>/ once-off</span></div>
-          <div class="pkg-divider"></div>
-          <ul class="pkg-features">
-            <li><span class="check">✓</span> Full E-Commerce Store (Up to 50 Products)</li>
-            <li><span class="check">✓</span> PayFast, Yoco, Ozow &amp; Card Checkout</li>
-            <li><span class="check">✓</span> Interactive 3D Product Preview Support</li>
-            <li><span class="check">✓</span> Automated Order Emails &amp; Stock Dashboard</li>
-            <li><span class="check">✓</span> Staff Training &amp; 60 Days Priority Support</li>
-          </ul>
-          <button class="btn btn-outline select-pkg" data-pkg="Commerce - Online Store & Portal (R8,900)">Select Commerce</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Add-Ons Section -->
-    <section id="addons">
-      <div class="section-header">
-        <h2>Power-Up Add-Ons &amp; Retainers</h2>
-        <p>Scale your brand further with dedicated branding, domain infrastructure, and ongoing care.</p>
-      </div>
-
-      <div class="addons-grid">
-        <div class="addon-box">
-          <h3>Brand Identity &amp; Logo Kit</h3>
-          <p>Custom vector logo, embroidery-ready mark, color palette, and social media launch banners.</p>
-          <div class="addon-tag">From R1,200</div>
-        </div>
-        <div class="addon-box">
-          <h3>Domain &amp; Business Email</h3>
-          <p>.co.za or .com domain registration, DNS configuration, and branded @yourcompany emails.</p>
-          <div class="addon-tag">From R450 / year</div>
-        </div>
-        <div class="addon-box">
-          <h3>Website Redesign</h3>
-          <p>Modernize an outdated website with fast loading speeds, mobile responsiveness, and 3D motion.</p>
-          <div class="addon-tag">Custom Quote</div>
-        </div>
-        <div class="addon-box">
-          <h3>Monthly Care &amp; SEO</h3>
-          <p>Security backups, content updates, uptime monitoring, and monthly Google ranking improvements.</p>
-          <div class="addon-tag">From R650 / month</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact / Quote Form -->
-    <section id="quote">
-      <div class="cta-panel">
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="container hero-grid">
         <div>
-          <div class="pill">Start Your Project</div>
-          <h2 style="font-size: 2.2rem; margin-bottom: 1rem;">Ready to Build Your Digital Edge?</h2>
-          <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
-            Select a package or tell us about your business goals. Submit below to send your project brief directly to our WhatsApp desk for a fast response.
+          <span class="badge">Premium Web Development Agency</span>
+          <h1>We Build Digital Experiences That <span class="gradient-text">Drive Real Growth.</span></h1>
+          <p>
+            Partner with DigitalEdge Web Solutions for
+            <span class="rotating-service" id="rotatingService">Business Website Development</span>
+            — crafted to look world-class on every screen and convert visitors into paying clients.
           </p>
-          <p style="font-size: 0.92rem; color: #cbd5e1;">
-            <strong>DigitalEdge Web Solutions</strong><br>
-            Build. Grow. Succeed.
-          </p>
-          <a href="https://wa.me/27605559754?text=Hi%20DigitalEdge%20Web%20Solutions!%20I%20would%20like%20to%20enquire%20about%20a%20website." target="_blank" rel="noopener" class="direct-contact">
-            Chat directly on WhatsApp: 060 555 9754 &rarr;
-          </a>
+          <div class="hero-cta">
+            <a href="#packages" class="btn btn-purple">View Packages</a>
+            <a href="#portfolio" class="btn btn-outline">Explore Portfolio</a>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric"><strong>100%</strong><span>Mobile Responsive</span></div>
+            <div class="metric"><strong>Fast</strong><span>SEO-Ready Builds</span></div>
+            <div class="metric"><strong>Direct</strong><span>WhatsApp Support</span></div>
+          </div>
         </div>
 
-        <form class="quote-form" id="projectForm">
-          <input type="text" id="clientName" placeholder="Your Full Name or Company" required />
-          <input type="email" id="clientEmail" placeholder="Email Address" required />
-          <select id="packageSelect">
-            <option value="Growth - Pro Brand & 3D Interactive (R5,500)">Growth — Pro Brand &amp; 3D Interactive (R5,500)</option>
-            <option value="Starter - Business Launchpad (R2,800)">Starter — Business Launchpad (R2,800)</option>
-            <option value="Commerce - Online Store & Portal (R8,900)">Commerce — Online Store &amp; Portal (R8,900)</option>
-            <option value="Custom Web App / Portal">Custom Web App / Management Portal</option>
-          </select>
-          <textarea rows="3" id="projectNotes" placeholder="Tell us briefly about your business or website goals..."></textarea>
-          <button type="submit" class="btn btn-whatsapp" style="width: 100%;">Send Inquiry via WhatsApp</button>
-        </form>
+        <div class="mockup-stage" aria-hidden="true">
+          <div class="laptop">
+            <div class="laptop-screen">
+              <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80" alt="DigitalEdge Website Mockup" loading="eager" />
+              <div class="laptop-overlay">
+                <small>Build. Grow. Succeed.</small>
+                <strong>Modern Agency &amp; E-Commerce Builds</strong>
+              </div>
+            </div>
+          </div>
+          <div class="laptop-base"></div>
+          <div class="phone">
+            <div class="phone-screen">
+              <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=500&q=80" alt="Mobile Responsive Preview" loading="eager" />
+              <div class="phone-badge">Mobile First</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+      <div class="container about-grid reveal">
+        <div class="about-image-wrap">
+          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80" alt="DigitalEdge Web Solutions Team Strategy" loading="lazy" />
+          <div class="about-tag">
+            <strong>DigitalEdge Web Solutions</strong>
+            <span>Helping ambitious businesses establish, modernise &amp; scale online.</span>
+          </div>
+        </div>
+
+        <div>
+          <span class="eyebrow" style="color:var(--gold-600);font-weight:700;font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;">About Us</span>
+          <h2 style="font-size:clamp(1.9rem,3.2vw,2.6rem);margin:0.4rem 0 1rem;color:var(--charcoal);">Your Trusted Partner for Modern Digital Solutions</h2>
+          <p style="color:var(--slate);margin-bottom:0.85rem;">
+            At DigitalEdge Web Solutions, we combine clean engineering with sharp visual design to help businesses stand out in a competitive digital market. Whether you are launching your first website, selling online, or streamlining operations with a custom portal, we build solutions focused on measurable growth.
+          </p>
+
+          <div class="pillars">
+            <div class="pillar">
+              <div class="pillar-icon">1</div>
+              <div><h4>Professional Development</h4><p>Clean, fast, secure code built to international standards.</p></div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-icon">2</div>
+              <div><h4>Affordable Solutions</h4><p>Transparent packages tailored for startups and growing brands.</p></div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-icon">3</div>
+              <div><h4>Modern &amp; Mobile-First</h4><p>Sharp layouts that adapt seamlessly across phones and desktops.</p></div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-icon">4</div>
+              <div><h4>Reliable Support</h4><p>Direct WhatsApp communication and dependable post-launch care.</p></div>
+            </div>
+          </div>
+
+          <a href="#contact" class="btn btn-purple">Start Your Project</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section (All 10 Services) -->
+    <section id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">What We Do</span>
+          <h2>Our Core Services</h2>
+          <p>End-to-end digital services engineered to build your brand credibility, automate workflows, and attract more customers.</p>
+        </div>
+
+        <div class="services-grid reveal">
+          <article class="service-card">
+            <div class="service-img"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=700&q=80" alt="Business Website Development" loading="lazy" /></div>
+            <div class="service-body">
+              <h3>Business Website Development</h3>
+              <p>Fast, responsive, conversion-focused websites designed to showcase your services and build instant trust.</p>
+              <a href="#contact" class="service-link" data-service="Business Website Development">Request Service &rarr;</a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-img"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=700&q=80" alt="E-commerce Website Development" loading="lazy" /></div>
+            <div class="service-body">
+              <h3>E-commerce Website Development</h3>
+              <p>Complete online stores with product catalogues, cart management, and secure South African payment gateways.</p>
+              <a href="#contact" class="service-link" data-service="E-commerce Website Development">Request Service &rarr;</a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-img"><img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=700&q=80" alt="Website Redesign" loading="lazy" /></div>
+            <div class="service-body">
+              <h3>Website Redesign</h3>
+              <p>Transform outdated sites into modern, mobile-friendly platforms with improved speed and user experience.</p>
+              <a href="#contact" class="service-link" data-service="Website Redesign">Request Service &rarr;</a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-img"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=80" alt="Website Maintenance" loading="lazy" /></div>
+            <div class="service-body">
+              <h3>Website Maintenance</h3>
+              <p>Ongoing security updates, backups, uptime monitoring, and content edits to keep your website running smoothly.</p>
+              <a href="#contact" class="service-link" data-service="Website Maintenance">Request Service &rarr;</a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-img"><img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=700&q=80" alt="Custom Web Applications" loading="lazy" /></div>
+            <div class="service-body">
+              <h3>Custom Web Applications</h3>
+              <p>Tailored web apps built around your unique business processes, customer workflows, and reporting needs.</p>
+              <a href="#contact" class="service-link" data-service="Custom Web Applications">Request Service &rarr;</a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-img"><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=700&q=80" alt="Employee Portals and Management Systems" loading="lazy" /></div>
+            <div class="service-body">
+              <h3>Employee Portals &amp; Management Systems</h3>
+              <p>Role-based operational portals to manage staff, fleet compliance, subscriptions, and internal records securely.</p>
+              <a href="#contact" class="service-link" data-service="Employee Portals and Management Systems">Request Service &rarr;</a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-img"><img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=700&q=80" alt="Business Branding and Logo Design" loading="lazy" /></div>
+            <div class="service-body">
+              <h3>Business Branding &amp; Logo Design</h3>
+              <p>Memorable logos, brand guidelines, promotional posters, and cohesive visual assets across print and digital.</p>
+              <a href="#contact" class="service-link" data-service="Business Branding and Logo Design">Request Service &rarr;</a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-img"><img src="https://images.unsplash.com/photo-1557200134-90327ee9fafa?auto=format&fit=crop&w=700&q=80" alt="Domain Registration and Business Emails" loading="lazy" /></div>
+            <div class="service-body">
+              <h3>Domain Registration &amp; Business Emails</h3>
+              <p>Custom .co.za / .com domains, DNS configuration, SSL security, and professional @yourbusiness email setup.</p>
+              <a href="#contact" class="service-link" data-service="Domain Registration and Business Emails">Request Service &rarr;</a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-img"><img src="https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?auto=format&fit=crop&w=700&q=80" alt="Search Engine Optimisation" loading="lazy" /></div>
+            <div class="service-body">
+              <h3>Search Engine Optimisation (SEO)</h3>
+              <p>On-page and technical SEO plus Google Business optimisation to help local customers discover your brand first.</p>
+              <a href="#contact" class="service-link" data-service="Search Engine Optimisation">Request Service &rarr;</a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-img"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=80" alt="Digital Solutions and Automation" loading="lazy" /></div>
+            <div class="service-body">
+              <h3>Digital Solutions &amp; Automation</h3>
+              <p>Automated enquiry routing, WhatsApp workflows, and smart digital tools that save time and boost productivity.</p>
+              <a href="#contact" class="service-link" data-service="Digital Solutions and Automation">Request Service &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Website Packages Section -->
+    <section class="packages-section" id="packages">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Transparent Pricing</span>
+          <h2>Website Packages</h2>
+          <p>Choose the package that matches your business goals. Click any option to send your enquiry straight to WhatsApp.</p>
+        </div>
+
+        <div class="packages-grid reveal">
+          <div class="pkg-card">
+            <div class="pkg-tier">Starter</div>
+            <h3>Business Launchpad</h3>
+            <p class="pkg-desc">Ideal for startups, contractors, and local businesses needing a sharp, credible online presence.</p>
+            <div class="pkg-price">R2,800 <span>/ once-off</span></div>
+            <div class="pkg-divider"></div>
+            <ul class="pkg-list">
+              <li>Up to 4 Custom Responsive Pages</li>
+              <li>Mobile-First Modern UI Design</li>
+              <li>Direct WhatsApp &amp; Contact Form Integration</li>
+              <li>Basic On-Page SEO &amp; Google Maps Setup</li>
+              <li>Free SSL Certificate &amp; Cloud Hosting Setup</li>
+            </ul>
+            <a href="https://wa.me/27605559754?text=Hi%20DigitalEdge%20Web%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20the%20Starter%20-%20Business%20Launchpad%20package%20(R2%2C800)." target="_blank" rel="noopener" class="btn btn-gold">Enquire on WhatsApp</a>
+          </div>
+
+          <div class="pkg-card popular">
+            <span class="popular-pill">Most Popular</span>
+            <div class="pkg-tier">Growth</div>
+            <h3>Pro Brand &amp; 3D Interactive</h3>
+            <p class="pkg-desc">Designed for established brands ready to stand out with interactive animations, custom visuals, and lead capture.</p>
+            <div class="pkg-price">R5,500 <span>/ once-off</span></div>
+            <div class="pkg-divider"></div>
+            <ul class="pkg-list">
+              <li>Up to 8 Custom Pages + Interactive 3D Hero</li>
+              <li>Custom Domain &amp; Up to 5 Business Emails</li>
+              <li>Booking / Quote Request System</li>
+              <li>Speed Optimisation &amp; Technical SEO</li>
+              <li>Google Business Profile &amp; Analytics Setup</li>
+              <li>30 Days Post-Launch Priority Support</li>
+            </ul>
+            <a href="https://wa.me/27605559754?text=Hi%20DigitalEdge%20Web%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20the%20Growth%20-%20Pro%20Brand%20%26%203D%20Interactive%20package%20(R5%2C500)." target="_blank" rel="noopener" class="btn btn-purple">Enquire on WhatsApp</a>
+          </div>
+
+          <div class="pkg-card">
+            <div class="pkg-tier">Commerce</div>
+            <h3>Online Store &amp; Portal</h3>
+            <p class="pkg-desc">Complete e-commerce store or custom client portal with secure South African payment gateways and inventory tools.</p>
+            <div class="pkg-price">R8,900 <span>/ once-off</span></div>
+            <div class="pkg-divider"></div>
+            <ul class="pkg-list">
+              <li>Full E-Commerce Store (Up to 50 Products)</li>
+              <li>PayFast, Yoco, Ozow &amp; Card Checkout</li>
+              <li>Interactive 3D Product Preview Support</li>
+              <li>Automated Order Emails &amp; Stock Dashboard</li>
+              <li>Staff Training &amp; 60 Days Priority Support</li>
+            </ul>
+            <a href="https://wa.me/27605559754?text=Hi%20DigitalEdge%20Web%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20the%20Commerce%20-%20Online%20Store%20%26%20Portal%20package%20(R8%2C900)." target="_blank" rel="noopener" class="btn btn-gold">Enquire on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Section (Easy to Edit in JS Array Below) -->
+    <section class="portfolio-section" id="portfolio">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Our Work</span>
+          <h2>Our Portfolio</h2>
+          <p>Explore responsive laptop and mobile website builds and demonstration concepts designed by DigitalEdge Web Solutions.</p>
+        </div>
+
+        <div class="portfolio-grid reveal" id="portfolioGrid"></div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Get In Touch</span>
+          <h2>Let’s Build Something Exceptional</h2>
+          <p>Complete the form below to send your project brief directly to our WhatsApp desk (060 555 9754).</p>
+        </div>
+
+        <div class="contact-grid reveal">
+          <div class="contact-info-card">
+            <h3>Start a Conversation</h3>
+            <p>Have a project in mind or need advice on the right package? Reach out directly and we’ll respond promptly with a clear roadmap.</p>
+
+            <div class="contact-detail">
+              <div class="contact-icon">WA</div>
+              <div>
+                <small>WhatsApp &amp; Direct Enquiries</small>
+                <strong><a href="https://wa.me/27605559754" target="_blank" rel="noopener">060 555 9754</a></strong>
+              </div>
+            </div>
+            <div class="contact-detail">
+              <div class="contact-icon">DE</div>
+              <div>
+                <small>Brand Promise</small>
+                <strong>Build. Grow. Succeed.</strong>
+              </div>
+            </div>
+
+            <a href="https://wa.me/27605559754?text=Hi%20DigitalEdge%20Web%20Solutions%2C%20I%20would%20like%20to%20discuss%20a%20new%20project." target="_blank" rel="noopener" class="btn btn-whatsapp" style="width:100%;margin-top:1.5rem;">
+              Chat Directly on WhatsApp
+            </a>
+          </div>
+
+          <form class="contact-form-card" id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fullName">Full Name *</label>
+                <input type="text" id="fullName" placeholder="Your full name" required />
+                <div class="form-error" id="errName">Please enter your full name.</div>
+              </div>
+              <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" placeholder="you@business.co.za" required />
+                <div class="form-error" id="errEmail">Please enter a valid email address.</div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="businessName">Business Name *</label>
+                <input type="text" id="businessName" placeholder="Your company or brand" required />
+                <div class="form-error" id="errBusiness">Please enter your business name.</div>
+              </div>
+              <div class="form-group">
+                <label for="serviceRequired">Service Required *</label>
+                <select id="serviceRequired" required>
+                  <option value="">Select a service or package...</option>
+                  <option value="Starter Package - Business Launchpad (R2,800)">Starter Package — R2,800</option>
+                  <option value="Growth Package - Pro Brand & 3D Interactive (R5,500)">Growth Package — R5,500 (Most Popular)</option>
+                  <option value="Commerce Package - Online Store & Portal (R8,900)">Commerce Package — R8,900</option>
+                  <option value="Business Website Development">Business Website Development</option>
+                  <option value="E-commerce Website Development">E-commerce Website Development</option>
+                  <option value="Website Redesign">Website Redesign</option>
+                  <option value="Website Maintenance">Website Maintenance</option>
+                  <option value="Custom Web Applications">Custom Web Applications</option>
+                  <option value="Employee Portals and Management Systems">Employee Portals &amp; Management Systems</option>
+                  <option value="Business Branding and Logo Design">Business Branding &amp; Logo Design</option>
+                  <option value="Domain Registration and Business Emails">Domain Registration &amp; Business Emails</option>
+                  <option value="Search Engine Optimisation">Search Engine Optimisation</option>
+                  <option value="Digital Solutions and Automation">Digital Solutions &amp; Automation</option>
+                </select>
+                <div class="form-error" id="errService">Please select a service or package.</div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="projectDesc">Project Description *</label>
+              <textarea id="projectDesc" rows="4" placeholder="Briefly describe your goals, timeline, or features you need..." required></textarea>
+              <div class="form-error" id="errDesc">Please share a brief description of your project.</div>
+            </div>
+
+            <button type="submit" class="btn btn-whatsapp" style="width:100%;padding:0.95rem;">
+              Send Project Brief via WhatsApp
+            </button>
+          </form>
+        </div>
       </div>
     </section>
   </main>
 
+  <!-- Footer -->
   <footer>
-    &copy; 2026 DigitalEdge Web Solutions — Build. Grow. Succeed. | WhatsApp: <a href="https://wa.me/27605559754" target="_blank" rel="noopener">060 555 9754</a>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">
+            <img src="/logo.jpg" alt="DigitalEdge Web Solutions Logo" />
+          </div>
+          <p style="font-size:0.9rem;color:#d4d4d8;max-width:340px;">
+            DigitalEdge Web Solutions builds professional websites, e-commerce stores, custom portals, and branding designed to help your business Build. Grow. Succeed.
+          </p>
+        </div>
+
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#services">Our Services</a></li>
+            <li><a href="#packages">Packages</a></li>
+            <li><a href="#portfolio">Our Portfolio</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li>WhatsApp: <a href="https://wa.me/27605559754" target="_blank" rel="noopener">060 555 9754</a></li>
+            <li>Tagline: Build. Grow. Succeed.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 DigitalEdge Web Solutions. All rights reserved.</span>
+        <span>Built with performance, SEO &amp; mobile responsiveness in mind.</span>
+      </div>
+    </div>
   </footer>
 
-  <!-- GSAP & ScrollTrigger -->
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+  <!-- Floating WhatsApp & Back-to-Top -->
+  <a href="https://wa.me/27605559754?text=Hi%20DigitalEdge%20Web%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20a%20website." target="_blank" rel="noopener" class="floating-wa" aria-label="Chat on WhatsApp">
+    &#9993;
+  </a>
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">&uarr;</button>
 
-  <!-- Three.js Module -->
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"
+  <script>
+    const WHATSAPP_NUMBER = '27605559754';
+
+    // ---------------------------------------------------------
+    // EASY PORTFOLIO MANAGEMENT
+    // Add new projects or swap image URLs right here.
+    // ---------------------------------------------------------
+    const portfolioProjects = [
+      {
+        title: 'Corporate Services Website',
+        badge: 'Live Project',
+        description: 'Responsive business website with clean brand identity, service showcase, and direct client enquiry integration for Xilauli Professional Services.',
+        desktopImg: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=700&q=80',
+        mobileImg: 'https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=400&q=80',
+        url: 'https://xilauli-professionals.co.za',
+        buttonLabel: 'View Website'
+      },
+      {
+        title: 'Multi-Division Operations Portal',
+        badge: 'Demonstration Concept',
+        description: 'Role-based management portal concept for tracking branch managers, fleet compliance, subscriptions, and insurance schedules.',
+        desktopImg: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=80',
+        mobileImg: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=400&q=80',
+        url: '#contact',
+        buttonLabel: 'Request Similar Build'
+      },
+      {
+        title: 'Modern E-Commerce Storefront',
+        badge: 'Demonstration Concept',
+        description: 'High-converting online store demonstration featuring mobile-first product browsing, quick checkout, and WhatsApp order support.',
+        desktopImg: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=700&q=80',
+        mobileImg: 'https://images.unsplash.com/photo-1512428559087-560fa5ceab42?auto=format&fit=crop&w=400&q=80',
+        url: '#contact',
+        buttonLabel: 'Request Similar Build'
       }
-    }
-  </script>
+    ];
 
-  <script type="module">
-    import * as THREE from 'three';
+    const portfolioGrid = document.getElementById('portfolioGrid');
+    portfolioGrid.innerHTML = portfolioProjects.map(p => `
+      <article class="portfolio-card">
+        <div class="portfolio-preview">
+          <span class="portfolio-tag">${p.badge}</span>
+          <div class="mini-laptop">
+            <img src="${p.desktopImg}" alt="${p.title} desktop preview" loading="lazy" />
+          </div>
+          <div class="mini-phone">
+            <img src="${p.mobileImg}" alt="${p.title} mobile preview" loading="lazy" />
+          </div>
+        </div>
+        <div class="portfolio-body">
+          <h3>${p.title}</h3>
+          <p>${p.description}</p>
+          <a href="${p.url}" ${p.url.startsWith('http') ? 'target="_blank" rel="noopener"' : ''} class="btn btn-outline">${p.buttonLabel}</a>
+        </div>
+      </article>
+    `).join('');
 
-    gsap.registerPlugin(ScrollTrigger);
-
-    // 1. Setup Scene, Camera, Renderer
-    const container = document.getElementById('webgl-canvas');
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
-    camera.position.set(0, 0, 7.5);
-
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    container.appendChild(renderer.domElement);
-
-    // 2. Build 3D DigitalEdge Centerpiece
-    const heroGroup = new THREE.Group();
-    heroGroup.position.set(window.innerWidth > 860 ? 2.2 : 0, 0, 0);
-
-    const coreGeo = new THREE.OctahedronGeometry(1.15, 0);
-    const coreMat = new THREE.MeshStandardMaterial({
-      color: 0x0284c7,
-      metalness: 0.85,
-      roughness: 0.15
+    // Sticky Navbar & Back-to-Top
+    const navbar = document.getElementById('navbar');
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 20);
+      backToTop.classList.toggle('show', window.scrollY > 500);
     });
-    const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-    const cageGeo = new THREE.IcosahedronGeometry(1.75, 1);
-    const cageMat = new THREE.MeshBasicMaterial({
-      color: 0x38bdf8,
-      wireframe: true,
-      transparent: true,
-      opacity: 0.28
+    // Mobile Menu
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', isOpen);
+      menuToggle.innerHTML = isOpen ? '&times;' : '&#9776;';
     });
-    const cageMesh = new THREE.Mesh(cageGeo, cageMat);
-
-    const ringGeo = new THREE.TorusGeometry(2.35, 0.025, 16, 100);
-    const ringMat = new THREE.MeshStandardMaterial({
-      color: 0xf59e0b,
-      emissive: 0xd97706,
-      emissiveIntensity: 0.4,
-      metalness: 0.8,
-      roughness: 0.2
-    });
-    const ringMesh = new THREE.Mesh(ringGeo, ringMat);
-    ringMesh.rotation.x = Math.PI / 2.6;
-
-    heroGroup.add(coreMesh, cageMesh, ringMesh);
-    scene.add(heroGroup);
-
-    // Floating Particle Field
-    const particlesGeo = new THREE.BufferGeometry();
-    const count = 240;
-    const positions = new Float32Array(count * 3);
-    for (let i = 0; i < count * 3; i++) {
-      positions[i] = (Math.random() - 0.5) * 18;
-    }
-    particlesGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    const particlesMat = new THREE.PointsMaterial({
-      color: 0x38bdf8,
-      size: 0.035,
-      transparent: true,
-      opacity: 0.45
-    });
-    const particles = new THREE.Points(particlesGeo, particlesMat);
-    scene.add(particles);
-
-    // 3. Studio Lighting
-    const keyLight = new THREE.DirectionalLight(0xffffff, 3.2);
-    keyLight.position.set(5, 6, 5);
-    const fillLight = new THREE.PointLight(0x38bdf8, 22);
-    fillLight.position.set(-4, 2, 4);
-    const warmRim = new THREE.PointLight(0xf59e0b, 14);
-    warmRim.position.set(3, -4, 2);
-    scene.add(keyLight, fillLight, warmRim, new THREE.AmbientLight(0xffffff, 0.45));
-
-    // 4. Scroll-Driven Choreography
-    const scrollTl = gsap.timeline({
-      scrollTrigger: {
-        trigger: 'main',
-        start: 'top top',
-        end: 'bottom bottom',
-        scrub: 1.3
-      }
-    });
-
-    scrollTl
-      .to(heroGroup.position, { x: 0, y: 0.4, z: -1.5 }, 0)
-      .to(heroGroup.rotation, { x: Math.PI * 0.8, y: Math.PI * 1.5 }, 0)
-      .to(ringMesh.rotation, { x: Math.PI * 1.2, y: Math.PI * 0.6 }, 0)
-      .to(heroGroup.position, { x: window.innerWidth > 860 ? -2.2 : 0, y: -0.2, z: -0.5 }, 0.55)
-      .to(heroGroup.rotation, { x: Math.PI * 1.8, y: Math.PI * 3 }, 0.55);
-
-    // 5. Mouse Parallax & Resize Handling
-    let targetX = 0, targetY = 0;
-    window.addEventListener('mousemove', (e) => {
-      targetX = (e.clientX / window.innerWidth - 0.5) * 0.5;
-      targetY = (e.clientY / window.innerHeight - 0.5) * 0.5;
-    });
-
-    window.addEventListener('resize', () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
-    });
-
-    // 6. Render Loop
-    function animate() {
-      requestAnimationFrame(animate);
-      coreMesh.rotation.y += 0.005;
-      coreMesh.rotation.x += 0.002;
-      cageMesh.rotation.y -= 0.0025;
-      ringMesh.rotation.z += 0.004;
-      particles.rotation.y += 0.0006;
-
-      camera.position.x += (targetX - camera.position.x) * 0.04;
-      camera.position.y += (-targetY - camera.position.y) * 0.04;
-      camera.lookAt(0, 0, 0);
-
-      renderer.render(scene, camera);
-    }
-    animate();
-
-    // 7. Interactive Package Selection -> Scrolls to Quote Form & Pre-selects Package
-    document.querySelectorAll('.select-pkg').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const chosen = btn.getAttribute('data-pkg');
-        document.getElementById('packageSelect').value = chosen;
-        document.getElementById('quote').scrollIntoView({ behavior: 'smooth' });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.innerHTML = '&#9776;';
       });
     });
 
-    // 8. Direct WhatsApp Message Launcher (060 555 9754)
-    const WHATSAPP_NUMBER = '27605559754';
+    // Rotating Hero Service Text
+    const rotatingServices = [
+      'Business Website Development',
+      'E-commerce Website Development',
+      'Custom Web Applications',
+      'Employee Portals & Systems',
+      'Business Branding & Logo Design',
+      'Search Engine Optimisation'
+    ];
+    let sIdx = 0;
+    const rotEl = document.getElementById('rotatingService');
+    setInterval(() => {
+      rotEl.style.opacity = 0;
+      setTimeout(() => {
+        sIdx = (sIdx + 1) % rotatingServices.length;
+        rotEl.textContent = rotatingServices[sIdx];
+        rotEl.style.opacity = 1;
+      }, 300);
+    }, 3000);
 
-    document.getElementById('projectForm').addEventListener('submit', (e) => {
+    // Pre-select Service from Service Card Links
+    document.querySelectorAll('.service-link').forEach(link => {
+      link.addEventListener('click', () => {
+        const svc = link.getAttribute('data-service');
+        document.getElementById('serviceRequired').value = svc;
+      });
+    });
+
+    // Scroll Reveal Animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Validated WhatsApp Contact Form
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      const name = document.getElementById('clientName').value.trim();
-      const email = document.getElementById('clientEmail').value.trim();
-      const pkg = document.getElementById('packageSelect').value;
-      const notes = document.getElementById('projectNotes').value.trim();
+      const fullName = document.getElementById('fullName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const businessName = document.getElementById('businessName').value.trim();
+      const serviceRequired = document.getElementById('serviceRequired').value;
+      const projectDesc = document.getElementById('projectDesc').value.trim();
+
+      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      document.getElementById('errName').style.display = fullName ? 'none' : 'block';
+      document.getElementById('errEmail').style.display = emailValid ? 'none' : 'block';
+      document.getElementById('errBusiness').style.display = businessName ? 'none' : 'block';
+      document.getElementById('errService').style.display = serviceRequired ? 'none' : 'block';
+      document.getElementById('errDesc').style.display = projectDesc ? 'none' : 'block';
+
+      if (!fullName || !emailValid || !businessName || !serviceRequired || !projectDesc) return;
 
       const message =
-        `Hi DigitalEdge Web Solutions! I'd like to start a website project.\n\n` +
-        `*Name / Business:* ${name}\n` +
+        `Hi DigitalEdge Web Solutions! I'd like to enquire about a project.\n\n` +
+        `*Full Name:* ${fullName}\n` +
         `*Email:* ${email}\n` +
-        `*Selected Package:* ${pkg}\n` +
-        (notes ? `*Project Details:* ${notes}` : '');
+        `*Business Name:* ${businessName}\n` +
+        `*Service Required:* ${serviceRequired}\n` +
+        `*Project Description:* ${projectDesc}`;
 
-      const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-      window.open(whatsappUrl, '_blank', 'noopener');
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
     });
   </script>
 </body>
 </html>
+
